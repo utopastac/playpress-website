@@ -1,9 +1,16 @@
 {{ 'delivery-bar.css' | asset_url | stylesheet_tag }}
 
+{%- liquid
+  assign primary_text = settings.delivery_bar_primary_text
+  if settings.enable_christmas_mode and settings.christmas_delivery_bar_primary_text != blank
+    assign primary_text = settings.christmas_delivery_bar_primary_text
+  endif
+-%}
+
 <a href="{{ settings.delivery_bar_link_url | default: '/pages/delivery' }}" is="delivery-bar"{% if settings.enable_christmas_mode %} class="christmas"{% endif %}>
   <ul>
     <div class="icon delivery"></div>
-    <li>{{ settings.delivery_bar_primary_text }} <span class="not-mobile">{{ settings.delivery_bar_primary_subtext }}</span></li>
+    <li>{{ primary_text }} <span class="not-mobile">{{ settings.delivery_bar_primary_subtext }}</span></li>
     {%- if settings.delivery_bar_secondary_text != blank -%}
       <div class="dot not-mobile-tablet"></div>
       <li class="not-mobile-tablet">{{ settings.delivery_bar_secondary_text }}</li>

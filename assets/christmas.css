@@ -58,6 +58,7 @@ header[is="header"].christmas {
     inset: 0;
     pointer-events: none;
     z-index: 1;
+    opacity: 0.65;
     background-image:
       var(--christmas-snow-tile-wide),
       var(--christmas-snow-tile),
@@ -80,36 +81,91 @@ header[is="header"].christmas {
   }
 }
 
-/* ─── Breadcrumbs bar snow ────────────────────────────────────────── */
+/* ─── Breadcrumbs bar ────────────────────────────────────────────── */
 
 ul[is="breadcrumbs"].christmas {
-  & > li {
-    position: relative;
-    z-index: 2;
+  background: var(--color-white);
+  color: var(--color-blue-1000);
+  height: var(--space-5);
+
+  & a,
+  & p {
+    color: var(--color-blue-1000);
   }
 
-  &::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    z-index: 1;
-    opacity: 0.7;
-    background-image: var(--christmas-snow-tile-fine);
-    background-size: 90px 90px;
-    background-repeat: repeat;
-    animation: christmas-snowfall 18s linear infinite;
+  & li a:hover {
+    background-color: var(--color-blue-50);
   }
 
-  &::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    z-index: 1;
+  & li.active p {
+    box-shadow: none;
+  }
+
+  & li::before {
+    background-color: var(--color-blue-1000);
+  }
+}
+
+/* ─── Delivery bar ────────────────────────────────────────────────── */
+
+a[is="delivery-bar"].christmas {
+  background:
+    var(--christmas-snowdrift-top) top left / 200px 9px repeat-x,
+    var(--christmas-snow-tile-fine) 0 0 / 90px 90px repeat,
+    linear-gradient(90deg, #9e1b33 0%, #b8233e 50%, #9e1b33 100%);
+  border-bottom: 2px solid var(--color-yolk-1000);
+  padding-top: calc(var(--space-1) + 0.6rem);
+
+  &:hover {
     background:
       var(--christmas-snowdrift-top) top left / 200px 9px repeat-x,
-      var(--christmas-snowdrift-bottom) bottom left / 200px 9px repeat-x;
+      var(--christmas-snow-tile-fine) 0 0 / 90px 90px repeat,
+      linear-gradient(90deg, #8c162c 0%, #a51e37 50%, #8c162c 100%);
+  }
+
+  & ul {
+    & .icon.delivery,
+    & .dot {
+      background: var(--color-yolk-1000);
+    }
+
+    & li {
+      color: var(--color-white);
+    }
+  }
+}
+
+/* ─── Delivery info callout & blockquotes ────────────────────────── */
+
+body.christmas-mode .christmas-delivery-callout,
+body.christmas-mode :is(.prose, div[is="page"], div[is="page-content"], section[is="rich-text"]) blockquote {
+  background:
+    var(--christmas-button-snow) top left / 160px 12px repeat-x,
+    var(--christmas-snow-tile-fine) 0 0 / 90px 90px repeat,
+    linear-gradient(135deg, #9e1b33 0%, #b8233e 100%);
+  border: none;
+  border-bottom: 3px solid var(--color-yolk-1000);
+  border-radius: var(--radius-xs);
+  box-shadow:
+    inset 0 1px 0 rgb(191 219 254 / 0.7),
+    var(--shadow-1);
+  color: var(--color-white);
+  padding: calc(var(--space-2) + 0.6rem) var(--space-2-5) var(--space-2);
+
+  & * {
+    color: inherit !important;
+  }
+}
+
+body.christmas-mode .christmas-delivery-callout {
+  margin-bottom: var(--space-3);
+
+  & p {
+    margin: 0;
+  }
+
+  & strong {
+    color: var(--color-yolk-1000) !important;
   }
 }
 
@@ -130,12 +186,12 @@ body.christmas-mode :is(
     var(--btn-bg);
   color: var(--btn-color);
   box-shadow:
-    inset 0 2px 0 rgb(255 255 255 / 0.9),
+    inset 0 1px 0 rgb(191 219 254 / 0.7),
     var(--btn-shadow);
 
   &:active {
     box-shadow:
-      inset 0 2px 0 rgb(255 255 255 / 0.9),
+      inset 0 1px 0 rgb(191 219 254 / 0.7),
       1px 2px 0 0 var(--color-accent);
   }
 }
@@ -183,7 +239,6 @@ body.christmas-mode footer[is="footer"] {
 
 @media (prefers-reduced-motion: reduce) {
   header[is="header"].christmas::before,
-  ul[is="breadcrumbs"].christmas::before,
   body.christmas-mode footer[is="footer"]::before {
     animation: none;
   }

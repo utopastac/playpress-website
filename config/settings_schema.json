@@ -120,6 +120,13 @@
         "label": "Enable Christmas mode",
         "default": false,
         "info": "Adds festive snow on top of buttons, in the blue header bar, and across seasonal sections."
+      },
+      {
+        "type": "text",
+        "id": "christmas_delivery_bar_primary_text",
+        "label": "Christmas delivery bar text",
+        "default": "Order by 4pm, 22 Dec for UK Christmas delivery",
+        "info": "Overrides the delivery bar text when Christmas mode is enabled."
       }
     ]
   }

@@ -33,6 +33,11 @@
     <div class="icon chevron-down" id="delivery-icon"></div>
   </header>
   <div is="delivery-content">
+    {%- if settings.enable_christmas_mode and settings.christmas_delivery_bar_primary_text != blank -%}
+      <div class="christmas-delivery-callout">
+        <p><strong>Christmas delivery:</strong> {{ settings.christmas_delivery_bar_primary_text }} (Royal Mail 1st Class Tracked).</p>
+      </div>
+    {%- endif -%}
     <h3>Free UK delivery on orders of £{{ free_delivery_threshold }} or more</h3>
     <p>Delivery to the UK will normally be made within 1- 2 working days after your order is accepted. Orders before 4pm are sent the same day Royal Mail 1st Class Tracked.</p>
     <p>Orders are shipped via Royal Mail and are delivered Monday to Saturday, excluding Bank Holidays.</p>
