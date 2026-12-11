@@ -25,17 +25,18 @@
       "type": "hero",
       "name": "Hero",
       "settings": {
-        "heading": "The Legends castle is Highly commended 🏆",
-        "subtitle": "Gift of the year 2026",
+        "heading": "Curated collections and stocking fillers",
+        "subtitle": "Christmas 2026",
         "text": "",
-        "link_text": "Buy now",
+        "link_text": "Shop",
         "link_url": "shopify://products/legends-castle",
-        "image": "shopify://shop_images/big-castle-win_8abb7fc6-8341-456b-ba60-9d249007336a.jpg",
+        "image": "shopify://shop_images/broom-home.png",
         "bg_color": "#e9d392",
         "is_text_color": true,
-        "text_color": "#564600",
+        "text_color": "#FFFFFF",
         "is_large": true,
-        "is_dark": true
+        "is_dark": true,
+        "background_image": "shopify://shop_images/bg-03.jpg"
       }
     },
     "gap_FLLJh9": {
