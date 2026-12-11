@@ -110,5 +110,17 @@
         "info": "Shown in the delivery panel for UK orders under the threshold. Use 0 to show “Charged at checkout”."
       }
     ]
+  },
+  {
+    "name": "Christmas mode",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "enable_christmas_mode",
+        "label": "Enable Christmas mode",
+        "default": false,
+        "info": "Adds festive snow on top of buttons, in the blue header bar, and across seasonal sections."
+      }
+    ]
   }
 ]

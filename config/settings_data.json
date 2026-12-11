@@ -9,6 +9,7 @@
  */
 {
   "current": {
+    "enable_christmas_mode": true,
     "heading_primary": "Hours of hands-on play",
     "text_primary": "Our sets are designed to let children play creatively while helping them develop key motor and cognitive reasoning skills.",
     "image_primary": "shopify://shop_images/about-girl.jpg",

@@ -2,7 +2,7 @@
 
 {%- assign t = template | split: '.' | first -%}
 {%- if t == 'product' or t == 'search' or t == 'collection' -%}
-  <ul is="breadcrumbs" class="christmas">
+  <ul is="breadcrumbs"{% if settings.enable_christmas_mode %} class="christmas"{% endif %}>
     <li>
       <a href="/">Home</a>
     </li>

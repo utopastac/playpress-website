@@ -28,6 +28,13 @@
       href="{{ 'theme-new.css' | asset_url }}"
       type="text/css"
     />
+    {%- if settings.enable_christmas_mode -%}
+      <link
+        rel="stylesheet"
+        href="{{ 'christmas.css' | asset_url }}"
+        type="text/css"
+      />
+    {%- endif -%}
 
     {%- if canonical_url != blank -%}
     <link rel="canonical" href="{{ canonical_url }}" />
@@ -284,7 +291,7 @@ window.sparkOptions = {
 
 </head>
 
-  <body>
+  <body{% if settings.enable_christmas_mode %} class="christmas-mode"{% endif %}>
     <!-- Google Tag Manager (noscript) -->
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5866HJRX"
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
