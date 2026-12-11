@@ -128,6 +128,24 @@
       </div>
     </section>
   </div>
+  {%- if settings.enable_christmas_mode -%}
+    <button
+      type="button"
+      class="christmas-snowman-hit"
+      aria-label="Cycle festive character"
+    ></button>
+    <script>
+      (() => {
+        const btn = document.currentScript?.previousElementSibling;
+        if (!btn) return;
+        btn.addEventListener('click', () => {
+          const root = document.documentElement;
+          const next = (Number(root.dataset.snowman) || 1) % 8 + 1;
+          root.dataset.snowman = String(next);
+        });
+      })();
+    </script>
+  {%- endif -%}
 </footer>
 
 {% schema %}

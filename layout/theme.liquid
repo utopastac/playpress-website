@@ -34,6 +34,7 @@
         href="{{ 'christmas.css' | asset_url }}"
         type="text/css"
       />
+      <script>document.documentElement.dataset.snowman = String(Math.floor(Math.random() * 8) + 1);</script>
     {%- endif -%}
 
     {%- if canonical_url != blank -%}
