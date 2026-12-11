@@ -69,8 +69,8 @@
         "subtext": "",
         "link_text": "Check it out",
         "link_url": "shopify://products/legends-castle",
-        "image": "shopify://shop_images/big-castle-win_8abb7fc6-8341-456b-ba60-9d249007336a.jpg",
-        "background_image": "shopify://shop_images/bg-2.png",
+        "image": "shopify://shop_images/promo.jpg",
+        "background_image": "shopify://shop_images/bg-02.jpg",
         "bg_color": "#B7993A",
         "text_color": "#FFFFFF",
         "layout": "left"
@@ -92,17 +92,17 @@
         "link_text_a": "Shop",
         "link_url_a": "shopify://collections/collaborations",
         "image_a": "shopify://shop_images/gruff.png",
-        "background_image_a": "shopify://shop_images/christmas_bg.png",
+        "background_image_a": "shopify://shop_images/bg-01.jpg",
         "bg_color_a": "#EBEDFA",
-        "text_color_a": "#0A122A",
+        "text_color_a": "#F5F8FF",
         "heading_b": "Spread Chsitrams cheer with a donation with every set bought",
         "subtitle_b": "Charity sets",
         "link_text_b": "Shop",
         "link_url_b": "shopify://collections/charity-sets",
         "image_b": "shopify://shop_images/rnli.png",
-        "background_image_b": "shopify://shop_images/christmas_bg.png",
+        "background_image_b": "shopify://shop_images/bg-04.jpg",
         "bg_color_b": "#EBEDFA",
-        "text_color_b": "#0A122A"
+        "text_color_b": "#FFFFFF"
       }
     },
     "a355abff-5c8f-43b0-ad9b-3a81fb94f3a3": {
