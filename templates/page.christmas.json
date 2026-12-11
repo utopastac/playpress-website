@@ -70,6 +70,7 @@
         "link_text": "Check it out",
         "link_url": "shopify://products/legends-castle",
         "image": "shopify://shop_images/big-castle-win_8abb7fc6-8341-456b-ba60-9d249007336a.jpg",
+        "background_image": "shopify://shop_images/bg-2.png",
         "bg_color": "#B7993A",
         "text_color": "#FFFFFF",
         "layout": "left"
@@ -82,58 +83,26 @@
         "size": 2
       }
     },
-    "1f4f2a30-863f-4a71-b742-2ca54d7962fe": {
-      "type": "prominent-features",
-      "blocks": {
-        "template--16135600701632__1f4f2a30-863f-4a71-b742-2ca54d7962fe-prominent_feature-1": {
-          "type": "prominent_feature",
-          "settings": {
-            "enable_image": true,
-            "image": "shopify://shop_images/mini-christmas.jpg",
-            "link_text": "Shop",
-            "link_url": "shopify://pages/playpress-minis",
-            "title": "",
-            "subtitle": "Mini sets",
-            "text": "<p>Perfect stocking fillers, and great fun for hours.</p>"
-          }
-        },
-        "template--16135600701632__1f4f2a30-863f-4a71-b742-2ca54d7962fe-prominent_feature-2": {
-          "type": "prominent_feature",
-          "settings": {
-            "enable_image": true,
-            "image": "shopify://shop_images/boat-chrtismas_6eb607c6-93c9-42c3-9631-1dcfbf725cb6.jpg",
-            "link_text": "Shop",
-            "link_url": "shopify://collections/charity-sets",
-            "title": "",
-            "subtitle": "Charity sets",
-            "text": "<p>Spread Christmas cheer with a donation for each set bought.</p>"
-          }
-        },
-        "9faa344a-e65a-4360-8033-c04743fec7ea": {
-          "type": "prominent_feature",
-          "settings": {
-            "enable_image": true,
-            "image": "shopify://shop_images/gruffalo-christmas_f9587f91-4137-4b34-a81d-14b9f491b9f9.jpg",
-            "link_text": "Shop",
-            "link_url": "shopify://collections/collaborations",
-            "title": "",
-            "subtitle": "Collaborations",
-            "text": "<p>Playsets featuring your favourite characters from beloved children stories.</p>"
-          }
-        }
-      },
-      "block_order": [
-        "template--16135600701632__1f4f2a30-863f-4a71-b742-2ca54d7962fe-prominent_feature-1",
-        "template--16135600701632__1f4f2a30-863f-4a71-b742-2ca54d7962fe-prominent_feature-2",
-        "9faa344a-e65a-4360-8033-c04743fec7ea"
-      ],
+    "split_hero_mCtDde": {
+      "type": "split-hero",
+      "name": "Split Hero",
       "settings": {
-        "title": "",
-        "text": "",
-        "grid": 3,
-        "show_signpost_link": false,
-        "link_text": "View more",
-        "link_url": ""
+        "heading_a": "Playsets featuring your favourite characters from beloved stories",
+        "subtitle_a": "Collaborations",
+        "link_text_a": "Shop",
+        "link_url_a": "shopify://collections/collaborations",
+        "image_a": "shopify://shop_images/gruff.png",
+        "background_image_a": "shopify://shop_images/christmas_bg.png",
+        "bg_color_a": "#EBEDFA",
+        "text_color_a": "#0A122A",
+        "heading_b": "Spread Chsitrams cheer with a donation with every set bought",
+        "subtitle_b": "Charity sets",
+        "link_text_b": "Shop",
+        "link_url_b": "shopify://collections/charity-sets",
+        "image_b": "shopify://shop_images/rnli.png",
+        "background_image_b": "shopify://shop_images/christmas_bg.png",
+        "bg_color_b": "#EBEDFA",
+        "text_color_b": "#0A122A"
       }
     },
     "a355abff-5c8f-43b0-ad9b-3a81fb94f3a3": {
@@ -189,7 +158,7 @@
     "68c0bc06-dba5-4ffa-b01a-72ed9611d7ba",
     "big_banner_M4p8Cf",
     "gap_AeTw9A",
-    "1f4f2a30-863f-4a71-b742-2ca54d7962fe",
+    "split_hero_mCtDde",
     "a355abff-5c8f-43b0-ad9b-3a81fb94f3a3",
     "a7f0879b-05e0-4a0a-b970-8cddcb3bff78"
   ]
