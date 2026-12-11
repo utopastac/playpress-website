@@ -1,12 +1,12 @@
 /*
-* ------------------------------------------------------------
-* IMPORTANT: The contents of this file are auto-generated.
-*
-* This file may be updated by the Shopify admin theme editor
-* or related systems. Please exercise caution as any changes
-* made to this file may be overwritten.
-* ------------------------------------------------------------
-*/
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "intro": {
@@ -24,18 +24,15 @@
       "blocks": {
         "template--16135600701632__22a59a63-5a74-47a0-8f03-eec5e802c120-gallery_image-1": {
           "type": "gallery_image",
-          "settings": {
-          }
+          "settings": {}
         },
         "template--16135600701632__22a59a63-5a74-47a0-8f03-eec5e802c120-gallery_image-2": {
           "type": "gallery_image",
-          "settings": {
-          }
+          "settings": {}
         },
         "template--16135600701632__22a59a63-5a74-47a0-8f03-eec5e802c120-gallery_image-3": {
           "type": "gallery_image",
-          "settings": {
-          }
+          "settings": {}
         }
       },
       "block_order": [
@@ -45,15 +42,44 @@
       ],
       "settings": {
         "title": "Add a title",
-        "text": "Join Santa and friends for a magical sleigh ride. Build and play with this 42 pop-out piece playset which is made from sturdy and sustainable Playboard.",
-        "product": "santas-midnight-sleigh-ride-playset",
+        "text": "Hop on board and get ready for an adventure! Join the witch and cat, along with all of the animals they meet on their journey but just remember to watch out for the dragon!",
+        "product": "room-on-the-broom-pop-out-playset",
         "layout": "left"
+      }
+    },
+    "gap_4C3nat": {
+      "type": "gap",
+      "name": "Gap",
+      "settings": {
+        "size": 1
       }
     },
     "68c0bc06-dba5-4ffa-b01a-72ed9611d7ba": {
       "type": "gap",
       "settings": {
         "size": 1
+      }
+    },
+    "big_banner_M4p8Cf": {
+      "type": "big-banner",
+      "name": "Big Banner",
+      "settings": {
+        "heading": "Legends Castle",
+        "text": "Highly commended by Gift of the Year 2026",
+        "subtext": "",
+        "link_text": "Check it out",
+        "link_url": "shopify://products/legends-castle",
+        "image": "shopify://shop_images/big-castle-win_8abb7fc6-8341-456b-ba60-9d249007336a.jpg",
+        "bg_color": "#B7993A",
+        "text_color": "#FFFFFF",
+        "layout": "left"
+      }
+    },
+    "gap_AeTw9A": {
+      "type": "gap",
+      "name": "Gap",
+      "settings": {
+        "size": 2
       }
     },
     "1f4f2a30-863f-4a71-b742-2ca54d7962fe": {
@@ -63,36 +89,36 @@
           "type": "prominent_feature",
           "settings": {
             "enable_image": true,
-            "image": "shopify:\/\/shop_images\/mini-christmas.jpg",
+            "image": "shopify://shop_images/mini-christmas.jpg",
             "link_text": "Shop",
-            "link_url": "shopify:\/\/pages\/playpress-minis",
+            "link_url": "shopify://pages/playpress-minis",
             "title": "",
             "subtitle": "Mini sets",
-            "text": "<p>Perfect stocking fillers, and great fun for hours.<\/p>"
+            "text": "<p>Perfect stocking fillers, and great fun for hours.</p>"
           }
         },
         "template--16135600701632__1f4f2a30-863f-4a71-b742-2ca54d7962fe-prominent_feature-2": {
           "type": "prominent_feature",
           "settings": {
             "enable_image": true,
-            "image": "shopify:\/\/shop_images\/boat-chrtismas_6eb607c6-93c9-42c3-9631-1dcfbf725cb6.jpg",
+            "image": "shopify://shop_images/boat-chrtismas_6eb607c6-93c9-42c3-9631-1dcfbf725cb6.jpg",
             "link_text": "Shop",
-            "link_url": "shopify:\/\/collections\/charity-sets",
+            "link_url": "shopify://collections/charity-sets",
             "title": "",
             "subtitle": "Charity sets",
-            "text": "<p>Spread Christmas cheer with a donation for each set bought.<\/p>"
+            "text": "<p>Spread Christmas cheer with a donation for each set bought.</p>"
           }
         },
         "9faa344a-e65a-4360-8033-c04743fec7ea": {
           "type": "prominent_feature",
           "settings": {
             "enable_image": true,
-            "image": "shopify:\/\/shop_images\/gruffalo-christmas_f9587f91-4137-4b34-a81d-14b9f491b9f9.jpg",
+            "image": "shopify://shop_images/gruffalo-christmas_f9587f91-4137-4b34-a81d-14b9f491b9f9.jpg",
             "link_text": "Shop",
-            "link_url": "shopify:\/\/collections\/collaborations",
+            "link_url": "shopify://collections/collaborations",
             "title": "",
             "subtitle": "Collaborations",
-            "text": "<p>Playsets featuring your favourite characters from beloved children stories.<\/p>"
+            "text": "<p>Playsets featuring your favourite characters from beloved children stories.</p>"
           }
         }
       },
@@ -122,25 +148,25 @@
         "template--16135600701632__a7f0879b-05e0-4a0a-b970-8cddcb3bff78-product-1": {
           "type": "product",
           "settings": {
-            "product": "farmyard-playset"
+            "product": "garden-insects"
           }
         },
         "template--16135600701632__a7f0879b-05e0-4a0a-b970-8cddcb3bff78-product-2": {
           "type": "product",
           "settings": {
-            "product": "space-ranger-eco-friendly-playset"
+            "product": "new-zealand-animals"
           }
         },
         "template--16135600701632__a7f0879b-05e0-4a0a-b970-8cddcb3bff78-product-3": {
           "type": "product",
           "settings": {
-            "product": "tower-bridge"
+            "product": "woodland-animals"
           }
         },
         "83131f91-47bb-45be-9e02-655e8ee0b867": {
           "type": "product",
           "settings": {
-            "product": "knights-castle-eco-friendly-playset"
+            "product": "australian-animals"
           }
         }
       },
@@ -159,7 +185,10 @@
   "order": [
     "intro",
     "22a59a63-5a74-47a0-8f03-eec5e802c120",
+    "gap_4C3nat",
     "68c0bc06-dba5-4ffa-b01a-72ed9611d7ba",
+    "big_banner_M4p8Cf",
+    "gap_AeTw9A",
     "1f4f2a30-863f-4a71-b742-2ca54d7962fe",
     "a355abff-5c8f-43b0-ad9b-3a81fb94f3a3",
     "a7f0879b-05e0-4a0a-b970-8cddcb3bff78"
