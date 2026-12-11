@@ -30,13 +30,13 @@
         "text": "",
         "link_text": "Shop",
         "link_url": "shopify://pages/christmas",
-        "image": "shopify://shop_images/broom-home.png",
+        "image": "shopify://shop_images/broom-home_d7f451dd-b309-4b83-bdfb-ae6b8109e6a2.png",
         "bg_color": "#e9d392",
         "is_text_color": true,
         "text_color": "#FFFFFF",
         "is_large": true,
         "is_dark": true,
-        "background_image": "shopify://shop_images/bg-03.jpg"
+        "background_image": "shopify://shop_images/christmas-bokeh-green_1.jpg"
       }
     },
     "gap_FLLJh9": {
