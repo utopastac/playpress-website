@@ -146,43 +146,11 @@
         "collection": "under-10"
       }
     },
-    "a7f0879b-05e0-4a0a-b970-8cddcb3bff78": {
-      "type": "product-promos-individual",
-      "blocks": {
-        "template--16135600701632__a7f0879b-05e0-4a0a-b970-8cddcb3bff78-product-1": {
-          "type": "product",
-          "settings": {
-            "product": "garden-insects"
-          }
-        },
-        "template--16135600701632__a7f0879b-05e0-4a0a-b970-8cddcb3bff78-product-2": {
-          "type": "product",
-          "settings": {
-            "product": "new-zealand-animals"
-          }
-        },
-        "template--16135600701632__a7f0879b-05e0-4a0a-b970-8cddcb3bff78-product-3": {
-          "type": "product",
-          "settings": {
-            "product": "woodland-animals"
-          }
-        },
-        "83131f91-47bb-45be-9e02-655e8ee0b867": {
-          "type": "product",
-          "settings": {
-            "product": "australian-animals"
-          }
-        }
-      },
-      "block_order": [
-        "template--16135600701632__a7f0879b-05e0-4a0a-b970-8cddcb3bff78-product-1",
-        "template--16135600701632__a7f0879b-05e0-4a0a-b970-8cddcb3bff78-product-2",
-        "template--16135600701632__a7f0879b-05e0-4a0a-b970-8cddcb3bff78-product-3",
-        "83131f91-47bb-45be-9e02-655e8ee0b867"
-      ],
+    "gap_fjmd3Y": {
+      "type": "gap",
+      "name": "Gap",
       "settings": {
-        "title": "More great gifts",
-        "text": ""
+        "size": 2
       }
     }
   },
@@ -198,6 +166,6 @@
     "split_hero_mCtDde",
     "a355abff-5c8f-43b0-ad9b-3a81fb94f3a3",
     "product_carousel_UKHFAh",
-    "a7f0879b-05e0-4a0a-b970-8cddcb3bff78"
+    "gap_fjmd3Y"
   ]
 }
