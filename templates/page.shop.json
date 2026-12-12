@@ -15,9 +15,9 @@
       "settings": {
         "title": "",
         "text": "",
-        "text_color": "#2d3788",
-        "bg_color_1": "#a7e5a3",
-        "bg_color_2": "#cafac7",
+        "text_color": "#FFFFFF",
+        "bg_color_1": "#006D21",
+        "bg_color_2": "#006D21",
         "collection": "new-sets"
       }
     },
