@@ -8,7 +8,7 @@
   --christmas-snowman: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='96' viewBox='0 0 80 96'%3E%3Cpath d='M16 56L4 46M64 56L76 45M9 50L7 43M71 49L74 42' stroke='%237c4a2d' stroke-width='2.6' stroke-linecap='round'/%3E%3Ccircle cx='40' cy='69' r='22' fill='%23ffffff' stroke='%23dbeafe' stroke-width='1.5'/%3E%3Ccircle cx='40' cy='40' r='15' fill='%23ffffff' stroke='%23dbeafe' stroke-width='1.5'/%3E%3Ccircle cx='40' cy='62' r='2.1' fill='%2319226b'/%3E%3Ccircle cx='40' cy='70' r='2.1' fill='%2319226b'/%3E%3Ccircle cx='40' cy='78' r='2.1' fill='%2319226b'/%3E%3Crect x='26' y='50' width='28' height='6.5' rx='3.2' fill='%23b8233e'/%3E%3Cpath d='M45 53L53 68L46 70L40 55Z' fill='%239e1b33'/%3E%3Crect x='28' y='52' width='24' height='1.6' fill='%23fab638'/%3E%3Ccircle cx='35' cy='37' r='1.8' fill='%230a122a'/%3E%3Ccircle cx='45' cy='37' r='1.8' fill='%230a122a'/%3E%3Cpath d='M40 40L51 42L40 44Z' fill='%23f9a200'/%3E%3Cpath d='M35 46C38 48 42 48 45 46' stroke='%230a122a' stroke-width='1.6' stroke-linecap='round' fill='none'/%3E%3Crect x='24' y='24' width='32' height='4' rx='2' fill='%230a122a'/%3E%3Crect x='29' y='9' width='22' height='16' rx='2' fill='%230a122a'/%3E%3Crect x='29' y='20' width='22' height='4' fill='%23b8233e'/%3E%3Crect x='37.5' y='19.5' width='5' height='5' rx='1' fill='none' stroke='%23fab638' stroke-width='1.4'/%3E%3C/svg%3E");
   --christmas-snowdrift-bottom: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='12' viewBox='0 0 200 12' preserveAspectRatio='none'%3E%3Cpath d='M0 12V6.5C18 6.5 26 3 44 3C62 3 70 7.5 92 7.5C114 7.5 124 2.5 146 2.5C168 2.5 180 6.5 200 6.5V12Z' fill='%23dbeafe' fill-opacity='0.45'/%3E%3Cpath d='M0 12V7.5C18 7.5 26 4.2 44 4.2C62 4.2 70 8.5 92 8.5C114 8.5 124 3.8 146 3.8C168 3.8 180 7.5 200 7.5V12Z' fill='%23ffffff'/%3E%3C/svg%3E");
   --christmas-snowdrift-top: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='12' viewBox='0 0 200 12' preserveAspectRatio='none'%3E%3Cpath d='M0 0V5.5C18 5.5 26 9 44 9C62 9 70 4.5 92 4.5C114 4.5 124 9.5 146 9.5C168 9.5 180 5.5 200 5.5V0Z' fill='%23dbeafe' fill-opacity='0.45'/%3E%3Cpath d='M0 0V4.5C18 4.5 26 7.8 44 7.8C62 7.8 70 3.5 92 3.5C114 3.5 124 8.2 146 8.2C168 8.2 180 4.5 200 4.5V0Z' fill='%23ffffff'/%3E%3C/svg%3E");
-  --christmas-snowdrift-delivery: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='960' height='140' viewBox='0 0 960 140' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='g1' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%23f4f8ff'/%3E%3Cstop offset='100%25' stop-color='%23c8dcf9'/%3E%3C/linearGradient%3E%3ClinearGradient id='g2' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%23f8fbff'/%3E%3Cstop offset='100%25' stop-color='%23dce9fc'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M0 0V108C58 108 98 136 158 136C218 136 258 88 322 88C386 88 426 128 492 128C558 128 598 82 664 82C730 82 772 134 838 134C894 134 926 108 960 108V0Z' fill='url(%23g1)' fill-opacity='0.8'/%3E%3Cpath d='M0 0V96C62 96 106 122 170 122C234 122 274 74 338 74C402 74 442 114 508 114C574 114 614 70 680 70C746 70 788 120 854 120C908 120 932 96 960 96V0Z' fill='url(%23g2)'/%3E%3Cpath d='M0 0V6C40 6 62 12 102 12C142 12 164 4 204 4C244 4 266 12 306 12C346 12 368 4 408 4C448 4 470 12 510 12C550 12 572 4 612 4C652 4 674 12 714 12C754 12 776 4 816 4C856 4 878 12 918 12C938 12 950 6 960 6V0Z' fill='%23a81e37'/%3E%3C/svg%3E");
+  --christmas-snowdrift-delivery: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='960' height='140' viewBox='0 0 960 140' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='g1' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%23f4f8ff'/%3E%3Cstop offset='100%25' stop-color='%23c8dcf9'/%3E%3C/linearGradient%3E%3ClinearGradient id='g2' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%23f8fbff'/%3E%3Cstop offset='100%25' stop-color='%23dce9fc'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M0 0V108C58 108 98 136 158 136C218 136 258 88 322 88C386 88 426 128 492 128C558 128 598 82 664 82C730 82 772 134 838 134C894 134 926 108 960 108V0Z' fill='url(%23g1)' fill-opacity='0.8'/%3E%3Cpath d='M0 0V96C62 96 106 122 170 122C234 122 274 74 338 74C402 74 442 114 508 114C574 114 614 70 680 70C746 70 788 120 854 120C908 120 932 96 960 96V0Z' fill='url(%23g2)'/%3E%3Cpath d='M0 0V4C48 4 48 12 96 12S144 4 192 4S240 12 288 12S336 4 384 4S432 12 480 12S528 4 576 4S624 12 672 12S720 4 768 4S816 12 864 12S912 4 960 4V0Z' fill='%23a81e37'/%3E%3C/svg%3E");
   --christmas-button-snow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='14' viewBox='0 0 160 14' preserveAspectRatio='none'%3E%3Cpath d='M0 0H160V4.5C151 4.5 146 9.5 137 9.5C128 9.5 123 5 113 5C103 5 98 11.5 87 11.5C76 11.5 71 5.5 60 5.5C49 5.5 44 10 34 10C24 10 18 5 9 5C4 5 2 4.5 0 4.5Z' fill='%23cfe4ff' fill-opacity='0.75'/%3E%3Cpath d='M0 0H160V3.5C151 3.5 146 8 137 8C128 8 123 3.8 113 3.8C103 3.8 98 10 87 10C76 10 71 4.2 60 4.2C49 4.2 44 8.5 34 8.5C24 8.5 18 3.8 9 3.8C4 3.8 2 3.5 0 3.5Z' fill='%23ffffff'/%3E%3C/svg%3E");
 }
 
@@ -163,6 +163,11 @@ a[is="delivery-bar"].christmas {
     background: var(--christmas-snowdrift-delivery) top left / 960px 140px repeat-x;
   }
 
+  body.christmas-mode:has(div[is="cart"]) &::before {
+    height: 4.8rem;
+    background-size: 960px 48px;
+  }
+
   &:hover {
     background:
       var(--christmas-snowdrift-top) top left / 200px 9px repeat-x,
@@ -213,6 +218,80 @@ body.christmas-mode .christmas-delivery-callout {
 
   & strong {
     color: var(--color-yolk-1000) !important;
+  }
+}
+
+/* ─── Page features (Awards / Stockists) ─────────────────────────── */
+
+body.christmas-mode div[is="page-features"] a[is="page-feature"] {
+  &:nth-child(1) h3[is="label"] {
+    color: #a81e37;
+  }
+
+  &:nth-child(2) {
+    background:
+      var(--christmas-button-snow) top left / 160px 12px repeat-x,
+      var(--christmas-snow-tile-fine) 0 0 / 90px 90px repeat,
+      #1d5e4d;
+    box-shadow:
+      inset 0 1px 0 rgb(191 219 254 / 0.7),
+      var(--shadow-inset-surface);
+  }
+
+  &:nth-child(3) {
+    background:
+      var(--christmas-button-snow) top left / 160px 12px repeat-x,
+      var(--christmas-snow-tile-fine) 0 0 / 90px 90px repeat,
+      #a81e37;
+    box-shadow:
+      inset 0 1px 0 rgb(191 219 254 / 0.7),
+      var(--shadow-inset-surface);
+  }
+}
+
+/* ─── Big banner snow cap overlay ─────────────────────────────────── */
+
+body.christmas-mode section[is="big-banner"] .banner-content {
+  position: relative;
+
+  &::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1.4rem;
+    pointer-events: none;
+    z-index: 3;
+    background: var(--christmas-button-snow) top left / 220px 14px repeat-x;
+    box-shadow: inset 0 1px 0 rgb(191 219 254 / 0.7);
+  }
+}
+
+/* ─── Collection tiles ────────────────────────────────────────────── */
+
+body.christmas-mode .collection-promo {
+  background:
+    var(--christmas-button-snow) top left / 160px 12px repeat-x,
+    linear-gradient(180deg, #eef4ff 0%, var(--color-blue-100) 100%);
+  box-shadow:
+    inset 0 1px 0 rgb(191 219 254 / 0.7),
+    var(--shadow-inset-surface);
+}
+
+/* ─── Cart delivery progress bar ──────────────────────────────────── */
+
+body.christmas-mode .cart-postage {
+  & .cart-postage__bar {
+    background: rgb(184 35 62 / 0.16);
+  }
+
+  & .cart-postage__bar-fill {
+    background: repeating-linear-gradient(
+      -45deg,
+      #b8233e 0 6px,
+      #ffffff 6px 11px
+    );
   }
 }
 
