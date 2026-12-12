@@ -281,7 +281,7 @@ body.christmas-mode .collection-promo {
 
 /* ─── Cart delivery progress bar ──────────────────────────────────── */
 
-body.christmas-mode .cart-postage {
+body.christmas-mode div[is="cart"] .cart-postage .cart-postage__status {
   & .cart-postage__bar {
     background: rgb(184 35 62 / 0.16);
   }
@@ -325,6 +325,12 @@ body.christmas-mode :is(
 /* ─── Footer snowfall ─────────────────────────────────────────────── */
 
 body.christmas-mode footer[is="footer"] {
+  border-top: 12px solid transparent;
+  border-image: repeating-linear-gradient(
+    -45deg,
+    #b8233e 0 12px,
+    #ffffff 12px 24px
+  ) 12;
   padding-bottom: var(--space-10);
 
   & > div:not([is="playpress-pete"]) {
