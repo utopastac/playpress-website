@@ -138,6 +138,11 @@ ul[is="breadcrumbs"].christmas {
 
 /* ─── Delivery bar ────────────────────────────────────────────────── */
 
+body.christmas-mode main#main {
+  position: relative;
+  z-index: 0;
+}
+
 a[is="delivery-bar"].christmas {
   background:
     var(--christmas-snowdrift-top) top left / 200px 9px repeat-x,
