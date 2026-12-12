@@ -19,6 +19,29 @@
         "show_delivery_info": false
       }
     },
+    "big_banner_PTdMXF": {
+      "type": "big-banner",
+      "name": "Big Banner",
+      "settings": {
+        "heading": "Only £6 each!",
+        "text": "Collect all of our perfect stocking filler Gruffalo mini sets",
+        "subtext": "",
+        "link_text": "Buy now",
+        "link_url": "shopify://collections/gruffalo-playsets",
+        "image": "shopify://shop_images/gruffalo_minis.png",
+        "background_image": "shopify://shop_images/christmas-bokeh-teal_2.jpg",
+        "bg_color": "#2D8872",
+        "text_color": "#FFFFFF",
+        "layout": "right"
+      }
+    },
+    "gap_Lq7DzT": {
+      "type": "gap",
+      "name": "Gap",
+      "settings": {
+        "size": 2
+      }
+    },
     "22a59a63-5a74-47a0-8f03-eec5e802c120": {
       "type": "product-promo-large",
       "blocks": {
@@ -71,8 +94,8 @@
         "link_url": "shopify://products/legends-castle",
         "image": "shopify://shop_images/promo.png",
         "background_image": "shopify://shop_images/christmas-bokeh-blue_1.jpg",
-        "bg_color": "#B7993A",
-        "text_color": "#FFFFFF",
+        "bg_color": "#b7993a",
+        "text_color": "#ffffff",
         "layout": "left"
       }
     },
@@ -91,24 +114,36 @@
         "subtitle_a": "Collaborations",
         "link_text_a": "Shop",
         "link_url_a": "shopify://collections/collaborations",
-        "image_a": "shopify://shop_images/gruff.jpg",
+        "image_a": "shopify://shop_images/hungry.jpg",
         "background_image_a": "shopify://shop_images/christmas-bokeh-crimson_1.jpg",
-        "bg_color_a": "#EBEDFA",
-        "text_color_a": "#F5F8FF",
+        "bg_color_a": "#ebedfa",
+        "text_color_a": "#f5f8ff",
         "heading_b": "Spread Christmas cheer with a donation with every set bought",
         "subtitle_b": "Charity sets",
         "link_text_b": "Shop",
         "link_url_b": "shopify://collections/charity-sets",
         "image_b": "shopify://shop_images/rnli_bc541e4a-22bd-43f1-a62b-e5fc2fbf5802.jpg",
         "background_image_b": "shopify://shop_images/christmas-bokeh-green_1.jpg",
-        "bg_color_b": "#EBEDFA",
-        "text_color_b": "#FFFFFF"
+        "bg_color_b": "#ebedfa",
+        "text_color_b": "#ffffff"
       }
     },
     "a355abff-5c8f-43b0-ad9b-3a81fb94f3a3": {
       "type": "gap",
       "settings": {
         "size": 2
+      }
+    },
+    "product_carousel_UKHFAh": {
+      "type": "product-carousel",
+      "name": "Product carousel",
+      "settings": {
+        "title": "More great gifts £10 and under",
+        "text": "",
+        "text_color": "#FFFFFF",
+        "bg_color_1": "#B7993A",
+        "bg_color_2": "#2D3788",
+        "collection": "under-10"
       }
     },
     "a7f0879b-05e0-4a0a-b970-8cddcb3bff78": {
@@ -153,6 +188,8 @@
   },
   "order": [
     "intro",
+    "big_banner_PTdMXF",
+    "gap_Lq7DzT",
     "22a59a63-5a74-47a0-8f03-eec5e802c120",
     "gap_4C3nat",
     "68c0bc06-dba5-4ffa-b01a-72ed9611d7ba",
@@ -160,6 +197,7 @@
     "gap_AeTw9A",
     "split_hero_mCtDde",
     "a355abff-5c8f-43b0-ad9b-3a81fb94f3a3",
+    "product_carousel_UKHFAh",
     "a7f0879b-05e0-4a0a-b970-8cddcb3bff78"
   ]
 }
