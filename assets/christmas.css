@@ -160,13 +160,12 @@ a[is="delivery-bar"].christmas {
     width: 100%;
     height: 1.2rem;
     pointer-events: none;
-    z-index: 1;
+    z-index: 0;
     background: var(--christmas-delivery-wave) top left / 960px 12px repeat-x;
   }
 
   body.christmas-mode.is-home &::before {
     height: 14rem;
-    z-index: 0;
     background: var(--christmas-snowdrift-delivery) top left / 960px 140px repeat-x;
   }
 
