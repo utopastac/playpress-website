@@ -287,7 +287,7 @@ window.sparkOptions = {
 
 </head>
 
-  <body{% if settings.enable_christmas_mode %} class="christmas-mode"{% endif %}>
+  <body{% if settings.enable_christmas_mode %} class="christmas-mode{% if request.page_type == 'index' %} is-home{% endif %}"{% endif %}>
     <!-- Google Tag Manager (noscript) -->
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5866HJRX"
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
