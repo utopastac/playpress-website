@@ -3,15 +3,18 @@
 <div is="shop">
   {% render 'section-header', title: collection.title, text: collection.description, large: true, center: true %}
 
-  <div is="product-promos">
-    <div class="four">
-      {%- for product in collection.products -%}
-        {%- if product.available -%}
-          {% render 'product-promo', product: product %}
-        {%- endif -%}
-      {%- endfor -%}
-    </div>
-  </div>
+  {%- assign use_dynamic_grid = true -%}
+  {%- if section.settings.dynamic_grid == false -%}
+    {%- assign use_dynamic_grid = false -%}
+  {%- endif -%}
+
+  {% render 'product-promos-grid',
+    products: collection.products,
+    dynamic_grid: use_dynamic_grid,
+    show_filtering_options: section.settings.show_filtering_options,
+    show_sorting_options: section.settings.show_sorting_options,
+    excluded_collections: section.settings.excluded_collections
+  %}
 </div>
 
 {% schema %}
@@ -22,6 +25,32 @@
   "enabled_on": {
     "templates": ["collection"]
   },
-  "settings": []
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "dynamic_grid",
+      "label": "Dynamic grid layout",
+      "default": true,
+      "info": "Spans featured products across multiple columns and rows on tablet and desktop."
+    },
+    {
+      "type": "checkbox",
+      "id": "show_sorting_options",
+      "label": "Show Sort options",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "show_filtering_options",
+      "label": "Show Filter options",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "excluded_collections",
+      "label": "Excluded Collections",
+      "info": "Comma-separated list of collection handles to exclude from the filter (e.g., 'all,frontpage')"
+    }
+  ]
 }
 {% endschema %}

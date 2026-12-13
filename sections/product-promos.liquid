@@ -1,160 +1,18 @@
-<script src="{{ 'product-sorting.js' | asset_url }}" defer></script>
-{{ 'product-promos.css' | asset_url | stylesheet_tag }}
-
 <section is="section">
   
   {% render 'section-header', title: section.settings.title, text: section.settings.text %}
 
   {%- assign collection = collections[section.settings.collection] -%}
-  {% assign products = collection.products %}
   {%- assign product_limit = section.settings.grid | times: section.settings.rows -%}
 
-  {%- comment -%} Collect all unique collections, age ranges, and price range for filtering {%- endcomment -%}
-  {%- if section.settings.show_filtering_options -%}
-    {%- assign excluded_collections_string = section.settings.excluded_collections | strip -%}
-    {%- assign excluded_collections = excluded_collections_string | split: ',' -%}
-    {%- assign all_collections = '' -%}
-    {%- assign all_age_ranges = '' -%}
-    {%- assign has_new_products = false -%}
-    {%- assign has_award_products = false -%}
-    {%- assign has_travel_sized_products = false -%}
-    {%- assign has_pieces_products = false -%}
-    {%- assign min_price = 999999 -%}
-    {%- assign max_price = 0 -%}
-    {%- for product in products limit: product_limit -%}
-      {%- if product.available -%}
-        {%- for product_collection in product.collections -%}
-          {%- assign should_exclude = false -%}
-          {%- if excluded_collections_string != '' -%}
-            {%- for excluded_handle in excluded_collections -%}
-              {%- assign excluded_handle_trimmed = excluded_handle | strip -%}
-              {%- if product_collection.handle == excluded_handle_trimmed -%}
-                {%- assign should_exclude = true -%}
-                {%- break -%}
-              {%- endif -%}
-            {%- endfor -%}
-          {%- endif -%}
-          {%- unless all_collections contains product_collection.handle or should_exclude -%}
-            {%- if all_collections == '' -%}
-              {%- assign all_collections = product_collection.handle -%}
-            {%- else -%}
-              {%- assign all_collections = all_collections | append: ',' | append: product_collection.handle -%}
-            {%- endif -%}
-          {%- endunless -%}
-        {%- endfor -%}
-        {%- if product.metafields.product.is_new == true -%}
-          {%- assign has_new_products = true -%}
-        {%- endif -%}
-        {%- if product.metafields.custom.award.value != blank and product.metafields.custom.award.value.award_status != blank -%}
-          {%- assign has_award_products = true -%}
-        {%- endif -%}
-        {%- if product.tags contains 'mini' -%}
-          {%- assign has_travel_sized_products = true -%}
-        {%- endif -%}
-        {%- if product.metafields.product.pieces != blank -%}
-          {%- assign has_pieces_products = true -%}
-        {%- endif -%}
-        {%- if product.metafields.product.age_range != blank -%}
-          {%- assign age_range = product.metafields.product.age_range | strip -%}
-          {%- unless all_age_ranges contains age_range -%}
-            {%- if all_age_ranges == '' -%}
-              {%- assign all_age_ranges = age_range -%}
-            {%- else -%}
-              {%- assign all_age_ranges = all_age_ranges | append: ',' | append: age_range -%}
-            {%- endif -%}
-          {%- endunless -%}
-        {%- endif -%}
-        {%- assign product_price_num = product.price | money_without_currency | remove: ',' | times: 1 -%}
-        {%- if product_price_num < min_price -%}
-          {%- assign min_price = product_price_num -%}
-        {%- endif -%}
-        {%- if product_price_num > max_price -%}
-          {%- assign max_price = product_price_num -%}
-        {%- endif -%}
-      {%- endif -%}
-    {%- endfor -%}
-  {%- endif -%}
-
-  <div class="product-layout-wrapper">
-    {% if section.settings.show_filtering_options %}
-      <div id="filter-modal" class="filter-modal">
-        <header>
-          <div class="header-title">
-            <h2 is="label">Filter Products</h2>
-          </div>
-          <div id="filter-modal-close" class="filter-close">
-            <div class="icon close"></div>
-          </div>
-        </header>
-        <div class="filter-content">
-          {% render 'product-filter-content', all_collections: all_collections, all_age_ranges: all_age_ranges, show_new_filter: has_new_products, show_award_filter: has_award_products, show_travel_filter: has_travel_sized_products, show_pieces_filter: has_pieces_products, id_prefix: '' %}
-        </div>
-        <footer>
-          <button id="filter-modal-apply" class="filter-apply-button" is="button" type="button">
-            Apply filters
-          </button>
-        </footer>
-      </div>
-
-    {% endif %}
-
-    <div class="product-controls">
-      {% if section.settings.show_filtering_options %}
-        <div class="product-filter-controls">
-          <button id="filter-toggle" class="filter-toggle-button" type="button">
-            Filters
-          </button>
-        </div>
-      {% endif %}
-      {% if section.settings.show_sorting_options %}
-        <div class="product-sorting">
-          <button id="sort-toggle" class="sort-toggle-button" type="button" aria-haspopup="listbox" aria-expanded="false">
-            <span class="sort-label">Sort:</span>
-            <span id="sort-selected" class="sort-selected">Featured</span>
-            <span class="sort-arrow"></span>
-          </button>
-          <div id="sort-dropdown" class="sort-dropdown" role="listbox">
-            <button class="sort-option" data-value="featured" type="button" role="option" aria-selected="true">Featured</button>
-            <button class="sort-option" data-value="created-descending" type="button" role="option">Newest</button>
-            <button class="sort-option" data-value="price-ascending" type="button" role="option">Price: Low to High</button>
-            <button class="sort-option" data-value="price-descending" type="button" role="option">Price: High to Low</button>
-            <button class="sort-option" data-value="title-ascending" type="button" role="option">Alphabetical: A-Z</button>
-            <button class="sort-option" data-value="title-descending" type="button" role="option">Alphabetical: Z-A</button>
-          </div>
-          <select id="sort-by" class="sort-by-select" hidden aria-hidden="true">
-            <option value="featured">Sort: Featured</option>
-            <option value="created-descending">Sort: Newest</option>
-            <option value="price-ascending">Sort: Price: Low to High</option>
-            <option value="price-descending">Sort: Price: High to Low</option>
-            <option value="title-ascending">Sort: Alphabetical: A-Z</option>
-            <option value="title-descending">Sort: Alphabetical: Z-A</option>
-          </select>
-        </div>
-      {% endif %}
-    </div>
-
-    <div class="product-grid-wrapper">
-      {% if section.settings.show_filtering_options %}
-        <div id="filter-sidebar" class="filter-sidebar">
-          <div class="filter-content">
-            {% render 'product-filter-content', all_collections: all_collections, all_age_ranges: all_age_ranges, show_new_filter: has_new_products, show_award_filter: has_award_products, show_travel_filter: has_travel_sized_products, show_pieces_filter: has_pieces_products, id_prefix: 'sidebar' %}
-          </div>
-        </div>
-      {% endif %}
-
-      <div class="product-content-wrapper">
-  <div is="product-promos" class="product-promos-container{% if section.settings.dynamic_grid %} dynamic-grid{% endif %}">
-    <div class="product-grid">
-      {% for product in products limit: product_limit %}
-        {%- if product.available -%}
-          {% render 'product-promo', product: product %}
-        {%- endif -%}
-      {% endfor %}
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
+  {% render 'product-promos-grid',
+    products: collection.products,
+    product_limit: product_limit,
+    dynamic_grid: section.settings.dynamic_grid,
+    show_filtering_options: section.settings.show_filtering_options,
+    show_sorting_options: section.settings.show_sorting_options,
+    excluded_collections: section.settings.excluded_collections
+  %}
 
   {% render 'signpost', section: section, button: true, center: true %}
 
