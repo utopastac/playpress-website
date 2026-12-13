@@ -350,8 +350,6 @@ body.christmas-mode [is="product-carousel-item"] {
   }
 
   & .content {
-    border-top: 2px solid var(--color-yolk-1000);
-
     &::before {
       content: "";
       position: absolute;
