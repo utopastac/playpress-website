@@ -26,8 +26,12 @@
   <header>
     <div class="delivery-summary">
       <span><div class="icon delivery"></div>Delivery information</span>
-      <p class="delivery-subline">
-        UK delivery {{ uk_charge_below }} | Free for orders over £{{ free_delivery_threshold }}
+      <p class="delivery-subline" data-postage-subline>
+        {%- if postage_met -%}
+          Free UK delivery unlocked | Royal Mail 1st Class Tracked
+        {%- else -%}
+          UK delivery {{ uk_charge_below }} | Free for orders over £{{ free_delivery_threshold }}
+        {%- endif -%}
       </p>
     </div>
     <div class="icon chevron-down" id="delivery-icon"></div>
@@ -39,11 +43,11 @@
       </div>
     {%- endif -%}
     <h3>Free UK delivery on orders of £{{ free_delivery_threshold }} or more</h3>
-    <p>Delivery to the UK will normally be made within 1- 2 working days after your order is accepted. Orders before 4pm are sent the same day Royal Mail 1st Class Tracked.</p>
+    <p>Delivery to the UK will normally be made within 1-2 working days after your order is accepted. Orders before 4pm are sent the same day Royal Mail 1st Class Tracked.</p>
     <p>Orders are shipped via Royal Mail and are delivered Monday to Saturday, excluding Bank Holidays.</p>
 
     <h3>Delivery to the rest of the world</h3>
-    <p>Delivery to the rest of the World will normally be made within 5- 10 working days after your order is accepted.</p>
+    <p>Delivery to the rest of the World will normally be made within 5-10 working days after your order is accepted.</p>
 
     <div is="delivery-charges">
       <h4>Delivery charges</h4>

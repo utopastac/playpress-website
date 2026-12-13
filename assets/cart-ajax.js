@@ -499,6 +499,14 @@ window.addEventListener('load', () => {
     if (charge) {
       charge.textContent = met ? 'Free' : chargeLabel;
     }
+
+    const subline = delivery.querySelector('[data-postage-subline]');
+    if (subline) {
+      const thresholdLabel = delivery.dataset.postageThresholdLabel || '£10';
+      subline.textContent = met
+        ? 'Free UK delivery unlocked | Royal Mail 1st Class Tracked'
+        : `UK delivery ${chargeLabel} | Free for orders over ${thresholdLabel}`;
+    }
   }
 
   function toggleDiscountForm(forceOpen) {

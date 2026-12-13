@@ -317,6 +317,23 @@ div[is="product"] {
     }
   }
 
+  & .product-dispatch-note {
+    display: flex;
+    align-items: center;
+    gap: var(--space-1);
+    font-size: var(--text-body-4);
+    line-height: var(--leading-snug);
+    color: var(--color-text-muted);
+    margin: 0 0 var(--space-2);
+
+    & .icon {
+      flex-shrink: 0;
+      width: var(--space-2-5);
+      height: var(--space-2-5);
+      background: var(--color-blue-1000);
+    }
+  }
+
   @media (width >= 770px) {
     & > div section {
       display: grid;

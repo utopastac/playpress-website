@@ -71,6 +71,12 @@
               <p>Sold Out</p>
             {%- endif -%}
           {% endform %}
+          {%- if product.available -%}
+            <p class="product-dispatch-note">
+              <span class="icon delivery" aria-hidden="true"></span>
+              <span>Order before 4pm for same-day Royal Mail 1st Class Tracked dispatch</span>
+            </p>
+          {%- endif -%}
           </div>
         </div>
 
