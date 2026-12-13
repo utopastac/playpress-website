@@ -168,6 +168,10 @@ a[is="delivery-bar"].christmas {
     background-size: 960px 48px;
   }
 
+  body.christmas-mode:has(div[is="product"]) &::before {
+    display: none;
+  }
+
   &:hover {
     background:
       var(--christmas-snowdrift-top) top left / 200px 9px repeat-x,
