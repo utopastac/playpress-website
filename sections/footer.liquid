@@ -57,7 +57,7 @@
           <li>
             <a is="product-link" href="{{ product.url }}">
               <img
-                alt="{{ product.featured_image.alt }}"
+                alt="{{ product.featured_image.alt | default: product.title | escape }}"
                 src="{{ product.featured_media | image_url: width: 400 }}"
                 loading="lazy"
                 width="400"

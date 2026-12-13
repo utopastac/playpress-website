@@ -143,7 +143,7 @@
       {% endif %}
 
       <div class="product-content-wrapper">
-  <div is="product-promos" class="product-promos-container">
+  <div is="product-promos" class="product-promos-container{% if section.settings.dynamic_grid %} dynamic-grid{% endif %}">
     <div class="product-grid">
       {% for product in products limit: product_limit %}
         {%- if product.available -%}
@@ -198,6 +198,13 @@
       "max": 20,
       "step": 1,
       "default": 2
+    },
+    {
+      "type": "checkbox",
+      "id": "dynamic_grid",
+      "label": "Dynamic grid layout",
+      "default": false,
+      "info": "Spans featured products across multiple columns and rows on tablet and desktop."
     },
     {
       "type": "checkbox",

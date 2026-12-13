@@ -17,7 +17,7 @@
         {%- else -%}
           <img
             src="{{ section.settings.image | image_url: width: 2048 }}"
-            alt="{{ section.settings.image.alt }}"
+            alt="{{ section.settings.image.alt | default: section.settings.heading | escape }}"
             width="900"
             height="600"
             is="in-action"

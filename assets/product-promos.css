@@ -16,6 +16,54 @@ div[is="product-promos"] {
                 visibility var(--duration-fast) var(--ease-standard);
     min-width: 0;
   }
+
+  &.dynamic-grid > div {
+    grid-auto-flow: dense;
+
+    @container product-list-container (width > 770px) {
+      & .product-item:nth-child(6n + 1) {
+        grid-column: span 2;
+        grid-row: span 2;
+
+        & > a {
+          display: flex;
+          flex-direction: column;
+          flex: 1;
+          min-height: 0;
+        }
+
+        & .image {
+          flex: 1;
+          aspect-ratio: auto;
+          min-height: 0;
+        }
+
+        & .content h3,
+        & .content p {
+          font-size: var(--text-body-1);
+        }
+      }
+    }
+
+    @container product-list-container (width > 1080px) {
+      & .product-item:nth-child(8n + 5) {
+        grid-column: span 2;
+
+        & > a {
+          display: flex;
+          flex-direction: column;
+          flex: 1;
+          min-height: 0;
+        }
+
+        & .image {
+          flex: 1;
+          aspect-ratio: auto;
+          min-height: 0;
+        }
+      }
+    }
+  }
 }
 
 

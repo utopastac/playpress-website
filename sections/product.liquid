@@ -22,14 +22,14 @@
             width="1000"
             loading="lazy"
             height="750"
-            alt="{{ product.featured_image.alt | escape }}"
+            alt="{{ product.featured_image.alt | default: product.title | escape }}"
           />
           {% for media in product.media offset:1 %}
             <img
               class="page-image"
               data-index="{{ forloop.index | plus: 1 }}"
               src="{{ media | image_url: width: 800 }}"
-              alt="{{ media.alt | escape  }}"
+              alt="{{ media.alt | default: product.title | escape }}"
               loading="lazy"
               width="800"
               height="600"
@@ -216,7 +216,7 @@
             class="image"
             data-index="{{ forloop.index }}"
             src="{{ media | image_url: width: 800 }}"
-            alt="{{ media.alt | escape  }}"
+            alt="{{ media.alt | default: product.title | escape }}"
             loading="lazy"
             width="800"
             height="600"

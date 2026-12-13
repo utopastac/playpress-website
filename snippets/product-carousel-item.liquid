@@ -4,7 +4,7 @@
   <a href="{{ product.url }}" >
     <div class="image" style="background: {{ section.settings.bg_color_1 }}">
       <img
-        alt="{{ product.featured_image.alt }}"
+        alt="{{ product.featured_image.alt | default: product.title | escape }}"
         src="{{ product.featured_media | image_url: width: 600 }}"
         class="image-1"
         loading="lazy"
@@ -14,7 +14,7 @@
       {% for media in product.media offset:2 limit: 1%}
         <img
           src="{{ media | image_url: width: 600 }}"
-          alt="{{ media.alt | escape  }}"
+          alt="{{ media.alt | default: product.title | escape }}"
           class="image-2"
           loading="lazy"
           width="600"

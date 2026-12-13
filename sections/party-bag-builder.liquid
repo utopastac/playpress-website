@@ -112,7 +112,7 @@
                           {%- if product.featured_image -%}
                             <img
                               src="{{ product.featured_image | image_url: width: 120 }}"
-                              alt="{{ product.featured_image.alt | escape }}"
+                              alt="{{ product.featured_image.alt | default: product.title | escape }}"
                               class="party-bag-builder__product-image"
                               loading="lazy"
                               width="60"

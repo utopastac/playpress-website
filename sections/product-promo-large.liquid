@@ -7,7 +7,7 @@
         <div>
           <img
             src="{{ media | image_url: width: 800 }}"
-            alt="{{ media.alt }}"
+            alt="{{ media.alt | default: product.title | escape }}"
             loading="lazy"
             width="800"
             height="800"
@@ -19,7 +19,7 @@
         <div>
           <img
             src="{{ block.settings.image | image_url: width: 400, height: 400 }}"
-            alt="{{ block.settings.image.alt }}"
+            alt="{{ block.settings.image.alt | default: product.title | escape }}"
             loading="lazy"
             width="400"
             height="400"

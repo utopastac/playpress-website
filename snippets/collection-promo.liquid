@@ -3,7 +3,7 @@
 <a class="collection-promo" href="{{ collection.url }}">
   {% if collection.featured_media != blank %}
     <img
-      alt="{{ collection.featured_image.alt }}"
+      alt="{{ collection.featured_image.alt | default: collection.title | escape }}"
       src="{{ collection.featured_media | image_url: width: 600 }}"
       loading="lazy"
       width="600"

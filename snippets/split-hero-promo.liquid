@@ -10,7 +10,7 @@
     <div is="split-hero-image">
       <img
         src="{{ promo_image | image_url: width: 2048 }}"
-        alt="{{ promo_image.alt }}"
+        alt="{{ promo_image.alt | default: promo_heading | escape }}"
         loading="lazy"
         width="1200"
         height="800"

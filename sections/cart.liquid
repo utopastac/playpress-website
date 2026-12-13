@@ -60,7 +60,7 @@
                         {%- assign cart_image = item.image | default: item.product.featured_image -%}
                         <img
                           src="{{ cart_image | image_url: width: 200 }}"
-                          alt="{{ cart_image.alt | escape }}"
+                          alt="{{ cart_image.alt | default: item.product.title | escape }}"
                           width="{{ cart_image.width }}"
                           height="{{ cart_image.height }}"
                           loading="lazy"
