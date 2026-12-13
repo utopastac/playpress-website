@@ -27,12 +27,13 @@ window.addEventListener('load', () => {
         const input = document.querySelector('#quantity');
         if (input) { quantity = Number(input.value) || 1; }
       }
+      button.classList.remove('button-added');
       button.classList.add('button-loading');
-      addToCart(id, quantity);
+      addToCart(id, quantity, button);
     });
   });
 
-  async function addToCart(id, quantity) {
+  async function addToCart(id, quantity, button) {
     try {
       const addRes = await fetch('/cart/add.js', {
         method: 'POST',
@@ -41,6 +42,12 @@ window.addEventListener('load', () => {
       });
       if (!addRes.ok) { throw new Error('Add to cart failed'); }
       const data = await addRes.json();
+      button.classList.remove('button-loading');
+      button.classList.add('button-added');
+      clearTimeout(button._addedTimeout);
+      button._addedTimeout = setTimeout(() => {
+        button.classList.remove('button-added');
+      }, 1800);
       showModal(data.items[0], quantity);
 
       const cartRes = await fetch('/cart.js', { headers: { Accept: 'application/json' } });
@@ -49,7 +56,7 @@ window.addEventListener('load', () => {
       updateHeaderPrices(cart);
     } catch (err) {
       console.error(err);
-      if (addButton) { addButton.classList.remove('button-loading'); }
+      button.classList.remove('button-loading');
     }
   }
 
