@@ -391,6 +391,53 @@ div[is="product-promos"] {
     font-weight: var(--weight-medium);
     line-height: var(--leading-body);
     color: var(--color-grey-1000);
+    margin: 0;
+  }
+
+  & > summary {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+
+    &::after {
+      content: "";
+      width: 2rem;
+      height: 2rem;
+      flex-shrink: 0;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%23666' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: center;
+      background-size: contain;
+      transition: transform 0.2s;
+    }
+  }
+
+  &:has(+ details.filter-group) {
+    margin-bottom: 0;
+  }
+
+  &:is(details) {
+    margin-bottom: 0;
+    padding-block: var(--space-1-5);
+  }
+
+  &:is(details) h5 {
+    line-height: 1.15;
+  }
+
+  &[open] > summary::after {
+    transform: rotate(180deg);
+  }
+
+  &[open] > summary + div {
+    margin-top: var(--space-1);
+    padding-bottom: var(--space-0-5);
   }
 }
 
@@ -436,6 +483,7 @@ div[is="product-promos"] {
 
 .price-checkboxes,
 .age-range-checkboxes,
+.pieces-checkboxes,
 .new-checkboxes,
 .collection-checkboxes {
   display: flex;
@@ -446,6 +494,7 @@ div[is="product-promos"] {
 .price-checkbox-item,
 .collection-checkbox-item,
 .age-range-checkbox-item,
+.pieces-checkbox-item,
 .new-checkbox-item {
   display: flex;
   align-items: center;
@@ -499,14 +548,9 @@ div[is="product-promos"] {
         content: "";
         display: block;
         position: absolute;
-        top: 50%;
-        left: 50%;
-        transform: translate(-50%, -50%) rotate(45deg);
-        width: 0.4rem;
-        height: 0.8rem;
-        border-bottom: 2px solid var(--color-white);
-        border-right: 2px solid var(--color-white);
-        margin-top: -0.2rem;
+        inset: 0;
+        background-color: var(--color-white);
+        mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='3.5 8.5 6.5 11.5 12.5 4.5'/%3E%3C/svg%3E") center / 1.2rem 1.2rem no-repeat;
         z-index: 1;
       }
     }

@@ -1,9 +1,10 @@
 <div class="filter-group filter-clear-group">
   <button type="button" class="filter-clear-button">Clear filters</button>
 </div>
-{%- if show_new_filter -%}
+{%- if show_new_filter or show_award_filter or show_travel_filter -%}
 <div class="filter-group">
   <div class="new-checkboxes">
+    {%- if show_new_filter -%}
     <div class="new-checkbox-item">
       {%- if id_prefix != '' -%}
         <input type="checkbox" id="filter-new-{{ id_prefix }}" name="new-only" value="1">
@@ -19,11 +20,46 @@
         </label>
       {%- endif -%}
     </div>
+    {%- endif -%}
+    {%- if show_award_filter -%}
+    <div class="new-checkbox-item">
+      {%- if id_prefix != '' -%}
+        <input type="checkbox" id="filter-award-{{ id_prefix }}" name="award-winning" value="1">
+        <label for="filter-award-{{ id_prefix }}">
+          <span class="label-text">Award winning</span>
+          <span class="filter-count" data-filter-award></span>
+        </label>
+      {%- else -%}
+        <input type="checkbox" id="filter-award" name="award-winning" value="1">
+        <label for="filter-award">
+          <span class="label-text">Award winning</span>
+          <span class="filter-count" data-filter-award></span>
+        </label>
+      {%- endif -%}
+    </div>
+    {%- endif -%}
+    {%- if show_travel_filter -%}
+    <div class="new-checkbox-item">
+      {%- if id_prefix != '' -%}
+        <input type="checkbox" id="filter-travel-{{ id_prefix }}" name="travel-sized" value="1">
+        <label for="filter-travel-{{ id_prefix }}">
+          <span class="label-text">Travel sized</span>
+          <span class="filter-count" data-filter-travel></span>
+        </label>
+      {%- else -%}
+        <input type="checkbox" id="filter-travel" name="travel-sized" value="1">
+        <label for="filter-travel">
+          <span class="label-text">Travel sized</span>
+          <span class="filter-count" data-filter-travel></span>
+        </label>
+      {%- endif -%}
+    </div>
+    {%- endif -%}
   </div>
 </div>
 {%- endif -%}
-<div class="filter-group">
-  <h5>Collection</h5>
+<details class="filter-group">
+  <summary><h5>Collection</h5></summary>
   <div class="collection-checkboxes">
     {%- assign collections_array = all_collections | split: ',' -%}
     {%- for collection_handle in collections_array -%}
@@ -47,9 +83,9 @@
       {%- endif -%}
     {%- endfor -%}
   </div>
-</div>
-<div class="filter-group">
-  <h5>Price Range</h5>
+</details>
+<details class="filter-group">
+  <summary><h5>Price Range</h5></summary>
   <div class="price-checkboxes">
     <div class="price-checkbox-item">
       {%- if id_prefix != '' -%}
@@ -97,10 +133,10 @@
       {%- endif -%}
     </div>
   </div>
-</div>
+</details>
 {%- if all_age_ranges != blank -%}
-<div class="filter-group">
-  <h5>Age Range</h5>
+<details class="filter-group">
+  <summary><h5>Age Range</h5></summary>
   <div class="age-range-checkboxes">
     {%- assign age_ranges_array = all_age_ranges | split: ',' -%}
     {%- for age_range in age_ranges_array -%}
@@ -124,6 +160,58 @@
       {%- endif -%}
     {%- endfor -%}
   </div>
-</div>
+</details>
+{%- endif -%}
+{%- if show_pieces_filter -%}
+<details class="filter-group">
+  <summary><h5>Piece Count</h5></summary>
+  <div class="pieces-checkboxes">
+    <div class="pieces-checkbox-item">
+      {%- if id_prefix != '' -%}
+        <input type="checkbox" id="filter-pieces-{{ id_prefix }}-under-25" name="pieces-range" value="under-25" data-pieces-value="under-25">
+        <label for="filter-pieces-{{ id_prefix }}-under-25">
+          <span class="label-text">Under 25 pieces</span>
+          <span class="filter-count" data-pieces-value="under-25"></span>
+        </label>
+      {%- else -%}
+        <input type="checkbox" id="filter-pieces-under-25" name="pieces-range" value="under-25" data-pieces-value="under-25">
+        <label for="filter-pieces-under-25">
+          <span class="label-text">Under 25 pieces</span>
+          <span class="filter-count" data-pieces-value="under-25"></span>
+        </label>
+      {%- endif -%}
+    </div>
+    <div class="pieces-checkbox-item">
+      {%- if id_prefix != '' -%}
+        <input type="checkbox" id="filter-pieces-{{ id_prefix }}-25-50" name="pieces-range" value="25-50" data-pieces-value="25-50">
+        <label for="filter-pieces-{{ id_prefix }}-25-50">
+          <span class="label-text">25–50 pieces</span>
+          <span class="filter-count" data-pieces-value="25-50"></span>
+        </label>
+      {%- else -%}
+        <input type="checkbox" id="filter-pieces-25-50" name="pieces-range" value="25-50" data-pieces-value="25-50">
+        <label for="filter-pieces-25-50">
+          <span class="label-text">25–50 pieces</span>
+          <span class="filter-count" data-pieces-value="25-50"></span>
+        </label>
+      {%- endif -%}
+    </div>
+    <div class="pieces-checkbox-item">
+      {%- if id_prefix != '' -%}
+        <input type="checkbox" id="filter-pieces-{{ id_prefix }}-50-plus" name="pieces-range" value="50-plus" data-pieces-value="50-plus">
+        <label for="filter-pieces-{{ id_prefix }}-50-plus">
+          <span class="label-text">50+ pieces</span>
+          <span class="filter-count" data-pieces-value="50-plus"></span>
+        </label>
+      {%- else -%}
+        <input type="checkbox" id="filter-pieces-50-plus" name="pieces-range" value="50-plus" data-pieces-value="50-plus">
+        <label for="filter-pieces-50-plus">
+          <span class="label-text">50+ pieces</span>
+          <span class="filter-count" data-pieces-value="50-plus"></span>
+        </label>
+      {%- endif -%}
+    </div>
+  </div>
+</details>
 {%- endif -%}
 

@@ -1,6 +1,6 @@
 {{ 'product-promo.css' | asset_url | stylesheet_tag }}
 
-<div is="product-promo" class="product-item" data-id="{{ product.variants.first.id }}" data-date="{{ product.created_at | date: '%Y-%m-%d' }}" data-collections="{% for collection in product.collections %}{{ collection.handle }}{% unless forloop.last %},{% endunless %}{% endfor %}" data-is-new="{% if product.metafields.product.is_new == true %}true{% else %}false{% endif %}"{% if product.metafields.product.age_range != blank %} data-age-range="{{ product.metafields.product.age_range | strip }}"{% endif %}>
+<div is="product-promo" class="product-item" data-id="{{ product.variants.first.id }}" data-date="{{ product.created_at | date: '%Y-%m-%d' }}" data-collections="{% for collection in product.collections %}{{ collection.handle }}{% unless forloop.last %},{% endunless %}{% endfor %}" data-is-new="{% if product.metafields.product.is_new == true %}true{% else %}false{% endif %}" data-award-winning="{% if product.metafields.custom.award.value != blank and product.metafields.custom.award.value.award_status != blank %}true{% else %}false{% endif %}" data-travel-sized="{% if product.tags contains 'mini' %}true{% else %}false{% endif %}"{% if product.metafields.product.age_range != blank %} data-age-range="{{ product.metafields.product.age_range | strip }}"{% endif %}{% if product.metafields.product.pieces != blank %} data-pieces="{{ product.metafields.product.pieces | strip }}"{% endif %}>
   <a href="{{ product.url }}" >
     <div class="image">
       <img
@@ -21,6 +21,11 @@
           height="400"
         >
       {% endfor %}
+      {%- if product.metafields.product.age_range != blank -%}
+        <div class="age-watermark" aria-label="Ages {{ product.metafields.product.age_range | strip }}">
+          {{ product.metafields.product.age_range | strip }}
+        </div>
+      {%- endif -%}
     </div>
     <div class="content">
       <h3 class="product-title">{{ product.title }}</h3>
@@ -37,7 +42,19 @@
   </form>
   </div>
   
-  {%- if product.metafields.product.is_new == true -%}
-    <div class="new">New</div>
+  {%- assign is_awarded = false -%}
+  {%- if product.metafields.custom.award.value != blank and product.metafields.custom.award.value.award_status != blank -%}
+    {%- assign is_awarded = true -%}
+  {%- endif -%}
+
+  {%- if product.metafields.product.is_new == true or is_awarded -%}
+    <div class="product-badges">
+      {%- if product.metafields.product.is_new == true -%}
+        <div class="new">New</div>
+      {%- endif -%}
+      {%- if is_awarded -%}
+        <div class="awarded">{{ product.metafields.custom.award.value.award_status }}</div>
+      {%- endif -%}
+    </div>
   {%- endif -%}
 </div>

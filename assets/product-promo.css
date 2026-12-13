@@ -17,20 +17,53 @@
       height: 100%;
       object-fit: cover;
     }
+
+    & .age-watermark {
+      position: absolute;
+      top: 0;
+      right: 0;
+      z-index: 2;
+      padding: 0.3rem 0.8rem;
+      border-radius: 0 0 0 var(--radius-xs);
+      background: var(--color-white);
+      color: var(--color-grey-1000);
+      font-family: var(--font-heading);
+      font-size: var(--text-body-4);
+      font-weight: var(--weight-bold);
+      line-height: var(--leading-snug);
+      pointer-events: none;
+      user-select: none;
+    }
   }
 
-  & .new {
+  & .product-badges {
     position: absolute;
     top: calc(-1 * var(--space-1));
     left: var(--space-2);
+    display: flex;
+    gap: var(--space-0-5);
+    z-index: 1;
+  }
+
+  & .new,
+  & .awarded {
     height: auto;
     padding: 0.2rem 0.8rem;
     font-size: var(--text-body-4);
     font-weight: var(--weight-bold);
     line-height: var(--leading-snug);
+    border-radius: 1.2rem;
+  }
+
+  & .new {
     background: var(--color-new-bg);
     color: var(--color-new-text);
-    border-radius: 1.2rem;
+  }
+
+  & .awarded {
+    background: linear-gradient(135deg, #f7d972 0%, #e6ab1e 55%, #cf8f08 100%);
+    color: #362200;
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.45);
   }
 
   & form {

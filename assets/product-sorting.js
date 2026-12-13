@@ -16,6 +16,9 @@ document.addEventListener('DOMContentLoaded', function() {
     collections: (product.dataset.collections || '').split(',').filter(c => c),
     ageRange: product.dataset.ageRange || '',
     isNew: product.dataset.isNew === 'true',
+    awardWinning: product.dataset.awardWinning === 'true',
+    travelSized: product.dataset.travelSized === 'true',
+    pieces: product.dataset.pieces ? parseInt(product.dataset.pieces, 10) : null,
     originalIndex: index
   }));
 
@@ -32,7 +35,10 @@ document.addEventListener('DOMContentLoaded', function() {
   const collectionCheckboxes = document.querySelectorAll('input[name="collection-filter"]');
   const priceCheckboxes = document.querySelectorAll('input[name="price-range"]');
   const ageRangeCheckboxes = document.querySelectorAll('input[name="age-range"]');
+  const piecesCheckboxes = document.querySelectorAll('input[name="pieces-range"]');
   const newOnlyCheckboxes = document.querySelectorAll('input[name="new-only"]');
+  const awardCheckboxes = document.querySelectorAll('input[name="award-winning"]');
+  const travelCheckboxes = document.querySelectorAll('input[name="travel-sized"]');
 
   function getCheckedValues(inputs) {
     const values = new Set();
@@ -59,9 +65,17 @@ document.addEventListener('DOMContentLoaded', function() {
     return Array.from(newOnlyCheckboxes).some(checkbox => checkbox.checked);
   }
 
-  function syncNewOnlyCheckboxes(sourceCheckbox) {
-    newOnlyCheckboxes.forEach(checkbox => {
-      if (checkbox !== sourceCheckbox) {
+  function isAwardActive() {
+    return Array.from(awardCheckboxes).some(checkbox => checkbox.checked);
+  }
+
+  function isTravelActive() {
+    return Array.from(travelCheckboxes).some(checkbox => checkbox.checked);
+  }
+
+  function syncCheckboxGroup(inputs, sourceCheckbox, matchByValue = false) {
+    inputs.forEach(checkbox => {
+      if (checkbox !== sourceCheckbox && (!matchByValue || checkbox.value === sourceCheckbox.value)) {
         checkbox.checked = sourceCheckbox.checked;
       }
     });
@@ -103,7 +117,11 @@ document.addEventListener('DOMContentLoaded', function() {
       return true;
     }
 
-    if (isNewOnlyActive()) {
+    if (Array.from(piecesCheckboxes).some(checkbox => checkbox.checked)) {
+      return true;
+    }
+
+    if (isNewOnlyActive() || isAwardActive() || isTravelActive()) {
       return true;
     }
 
@@ -123,7 +141,19 @@ document.addEventListener('DOMContentLoaded', function() {
       checkbox.checked = false;
     });
 
+    piecesCheckboxes.forEach(checkbox => {
+      checkbox.checked = false;
+    });
+
     newOnlyCheckboxes.forEach(checkbox => {
+      checkbox.checked = false;
+    });
+
+    awardCheckboxes.forEach(checkbox => {
+      checkbox.checked = false;
+    });
+
+    travelCheckboxes.forEach(checkbox => {
       checkbox.checked = false;
     });
 
@@ -138,44 +168,77 @@ document.addEventListener('DOMContentLoaded', function() {
     });
   }
 
-  // Function to apply filters
-  function applyFilters(products) {
-    return products.filter(product => {
-      // Collection filter (checkboxes - OR: product matches if it's in any selected collection)
-      const selectedCollections = getCheckedValues(collectionCheckboxes);
-      if (selectedCollections.length > 0) {
-        const matchesCollection = selectedCollections.some(collectionHandle =>
-          product.collections.includes(collectionHandle)
-        );
-        if (!matchesCollection) {
-          return false;
-        }
-      }
+  function matchesPiecesRange(pieces, range) {
+    if (pieces === null || Number.isNaN(pieces)) {
+      return false;
+    }
+    if (range === 'under-25') return pieces < 25;
+    if (range === '25-50') return pieces >= 25 && pieces <= 50;
+    if (range === '50-plus') return pieces > 50;
+    return false;
+  }
 
-      // Price filter (checkboxes - OR logic: product matches if it's under ANY selected price)
-      const selectedPrices = getCheckedValues(priceCheckboxes).map(value => parseFloat(value));
-      if (selectedPrices.length > 0) {
-        
-        const matchesPrice = selectedPrices.some(priceThreshold => product.price < priceThreshold);
-        if (!matchesPrice) {
-          return false;
-        }
-      }
-
-      // Age range filter (checkboxes - OR logic: product matches if it matches ANY selected age range)
-      const selectedAgeRanges = getCheckedValues(ageRangeCheckboxes);
-      if (selectedAgeRanges.length > 0) {
-        if (!product.ageRange || !selectedAgeRanges.includes(product.ageRange)) {
-          return false;
-        }
-      }
-
-      if (isNewOnlyActive() && !product.isNew) {
+  function matchesFilters(product, filters) {
+    if (filters.collections && filters.collections.length > 0) {
+      const matchesCollection = filters.collections.some(collectionHandle =>
+        product.collections.includes(collectionHandle)
+      );
+      if (!matchesCollection) {
         return false;
       }
+    }
 
-      return true;
-    });
+    if (filters.prices && filters.prices.length > 0) {
+      const matchesPrice = filters.prices.some(priceThreshold => product.price < priceThreshold);
+      if (!matchesPrice) {
+        return false;
+      }
+    }
+
+    if (filters.ageRanges && filters.ageRanges.length > 0) {
+      if (!product.ageRange || !filters.ageRanges.includes(product.ageRange)) {
+        return false;
+      }
+    }
+
+    if (filters.piecesRanges && filters.piecesRanges.length > 0) {
+      const matchesPieces = filters.piecesRanges.some(range => matchesPiecesRange(product.pieces, range));
+      if (!matchesPieces) {
+        return false;
+      }
+    }
+
+    if (filters.newOnly && !product.isNew) {
+      return false;
+    }
+
+    if (filters.awardWinning && !product.awardWinning) {
+      return false;
+    }
+
+    if (filters.travelSized && !product.travelSized) {
+      return false;
+    }
+
+    return true;
+  }
+
+  function getCurrentFilters() {
+    return {
+      collections: getCheckedValues(collectionCheckboxes),
+      prices: getCheckedValues(priceCheckboxes).map(value => parseFloat(value)),
+      ageRanges: getCheckedValues(ageRangeCheckboxes),
+      piecesRanges: getCheckedValues(piecesCheckboxes),
+      newOnly: isNewOnlyActive(),
+      awardWinning: isAwardActive(),
+      travelSized: isTravelActive()
+    };
+  }
+
+  // Function to apply filters
+  function applyFilters(products) {
+    const current = getCurrentFilters();
+    return products.filter(product => matchesFilters(product, current));
   }
 
   // Function to apply sorting
@@ -208,93 +271,21 @@ document.addEventListener('DOMContentLoaded', function() {
 
   // Function to check if a filter combination would result in any products
   function wouldHaveResults(testFilters) {
-    const testProducts = allProducts.filter(product => {
-      // Collection filter
-      if (testFilters.collections && testFilters.collections.length > 0) {
-        const matchesCollection = testFilters.collections.some(selectedCollection => 
-          product.collections.includes(selectedCollection)
-        );
-        if (!matchesCollection) {
-          return false;
-        }
-      }
-
-      // Price filter
-      if (testFilters.prices && testFilters.prices.length > 0) {
-        const matchesPrice = testFilters.prices.some(priceThreshold => product.price < priceThreshold);
-        if (!matchesPrice) {
-          return false;
-        }
-      }
-
-      // Age range filter
-      if (testFilters.ageRanges && testFilters.ageRanges.length > 0) {
-        if (!product.ageRange || !testFilters.ageRanges.includes(product.ageRange)) {
-          return false;
-        }
-      }
-
-      if (testFilters.newOnly && !product.isNew) {
-        return false;
-      }
-
-      return true;
-    });
-    
-    return testProducts.length > 0;
+    return allProducts.some(product => matchesFilters(product, testFilters));
   }
 
   // Function to count results for a filter option
   function countResultsForFilter(testFilters) {
-    return allProducts.filter(product => {
-      // Collection filter
-      if (testFilters.collections && testFilters.collections.length > 0) {
-        const matchesCollection = testFilters.collections.some(selectedCollection => 
-          product.collections.includes(selectedCollection)
-        );
-        if (!matchesCollection) {
-          return false;
-        }
-      }
-
-      // Price filter
-      if (testFilters.prices && testFilters.prices.length > 0) {
-        const matchesPrice = testFilters.prices.some(priceThreshold => product.price < priceThreshold);
-        if (!matchesPrice) {
-          return false;
-        }
-      }
-
-      // Age range filter
-      if (testFilters.ageRanges && testFilters.ageRanges.length > 0) {
-        if (!product.ageRange || !testFilters.ageRanges.includes(product.ageRange)) {
-          return false;
-        }
-      }
-
-      if (testFilters.newOnly && !product.isNew) {
-        return false;
-      }
-
-      return true;
-    }).length;
+    return allProducts.filter(product => matchesFilters(product, testFilters)).length;
   }
 
   // Function to update filter counts
   function updateFilterCounts() {
-    const currentCollections = getCheckedValues(collectionCheckboxes);
-    const currentPrices = getCheckedValues(priceCheckboxes).map(value => parseFloat(value));
-    const currentAgeRanges = getCheckedValues(ageRangeCheckboxes);
-    const newOnly = isNewOnlyActive();
+    const current = getCurrentFilters();
 
     getUniqueFilterInputs(collectionCheckboxes).forEach(checkbox => {
       const collectionHandle = checkbox.value;
-      const count = countResultsForFilter({
-        collections: [collectionHandle],
-        prices: currentPrices,
-        ageRanges: currentAgeRanges,
-        newOnly
-      });
+      const count = countResultsForFilter({ ...current, collections: [collectionHandle] });
       document.querySelectorAll(`.filter-count[data-collection-handle="${collectionHandle}"]`).forEach(el => {
         el.textContent = `(${count})`;
       });
@@ -302,13 +293,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
     getUniqueFilterInputs(priceCheckboxes).forEach(checkbox => {
       const priceValue = parseFloat(checkbox.value);
-      const testFilters = {
-        collections: currentCollections,
-        prices: [priceValue],
-        ageRanges: currentAgeRanges,
-        newOnly
-      };
-      const count = countResultsForFilter(testFilters);
+      const count = countResultsForFilter({ ...current, prices: [priceValue] });
       document.querySelectorAll(`.filter-count[data-price-value="${priceValue}"]`).forEach(el => {
         el.textContent = `(${count})`;
       });
@@ -316,104 +301,99 @@ document.addEventListener('DOMContentLoaded', function() {
 
     getUniqueFilterInputs(ageRangeCheckboxes).forEach(checkbox => {
       const ageRangeValue = checkbox.value;
-      const count = countResultsForFilter({
-        collections: currentCollections,
-        prices: currentPrices,
-        ageRanges: [ageRangeValue],
-        newOnly
-      });
+      const count = countResultsForFilter({ ...current, ageRanges: [ageRangeValue] });
       document.querySelectorAll(`.filter-count[data-age-range="${ageRangeValue}"]`).forEach(el => {
         el.textContent = `(${count})`;
       });
     });
 
-    document.querySelectorAll('.filter-count[data-filter-new]').forEach(el => {
-      const count = countResultsForFilter({
-        collections: currentCollections,
-        prices: currentPrices,
-        ageRanges: currentAgeRanges,
-        newOnly: true
+    getUniqueFilterInputs(piecesCheckboxes).forEach(checkbox => {
+      const piecesValue = checkbox.value;
+      const count = countResultsForFilter({ ...current, piecesRanges: [piecesValue] });
+      document.querySelectorAll(`.filter-count[data-pieces-value="${piecesValue}"]`).forEach(el => {
+        el.textContent = `(${count})`;
       });
+    });
+
+    document.querySelectorAll('.filter-count[data-filter-new]').forEach(el => {
+      const count = countResultsForFilter({ ...current, newOnly: true });
+      el.textContent = `(${count})`;
+    });
+
+    document.querySelectorAll('.filter-count[data-filter-award]').forEach(el => {
+      const count = countResultsForFilter({ ...current, awardWinning: true });
+      el.textContent = `(${count})`;
+    });
+
+    document.querySelectorAll('.filter-count[data-filter-travel]').forEach(el => {
+      const count = countResultsForFilter({ ...current, travelSized: true });
       el.textContent = `(${count})`;
     });
   }
 
   // Function to update disabled state of filter options
   function updateFilterAvailability() {
-    const currentCollections = getCheckedValues(collectionCheckboxes);
-    const currentPrices = getCheckedValues(priceCheckboxes).map(value => parseFloat(value));
-    const currentAgeRanges = getCheckedValues(ageRangeCheckboxes);
-    const newOnly = isNewOnlyActive();
+    const current = getCurrentFilters();
 
     getUniqueFilterInputs(collectionCheckboxes).forEach(checkbox => {
-      if (!checkbox.checked) {
-        const testFilters = {
-          collections: [...currentCollections, checkbox.value],
-          prices: currentPrices,
-          ageRanges: currentAgeRanges,
-          newOnly
-        };
-        checkbox.disabled = !wouldHaveResults(testFilters);
-      } else {
-        checkbox.disabled = false;
-      }
+      const disabled = !checkbox.checked && !wouldHaveResults({
+        ...current,
+        collections: [...current.collections, checkbox.value]
+      });
       collectionCheckboxes.forEach(synced => {
         if (synced.value === checkbox.value) {
-          synced.disabled = checkbox.disabled;
+          synced.disabled = disabled;
         }
       });
     });
 
     getUniqueFilterInputs(priceCheckboxes).forEach(checkbox => {
-      if (!checkbox.checked) {
-        const testPrice = parseFloat(checkbox.value);
-        const testFilters = {
-          collections: currentCollections,
-          prices: [...currentPrices, testPrice],
-          ageRanges: currentAgeRanges,
-          newOnly
-        };
-        checkbox.disabled = !wouldHaveResults(testFilters);
-      } else {
-        checkbox.disabled = false;
-      }
+      const testPrice = parseFloat(checkbox.value);
+      const disabled = !checkbox.checked && !wouldHaveResults({
+        ...current,
+        prices: [...current.prices, testPrice]
+      });
       priceCheckboxes.forEach(synced => {
         if (synced.value === checkbox.value) {
-          synced.disabled = checkbox.disabled;
+          synced.disabled = disabled;
         }
       });
     });
 
     getUniqueFilterInputs(ageRangeCheckboxes).forEach(checkbox => {
-      if (!checkbox.checked) {
-        const testFilters = {
-          collections: currentCollections,
-          prices: currentPrices,
-          ageRanges: [...currentAgeRanges, checkbox.value],
-          newOnly
-        };
-        checkbox.disabled = !wouldHaveResults(testFilters);
-      } else {
-        checkbox.disabled = false;
-      }
+      const disabled = !checkbox.checked && !wouldHaveResults({
+        ...current,
+        ageRanges: [...current.ageRanges, checkbox.value]
+      });
       ageRangeCheckboxes.forEach(synced => {
         if (synced.value === checkbox.value) {
-          synced.disabled = checkbox.disabled;
+          synced.disabled = disabled;
+        }
+      });
+    });
+
+    getUniqueFilterInputs(piecesCheckboxes).forEach(checkbox => {
+      const disabled = !checkbox.checked && !wouldHaveResults({
+        ...current,
+        piecesRanges: [...current.piecesRanges, checkbox.value]
+      });
+      piecesCheckboxes.forEach(synced => {
+        if (synced.value === checkbox.value) {
+          synced.disabled = disabled;
         }
       });
     });
 
     newOnlyCheckboxes.forEach(checkbox => {
-      if (!checkbox.checked) {
-        checkbox.disabled = !wouldHaveResults({
-          collections: currentCollections,
-          prices: currentPrices,
-          ageRanges: currentAgeRanges,
-          newOnly: true
-        });
-      } else {
-        checkbox.disabled = false;
-      }
+      checkbox.disabled = !checkbox.checked && !wouldHaveResults({ ...current, newOnly: true });
+    });
+
+    awardCheckboxes.forEach(checkbox => {
+      checkbox.disabled = !checkbox.checked && !wouldHaveResults({ ...current, awardWinning: true });
+    });
+
+    travelCheckboxes.forEach(checkbox => {
+      checkbox.disabled = !checkbox.checked && !wouldHaveResults({ ...current, travelSized: true });
     });
   }
 
@@ -656,7 +636,34 @@ document.addEventListener('DOMContentLoaded', function() {
   if (newOnlyCheckboxes.length > 0) {
     newOnlyCheckboxes.forEach(checkbox => {
       checkbox.addEventListener('change', function() {
-        syncNewOnlyCheckboxes(this);
+        syncCheckboxGroup(newOnlyCheckboxes, this);
+        updateDisplay();
+      });
+    });
+  }
+
+  if (awardCheckboxes.length > 0) {
+    awardCheckboxes.forEach(checkbox => {
+      checkbox.addEventListener('change', function() {
+        syncCheckboxGroup(awardCheckboxes, this);
+        updateDisplay();
+      });
+    });
+  }
+
+  if (travelCheckboxes.length > 0) {
+    travelCheckboxes.forEach(checkbox => {
+      checkbox.addEventListener('change', function() {
+        syncCheckboxGroup(travelCheckboxes, this);
+        updateDisplay();
+      });
+    });
+  }
+
+  if (piecesCheckboxes.length > 0) {
+    piecesCheckboxes.forEach(checkbox => {
+      checkbox.addEventListener('change', function() {
+        syncCheckboxGroup(piecesCheckboxes, this, true);
         updateDisplay();
       });
     });
