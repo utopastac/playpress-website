@@ -34,7 +34,6 @@ div[is="product-promos"] {
   }
 }
 
-.product-filter-controls,
 .product-sorting {
   @media (width >= 770px) {
     margin-inline-start: auto;
@@ -77,11 +76,17 @@ div[is="product-promos"] {
 .filter-toggle-button {
   appearance: none;
   text-align: start;
-  padding-inline-end: 4rem;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%23666' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polylyline%3E%3C/svg%3E");
-  background-repeat: no-repeat;
-  background-position: right var(--space-1) center;
-  background-size: 2rem;
+  color: var(--color-blue-1000);
+  transition: border-color 0.2s, color 0.2s;
+
+  &::before {
+    content: "";
+    width: 1.8rem;
+    height: 1.8rem;
+    flex-shrink: 0;
+    background-color: currentColor;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 5h3M11 5h10M3 12h10M18 12h3M3 19h6.5M14.5 19h6.5'/%3E%3Ccircle cx='8.5' cy='5' r='2.5'/%3E%3Ccircle cx='15.5' cy='12' r='2.5'/%3E%3Ccircle cx='12' cy='19' r='2.5'/%3E%3C/svg%3E") center / contain no-repeat;
+  }
 }
 
 .sort-toggle-button {
@@ -193,10 +198,8 @@ div[is="product-promos"] {
   }
 }
 
-.product-filter-controls {
-  @media (width >= 1080px) {
-    display: none;
-  }
+.product-grid-wrapper.filters-hidden #filter-sidebar {
+  display: none;
 }
 
 .product-content-wrapper {
@@ -318,6 +321,10 @@ div[is="product-promos"] {
     position: sticky;
     top: var(--space-2);
     align-self: flex-start;
+    max-height: calc(100vh - var(--space-4));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding-inline-end: var(--space-1);
   }
 }
 

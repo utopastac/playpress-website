@@ -78,6 +78,7 @@ document.addEventListener('DOMContentLoaded', function() {
   // Get modal and sidebar elements
   const filterModal = document.getElementById('filter-modal');
   const filterSidebar = document.getElementById('filter-sidebar');
+  const productGridWrapper = document.querySelector('.product-grid-wrapper');
   const filterToggle = document.getElementById('filter-toggle');
   const filterClose = document.getElementById('filter-modal-close');
   const filterApply = document.getElementById('filter-modal-apply');
@@ -661,8 +662,28 @@ document.addEventListener('DOMContentLoaded', function() {
     });
   }
 
-  // Modal toggle functionality (mobile only)
+  function updateFilterToggleLabel() {
+    if (!filterToggle) {
+      return;
+    }
+    if (isLargeScreen() && filterSidebar && productGridWrapper) {
+      const hidden = productGridWrapper.classList.contains('filters-hidden');
+      filterToggle.textContent = hidden ? 'Show filters' : 'Hide filters';
+      filterToggle.setAttribute('aria-expanded', String(!hidden));
+    } else {
+      filterToggle.textContent = 'Filters';
+      filterToggle.removeAttribute('aria-expanded');
+    }
+  }
+
+  // Modal toggle on mobile, sidebar collapse on desktop
   function toggleFilters() {
+    if (isLargeScreen() && filterSidebar && productGridWrapper) {
+      productGridWrapper.classList.toggle('filters-hidden');
+      updateFilterToggleLabel();
+      return;
+    }
+
     if (filterModal) {
       const isVisible = filterModal.classList.contains('is-visible');
 
@@ -700,12 +721,13 @@ document.addEventListener('DOMContentLoaded', function() {
 
   if (filterToggle) {
     filterToggle.addEventListener('click', toggleFilters);
+    updateFilterToggleLabel();
   }
   
   // Handle window resize to show/hide sidebar appropriately
   window.addEventListener('resize', function() {
     if (isLargeScreen() && filterSidebar) {
-      // On large screens, ensure sidebar is visible
+      // On large screens, ensure sidebar is visible (unless user collapsed it)
       filterSidebar.style.display = '';
       if (filterModal) {
         filterModal.classList.remove('is-visible');
@@ -715,6 +737,7 @@ document.addEventListener('DOMContentLoaded', function() {
       // On small screens, hide sidebar
       filterSidebar.style.display = 'none';
     }
+    updateFilterToggleLabel();
   });
 
   if (filterClose) {
