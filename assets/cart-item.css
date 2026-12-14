@@ -1,7 +1,52 @@
+@keyframes cart-item-shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
 .cart-item {
   display: flex;
   align-items: center;
   border-bottom: 1px solid var(--color-border);
+  position: relative;
+  overflow: hidden;
+  transition: opacity 0.2s var(--ease-standard), transform 0.2s var(--ease-standard);
+
+  &.is-loading {
+    opacity: 0.45;
+    pointer-events: none;
+
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgb(255 255 255 / 0.45) 50%,
+        transparent 100%
+      );
+      background-size: 200% 100%;
+      animation: cart-item-shimmer 2.2s ease-in-out infinite;
+      pointer-events: none;
+    }
+  }
+
+  &.is-removing {
+    opacity: 0;
+    transform: translateX(1.6rem);
+    max-height: 0 !important;
+    padding-block: 0;
+    margin-block: 0;
+    border-bottom-color: transparent;
+    pointer-events: none;
+    transition:
+      opacity 0.22s var(--ease-standard),
+      transform 0.22s var(--ease-standard),
+      max-height 0.26s var(--ease-standard) 0.06s,
+      padding-block 0.26s var(--ease-standard) 0.06s,
+      margin-block 0.26s var(--ease-standard) 0.06s,
+      border-color 0.2s var(--ease-standard);
+  }
 
   & .inactive {
     opacity: 0.4;

@@ -53,7 +53,7 @@ window.addEventListener('load', () => {
         return;
       }
       input.value = plus ? value + 1 : value - 1;
-      changeItemQuantity(key, input.value);
+      changeItemQuantity(key, input.value, item);
       return;
     }
 
@@ -214,7 +214,35 @@ window.addEventListener('load', () => {
     return el;
   }
 
+  function setCartItemLoading(item, loading) {
+    if (!item) { return; }
+    item.classList.toggle('is-loading', loading);
+    item.querySelectorAll('button').forEach(btn => { btn.disabled = loading; });
+  }
+
+  function animateAndRemoveCartItem(item) {
+    if (!item || !item.isConnected) { return; }
+    item.classList.remove('is-loading');
+    item.style.maxHeight = `${item.offsetHeight}px`;
+    void item.offsetHeight;
+    item.classList.add('is-removing');
+
+    let removed = false;
+    const finish = () => {
+      if (removed) { return; }
+      removed = true;
+      item.remove();
+    };
+    item.addEventListener('transitionend', (e) => {
+      if (e.target === item && e.propertyName === 'max-height') { finish(); }
+    });
+    setTimeout(finish, 360);
+  }
+
   function removeCartItem(item, key) {
+    if (item?.classList.contains('is-loading') || item?.classList.contains('is-removing')) { return; }
+    setCartItemLoading(item, true);
+
     fetch(cartChangeUrl, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
@@ -222,13 +250,17 @@ window.addEventListener('load', () => {
     })
       .then(res => { if (!res.ok) { throw new Error('Cart update failed'); } return res.json(); })
       .then(data => {
-        item?.remove();
         updateCartSummary(data);
+        animateAndRemoveCartItem(item);
       })
-      .catch(err => console.error('Remove item failed:', err));
+      .catch(err => {
+        console.error('Remove item failed:', err);
+        setCartItemLoading(item, false);
+      });
   }
 
-  function changeItemQuantity(key, quantity) {
+  function changeItemQuantity(key, quantity, item) {
+    setCartItemLoading(item, true);
     fetch(cartChangeUrl, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
@@ -236,7 +268,8 @@ window.addEventListener('load', () => {
     })
       .then(res => { if (!res.ok) { throw new Error('Cart update failed'); } return res.json(); })
       .then(data => { updateCartSummary(data); })
-      .catch(err => console.error('Quantity update failed:', err));
+      .catch(err => console.error('Quantity update failed:', err))
+      .finally(() => setCartItemLoading(item, false));
   }
 
   async function applyDiscount(code) {
