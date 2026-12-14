@@ -73,6 +73,45 @@
         "text_color": "#ffffff"
       }
     },
+    "gap_pGGmAe": {
+      "type": "gap",
+      "name": "Gap",
+      "settings": {
+        "size": 2
+      }
+    },
+    "product_promo_large_RgWaTQ": {
+      "type": "product-promo-large",
+      "blocks": {
+        "gallery_image_ahCcN9": {
+          "type": "gallery_image",
+          "settings": {}
+        },
+        "gallery_image_ncyzhw": {
+          "type": "gallery_image",
+          "settings": {}
+        },
+        "gallery_image_i7KKxL": {
+          "type": "gallery_image",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "gallery_image_ahCcN9",
+        "gallery_image_ncyzhw",
+        "gallery_image_i7KKxL"
+      ],
+      "name": "Product promo large",
+      "settings": {
+        "title": "Add a title",
+        "text": "Build the legends castle, highly commended by Gift of the Year 2026!",
+        "product": "legends-castle",
+        "layout": "left",
+        "style": "festive",
+        "bg_color": "#1d5e4d",
+        "text_color": "#ffffff"
+      }
+    },
     "gap_4C3nat": {
       "type": "gap",
       "name": "Gap",
@@ -141,7 +180,7 @@
       "type": "product-carousel",
       "name": "Product carousel",
       "settings": {
-        "title": "More great gifts £10 and under",
+        "title": "Great gifts £10 and under",
         "text": "",
         "text_color": "#ffffff",
         "bg_color_1": "#b7993a",
@@ -162,13 +201,15 @@
     "big_banner_PTdMXF",
     "gap_Lq7DzT",
     "22a59a63-5a74-47a0-8f03-eec5e802c120",
+    "gap_pGGmAe",
+    "product_promo_large_RgWaTQ",
     "gap_4C3nat",
     "68c0bc06-dba5-4ffa-b01a-72ed9611d7ba",
     "big_banner_M4p8Cf",
     "gap_AeTw9A",
-    "split_hero_mCtDde",
-    "a355abff-5c8f-43b0-ad9b-3a81fb94f3a3",
     "product_carousel_UKHFAh",
-    "gap_fjmd3Y"
+    "gap_fjmd3Y",
+    "a355abff-5c8f-43b0-ad9b-3a81fb94f3a3",
+    "split_hero_mCtDde"
   ]
 }
