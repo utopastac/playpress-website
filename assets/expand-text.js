@@ -3,7 +3,8 @@ window.addEventListener('load', () => {
     const section = document.querySelector(sectionId);
     const icon = document.querySelector(iconId);
     if (!section) { return; }
-    section.addEventListener('click', () => {
+    const trigger = section.querySelector('header') || section;
+    trigger.addEventListener('click', () => {
       const active = section.classList.toggle('active');
       icon?.classList.toggle('chevron-up', active);
     });

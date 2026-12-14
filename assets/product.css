@@ -67,7 +67,8 @@ div[is="product"] {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      height: var(--space-7);
+      min-height: var(--space-7);
+      height: auto;
       padding: var(--space-1-5) var(--space-2);
       color: var(--color-blue-1000);
       cursor: pointer;
