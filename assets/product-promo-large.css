@@ -132,4 +132,70 @@ section[is="product-promo-large"] {
       margin-bottom: var(--space-0-5);
     }
   }
+
+  &.is-banner {
+    max-width: var(--content-max);
+    margin: 0 auto;
+    padding: var(--space-2-5);
+    border-radius: var(--radius-m);
+    overflow: hidden;
+    color: var(--promo-text-color, var(--color-white));
+    box-shadow: 0 12px 32px rgb(10 18 42 / 0.14);
+
+    @media (width >= 770px) {
+      padding: var(--space-4);
+    }
+
+    & div[is="gallery"] > div {
+      box-shadow: 0 8px 22px rgb(0 0 0 / 0.18);
+    }
+
+    & div[is="content"] {
+      position: relative;
+      z-index: 2;
+
+      & h2,
+      & .description p,
+      & p[is="product-price"] {
+        color: var(--promo-text-color, var(--color-white));
+      }
+
+      & .meta h3 {
+        color: var(--promo-text-color, var(--color-white));
+        opacity: 0.85;
+      }
+    }
+  }
+
+  &.is-festive {
+    border: 2px solid rgb(250 182 56 / 0.35);
+
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0.5;
+      background: var(--christmas-snow-tile-fine, none) 0 0 / 90px 90px repeat;
+    }
+
+    &::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2rem;
+      pointer-events: none;
+      z-index: 3;
+      background: var(--christmas-button-snow, none) top left / 180px 20px repeat-x;
+      box-shadow: inset 0 1px 0 rgb(191 219 254 / 0.7);
+    }
+
+    & div[is="gallery"] {
+      position: relative;
+      z-index: 2;
+    }
+  }
 }

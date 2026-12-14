@@ -1,6 +1,32 @@
 {{ 'product-promo-large.css' | asset_url | stylesheet_tag }}
 
-<section is="product-promo-large" class="{% if section.settings.layout == 'right' %}swapped{% endif %} product-item" data-id="{{ section.settings.product.variants.first.id }}">
+{%- liquid
+  assign promo_style = section.settings.style | default: 'standard'
+  assign is_banner_style = false
+  if promo_style == 'banner' or promo_style == 'festive'
+    assign is_banner_style = true
+  endif
+
+  assign banner_inline_style = ''
+  if is_banner_style
+    if section.settings.background_image != blank
+      assign bg_img_url = section.settings.background_image | image_url: width: 2048
+      assign banner_inline_style = 'background-image: url(' | append: bg_img_url | append: '); background-size: cover; background-position: center;'
+    elsif section.settings.bg_color != blank
+      assign banner_inline_style = 'background: ' | append: section.settings.bg_color | append: ';'
+    endif
+    if section.settings.text_color != blank
+      assign banner_inline_style = banner_inline_style | append: ' --promo-text-color: ' | append: section.settings.text_color | append: ';'
+    endif
+  endif
+-%}
+
+<section
+  is="product-promo-large"
+  class="{% if section.settings.layout == 'right' %}swapped{% endif %}{% if promo_style == 'banner' %} is-banner{% elsif promo_style == 'festive' %} is-banner is-festive{% endif %} product-item"
+  {% if banner_inline_style != blank %}style="{{ banner_inline_style }}"{% endif %}
+  data-id="{{ section.settings.product.variants.first.id }}"
+>
   <div is="gallery">
     {%- if section.blocks[0].settings.image == blank -%}
       {% for media in section.settings.product.media limit:3 %}
@@ -91,6 +117,34 @@
           "label": "Right"
         }
       ]
+    },
+    {
+      "type": "select",
+      "id": "style",
+      "label": "Card style",
+      "default": "standard",
+      "options": [
+        { "value": "standard", "label": "Standard" },
+        { "value": "banner", "label": "Banner card" },
+        { "value": "festive", "label": "Festive banner (Christmas)" }
+      ]
+    },
+    {
+      "type": "image_picker",
+      "id": "background_image",
+      "label": "Banner background image (optional)"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Banner background color",
+      "default": "#1d5e4d"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Banner text color",
+      "default": "#ffffff"
     }
   ],
   "blocks": [
