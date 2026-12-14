@@ -33,7 +33,7 @@
         "image": "shopify://shop_images/broom-home_d7f451dd-b309-4b83-bdfb-ae6b8109e6a2.png",
         "bg_color": "#e9d392",
         "is_text_color": true,
-        "text_color": "#FFFFFF",
+        "text_color": "#ffffff",
         "is_large": true,
         "is_dark": true,
         "background_image": "shopify://shop_images/christmas-bokeh-green_1.jpg"
@@ -191,6 +191,7 @@
         "collection": "best-sellers",
         "grid": 4,
         "rows": 5,
+        "dynamic_grid": false,
         "show_signpost_link": true,
         "show_sorting_options": false,
         "show_filtering_options": false,
@@ -223,10 +224,71 @@
         "background_image": "shopify://shop_images/bg.jpg"
       }
     },
+    "shop_by_tiles_VhWDph": {
+      "type": "shop-by-tiles",
+      "blocks": {
+        "tile_C6T9Gx": {
+          "type": "tile",
+          "settings": {
+            "badge": "£6–£8",
+            "title": "Stocking Fillers",
+            "subtitle": "Mini playsets & pocket treats",
+            "url": "/collections/mini-sets",
+            "bg_color": "#fce4ec",
+            "text_color": "#ad1457"
+          }
+        },
+        "tile_xayH6G": {
+          "type": "tile",
+          "settings": {
+            "badge": "Under £10",
+            "title": "Under £10",
+            "subtitle": "Great birthday party gifts",
+            "url": "/collections/under-10",
+            "bg_color": "#e8eaf6",
+            "text_color": "#283593"
+          }
+        },
+        "tile_HxDVcV": {
+          "type": "tile",
+          "settings": {
+            "badge": "£10–£15",
+            "title": "£10 – £15",
+            "subtitle": "Best-selling classic playsets",
+            "url": "/collections/best-sellers",
+            "bg_color": "#e0f2f1",
+            "text_color": "#00695c"
+          }
+        },
+        "tile_DayTWP": {
+          "type": "tile",
+          "settings": {
+            "badge": "£15+",
+            "title": "Showstopper Sets",
+            "subtitle": "Large builds & collector gifts",
+            "url": "/pages/shop",
+            "bg_color": "#fff8e1",
+            "text_color": "#f57f17"
+          }
+        }
+      },
+      "block_order": [
+        "tile_C6T9Gx",
+        "tile_xayH6G",
+        "tile_HxDVcV",
+        "tile_DayTWP"
+      ],
+      "name": "Shop by Budget",
+      "settings": {
+        "preset": "budget",
+        "title": "",
+        "text": ""
+      }
+    },
     "596be5df-64e8-4ac6-aa05-eba2affa0b31": {
       "type": "gap",
       "settings": {
-        "size": 1
+        "size": 2
       }
     },
     "b19a403a-f605-4887-957c-be3ec277c046": {
@@ -315,6 +377,7 @@
     "592589cc-23f4-460c-aaa1-a8c5fa26628f",
     "gap_Tij7bb",
     "0f90aaf7-9415-44a5-98d5-18b88d507cde",
+    "shop_by_tiles_VhWDph",
     "596be5df-64e8-4ac6-aa05-eba2affa0b31",
     "b19a403a-f605-4887-957c-be3ec277c046",
     "gap_iHqiVb",
