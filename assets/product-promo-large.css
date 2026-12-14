@@ -179,8 +179,6 @@ section[is="product-promo-large"] {
   }
 
   &.is-festive {
-    border: 2px solid rgb(250 182 56 / 0.35);
-
     &::before {
       content: "";
       position: absolute;
