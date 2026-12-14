@@ -96,7 +96,7 @@
           "type": "tile",
           "settings": {
             "badge": "4–5",
-            "title": "Ages 4–5",
+            "title": "Ages 4+",
             "subtitle": "Pirate ships, castles & minis",
             "url": "shopify://collections/4-5",
             "bg_color": "#e3f2fd",
@@ -107,7 +107,7 @@
           "type": "tile",
           "settings": {
             "badge": "6–8",
-            "title": "Ages 6–8",
+            "title": "Ages 6+",
             "subtitle": "Detailed scenes & museums",
             "url": "shopify://collections/ages-6-8",
             "bg_color": "#fff3e0",
