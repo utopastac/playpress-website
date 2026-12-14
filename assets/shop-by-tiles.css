@@ -3,6 +3,10 @@
   margin: 0 auto;
 }
 
+.shop-by-tiles__header > div {
+  padding-block-end: var(--space-2);
+}
+
 .shop-by-tiles__grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
