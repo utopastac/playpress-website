@@ -409,7 +409,7 @@ div[is="product-promos"] {
     max-height: calc(100vh - var(--space-4));
     overflow-y: auto;
     overscroll-behavior: contain;
-    padding-inline-end: var(--space-1);
+    padding-inline-end: var(--space-2);
   }
 }
 

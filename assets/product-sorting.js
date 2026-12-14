@@ -287,7 +287,7 @@ document.addEventListener('DOMContentLoaded', function() {
       const collectionHandle = checkbox.value;
       const count = countResultsForFilter({ ...current, collections: [collectionHandle] });
       document.querySelectorAll(`.filter-count[data-collection-handle="${collectionHandle}"]`).forEach(el => {
-        el.textContent = `(${count})`;
+        el.textContent = `${count}`;
       });
     });
 
@@ -295,7 +295,7 @@ document.addEventListener('DOMContentLoaded', function() {
       const priceValue = parseFloat(checkbox.value);
       const count = countResultsForFilter({ ...current, prices: [priceValue] });
       document.querySelectorAll(`.filter-count[data-price-value="${priceValue}"]`).forEach(el => {
-        el.textContent = `(${count})`;
+        el.textContent = `${count}`;
       });
     });
 
@@ -303,7 +303,7 @@ document.addEventListener('DOMContentLoaded', function() {
       const ageRangeValue = checkbox.value;
       const count = countResultsForFilter({ ...current, ageRanges: [ageRangeValue] });
       document.querySelectorAll(`.filter-count[data-age-range="${ageRangeValue}"]`).forEach(el => {
-        el.textContent = `(${count})`;
+        el.textContent = `${count}`;
       });
     });
 
@@ -311,23 +311,23 @@ document.addEventListener('DOMContentLoaded', function() {
       const piecesValue = checkbox.value;
       const count = countResultsForFilter({ ...current, piecesRanges: [piecesValue] });
       document.querySelectorAll(`.filter-count[data-pieces-value="${piecesValue}"]`).forEach(el => {
-        el.textContent = `(${count})`;
+        el.textContent = `${count}`;
       });
     });
 
     document.querySelectorAll('.filter-count[data-filter-new]').forEach(el => {
       const count = countResultsForFilter({ ...current, newOnly: true });
-      el.textContent = `(${count})`;
+      el.textContent = `${count}`;
     });
 
     document.querySelectorAll('.filter-count[data-filter-award]').forEach(el => {
       const count = countResultsForFilter({ ...current, awardWinning: true });
-      el.textContent = `(${count})`;
+      el.textContent = `${count}`;
     });
 
     document.querySelectorAll('.filter-count[data-filter-travel]').forEach(el => {
       const count = countResultsForFilter({ ...current, travelSized: true });
-      el.textContent = `(${count})`;
+      el.textContent = `${count}`;
     });
   }
 
