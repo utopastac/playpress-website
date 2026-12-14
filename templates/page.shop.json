@@ -98,7 +98,7 @@
             "badge": "4–5",
             "title": "Ages 4–5",
             "subtitle": "Pirate ships, castles & minis",
-            "url": "/pages/shop",
+            "url": "shopify://collections/4-5",
             "bg_color": "#e3f2fd",
             "text_color": "#1565c0"
           }
@@ -109,7 +109,7 @@
             "badge": "6–8",
             "title": "Ages 6–8",
             "subtitle": "Detailed scenes & museums",
-            "url": "/pages/shop",
+            "url": "shopify://collections/ages-6-8",
             "bg_color": "#fff3e0",
             "text_color": "#e65100"
           }
@@ -120,7 +120,7 @@
             "badge": "8+",
             "title": "Ages 8+",
             "subtitle": "Challenging landmark builds",
-            "url": "/pages/shop",
+            "url": "shopify://collections/8",
             "bg_color": "#f3e5f5",
             "text_color": "#6a1b9a"
           }
