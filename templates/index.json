@@ -242,7 +242,7 @@
           "type": "tile",
           "settings": {
             "badge": "Under £10",
-            "title": "Under £10",
+            "title": "Little Adventures",
             "subtitle": "Great birthday party gifts",
             "url": "/collections/under-10",
             "bg_color": "#e8eaf6",
@@ -253,7 +253,7 @@
           "type": "tile",
           "settings": {
             "badge": "£10–£15",
-            "title": "£10 – £15",
+            "title": "Classic Builds",
             "subtitle": "Best-selling classic playsets",
             "url": "shopify://collections/price-10-15",
             "bg_color": "#e0f2f1",
@@ -268,7 +268,7 @@
             "subtitle": "Large builds & collector gifts",
             "url": "shopify://collections/price-15",
             "bg_color": "#fff8e1",
-            "text_color": "#C95E00"
+            "text_color": "#c95e00"
           }
         }
       },
