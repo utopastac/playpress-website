@@ -510,6 +510,10 @@ div[is="product-promos"] {
   &:is(details) {
     margin-bottom: 0;
     padding-block: var(--space-1-5);
+
+    &:not([open]) {
+      gap: 0;
+    }
   }
 
   &:is(details) h5 {
