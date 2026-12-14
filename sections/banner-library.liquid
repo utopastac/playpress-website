@@ -1,0 +1,281 @@
+{{ 'big-banner.css' | asset_url | stylesheet_tag }}
+
+{%- liquid
+  assign p_heading = ''
+  assign p_text = ''
+  assign p_subtext = ''
+  assign p_link_text = ''
+  assign p_link_url = ''
+  assign p_image_name = ''
+  assign p_bg_image_name = ''
+  assign p_bg_color = '#2D8872'
+  assign p_text_color = '#FFFFFF'
+  assign p_layout = 'left'
+
+  case section.settings.preset
+    when 'sustainability'
+      assign p_heading = 'Sustainability'
+      assign p_text = 'We’re creating a world of play that doesn’t cost the earth by minimising our environmental impact without sacrificing on quality or fun.'
+      assign p_link_text = 'Learn more'
+      assign p_link_url = '/pages/sustainability'
+      assign p_image_name = 'sustainability.jpg'
+      assign p_bg_color = '#2d8872'
+    when 'animal_sets'
+      assign p_heading = 'Animal sets'
+      assign p_text = 'Exciting new animal sets from all over the globe!'
+      assign p_subtext = 'From garden insects to big mammals to birds'
+      assign p_link_text = 'Check them out'
+      assign p_link_url = '/collections/animal-sets'
+      assign p_image_name = 'aus-big.jpg'
+      assign p_bg_color = '#d9674d'
+    when 'english_heritage'
+      assign p_heading = 'English Heritage'
+      assign p_text = 'Stonehenge and a Mythical Castle'
+      assign p_subtext = "We've partnered with English Heritage to bring two wonderful new sets to life, exploring Stonehenge and a medieval fantasy castle."
+      assign p_link_text = 'Explore'
+      assign p_link_url = '/pages/english-heritage'
+      assign p_image_name = 'english-heritage.jpg'
+      assign p_bg_color = '#152f69'
+    when 'globe_theatre'
+      assign p_heading = 'The Globe Theatre'
+      assign p_text = "Shakespeare's play house"
+      assign p_subtext = 'Take to the stage with a Playpress recreation of one of the most iconic theatre venues in the world. Build the theatre and host a play, including the figure of Shakespeare!'
+      assign p_link_text = 'Set the scene'
+      assign p_link_url = '/products/discover-stonehenge-copy'
+      assign p_image_name = 'big-globe-b_02cec701-f29a-4046-922d-1238e081eb00.jpg'
+      assign p_bg_color = '#209949'
+      assign p_layout = 'right'
+    when 'legends_castle'
+      assign p_heading = 'Legends Castle'
+      assign p_text = 'Highly commended by Gift of the Year 2026'
+      assign p_link_text = 'Check it out'
+      assign p_link_url = '/products/legends-castle'
+      assign p_image_name = 'promo.png'
+      assign p_bg_image_name = 'christmas-bokeh-blue_1.jpg'
+      assign p_bg_color = '#b7993a'
+    when 'gruffalo_minis'
+      assign p_heading = 'Only £6 each!'
+      assign p_text = 'Collect all of our perfect stocking filler Gruffalo mini sets'
+      assign p_link_text = 'Buy now'
+      assign p_link_url = '/collections/gruffalo-playsets'
+      assign p_image_name = 'gruffalo_minis.png'
+      assign p_bg_image_name = 'christmas-bokeh-teal_2.jpg'
+      assign p_bg_color = '#2d8872'
+      assign p_layout = 'right'
+    when 'minis'
+      assign p_heading = 'Playpress Minis'
+      assign p_text = 'Mini sets, Maxi fun!'
+      assign p_link_text = 'Check them out'
+      assign p_link_url = '/pages/playpress-minis'
+      assign p_image_name = 'mini-sets.jpg'
+      assign p_bg_color = '#9bedf2'
+      assign p_text_color = '#0a122a'
+    when 'faire'
+      assign p_heading = 'Wholesale'
+      assign p_text = 'Wholesale with Faire'
+      assign p_subtext = 'We love shops buying from us directly, but all our products are also available with Faire'
+      assign p_link_text = 'Shop with Faire'
+      assign p_link_url = '/pages/faire'
+      assign p_image_name = 'faire.jpg'
+      assign p_bg_color = '#1b1b1b'
+    when 'rnli'
+      assign p_heading = 'RNLI 200 anniversary'
+      assign p_text = 'Celebrate 200 years of saving lives at sea'
+      assign p_link_text = 'Buy now'
+      assign p_link_url = '/products/rnli-lifeboat-house'
+      assign p_image_name = 'transparent_bd68e209-1a87-42cf-a7e1-42f79da44815.png'
+      assign p_bg_image_name = 'bg.jpg'
+      assign p_bg_color = '#2d1f74'
+    when 'new_mini_sets'
+      assign p_heading = 'New mini sets!'
+      assign p_text = 'Explore our Dino Dig, Hospital, Bookshop, and more!'
+      assign p_link_text = 'Buy now'
+      assign p_link_url = '/collections/new-sets'
+      assign p_image_name = 'mini-sets-new.png'
+      assign p_bg_color = '#ffd760'
+      assign p_text_color = '#0a122a'
+    when 'london_landmarks'
+      assign p_heading = 'New Set'
+      assign p_text = 'Explore the capital city with our new London Landmarks set'
+      assign p_link_text = 'Shop'
+      assign p_link_url = '/products/london-landmarks-pop-out-playset'
+      assign p_image_name = 'london_d3c9af5b-1471-455d-a5bb-eab102d03b6c.png'
+      assign p_bg_color = '#d7e2ff'
+      assign p_text_color = '#2d3788'
+    when 'christmas_2026'
+      assign p_heading = 'Christmas 2026'
+      assign p_text = 'Curated collections and stocking fillers'
+      assign p_link_text = 'Shop'
+      assign p_link_url = '/pages/christmas'
+      assign p_image_name = 'broom-home_d7f451dd-b309-4b83-bdfb-ae6b8109e6a2.png'
+      assign p_bg_image_name = 'christmas-bokeh-green_1.jpg'
+      assign p_bg_color = '#2d8872'
+  endcase
+
+  assign final_heading = section.settings.heading | default: p_heading
+  assign final_text = section.settings.text | default: p_text
+  assign final_subtext = section.settings.subtext | default: p_subtext
+  assign final_link_text = section.settings.link_text | default: p_link_text
+  assign final_link_url = section.settings.link_url | default: p_link_url
+  assign final_bg_color = p_bg_color
+  if section.settings.bg_color != blank
+    assign final_bg_color = section.settings.bg_color
+  endif
+
+  assign final_text_color = p_text_color
+  if section.settings.text_color != blank
+    assign final_text_color = section.settings.text_color
+  endif
+
+  if section.settings.layout == 'preset'
+    assign final_layout = p_layout
+  else
+    assign final_layout = section.settings.layout
+  endif
+
+  assign final_image = section.settings.image
+  if final_image == blank and p_image_name != blank
+    assign final_image = images[p_image_name]
+  endif
+
+  assign final_bg_image = section.settings.background_image
+  if final_bg_image == blank and p_bg_image_name != blank
+    assign final_bg_image = images[p_bg_image_name]
+  endif
+
+  if final_bg_image == blank
+    assign banner_bg_style = 'background: ' | append: final_bg_color
+  else
+    assign banner_bg_url = final_bg_image | image_url: width: 2048
+    assign banner_bg_style = 'background-image: url(' | append: banner_bg_url | append: ')'
+  endif
+-%}
+
+<section is="big-banner" class="{% if final_layout == 'right' %}swapped{% endif %}">
+  <a href="{{ final_link_url }}">
+    <div class="banner-content" style="{{ banner_bg_style }}">
+      {%- if final_image == blank -%}
+        {{ "lifestyle-1" | placeholder_svg_tag: "placeholder-svg" }}
+      {%- else -%}
+        <img
+          src="{{ final_image | image_url: width: 2048 }}"
+          alt="{{ final_image.alt | default: final_heading | escape }}"
+          width="900"
+          height="600"
+          is="in-action"
+          loading="lazy"
+        />
+      {%- endif -%}
+
+      <div is="hero-content">
+        {%- if final_heading != blank -%}
+          <h2 is="label" style="color: {{ final_text_color }} !important">{{ final_heading | escape }}</h2>
+        {%- endif -%}
+        {%- if final_text != blank -%}
+          <h3 class="heading-s" style="color: {{ final_text_color }} !important">{{ final_text }}</h3>
+        {%- endif -%}
+        {%- if final_subtext != blank -%}
+          <p style="color: {{ final_text_color }} !important">{{ final_subtext }}</p>
+        {%- endif -%}
+        {%- if final_link_text != blank -%}
+          <div is="button">{{ final_link_text }}<div class="icon arrow-right"></div></div>
+        {%- endif -%}
+      </div>
+    </div>
+  </a>
+</section>
+
+{% schema %}
+{
+  "name": "Banner Library",
+  "settings": [
+    {
+      "type": "select",
+      "id": "preset",
+      "label": "Prebuilt banner",
+      "default": "sustainability",
+      "info": "Choose a prebuilt banner. Any fields you fill in below will override the preset.",
+      "options": [
+        { "value": "sustainability", "label": "Sustainability" },
+        { "value": "animal_sets", "label": "Animal Sets" },
+        { "value": "english_heritage", "label": "English Heritage" },
+        { "value": "globe_theatre", "label": "The Globe Theatre" },
+        { "value": "legends_castle", "label": "Legends Castle (Christmas)" },
+        { "value": "gruffalo_minis", "label": "Gruffalo Minis (Christmas)" },
+        { "value": "minis", "label": "Playpress Minis" },
+        { "value": "new_mini_sets", "label": "New Mini Sets (Hero)" },
+        { "value": "rnli", "label": "RNLI 200 Anniversary (Hero)" },
+        { "value": "london_landmarks", "label": "London Landmarks (Hero)" },
+        { "value": "christmas_2026", "label": "Christmas 2026 (Hero)" },
+        { "value": "faire", "label": "Wholesale with Faire" },
+        { "value": "custom", "label": "Custom (blank)" }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "Custom overrides (leave blank to use preset)"
+    },
+    {
+      "id": "heading",
+      "type": "text",
+      "label": "Heading"
+    },
+    {
+      "id": "text",
+      "type": "text",
+      "label": "Text"
+    },
+    {
+      "id": "subtext",
+      "type": "text",
+      "label": "Sub text"
+    },
+    {
+      "type": "text",
+      "id": "link_text",
+      "label": "Link text"
+    },
+    {
+      "type": "url",
+      "id": "link_url",
+      "label": "Link URL"
+    },
+    {
+      "id": "image",
+      "type": "image_picker",
+      "label": "Image"
+    },
+    {
+      "id": "background_image",
+      "type": "image_picker",
+      "label": "Background image"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background color"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text color"
+    },
+    {
+      "type": "select",
+      "id": "layout",
+      "label": "Image alignment",
+      "default": "preset",
+      "options": [
+        { "value": "preset", "label": "Use preset" },
+        { "value": "left", "label": "Left" },
+        { "value": "right", "label": "Right" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Banner Library"
+    }
+  ]
+}
+{% endschema %}
