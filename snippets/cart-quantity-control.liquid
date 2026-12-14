@@ -1,0 +1,15 @@
+<div class="quantity">
+  <button type="button" class="minus item-button" aria-label="Decrease quantity">
+    <div class="icon minus" aria-hidden="true"></div>
+  </button>
+  <input
+    name="updates[]"
+    size="2"
+    {% if id != blank %}id="updates_{{ id }}"{% endif %}
+    value="{{ value | default: 1 }}"
+    readonly
+  />
+  <button type="button" class="plus item-button" aria-label="Increase quantity">
+    <div class="icon plus" aria-hidden="true"></div>
+  </button>
+</div>

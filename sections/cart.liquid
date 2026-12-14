@@ -72,15 +72,7 @@
                         <a href="{{ item.url | within: collections.all }}">{{ item.product.title }}</a>
                       </div>
                       <div class="meta">
-                        <div class="quantity">
-                          <button type="button" class="minus item-button"><div class="icon minus"></div></button>
-                          <input
-                            name="updates[]"
-                            size="2"
-                            id="updates_{{ item.id }}"
-                            value="{{ item.quantity }}" />
-                          <button type="button" class="plus item-button"><div class="icon plus"></div></button>
-                        </div>
+                        {% render 'cart-quantity-control', id: item.id, value: item.quantity %}
                         <div class="price">{{ item.final_line_price | money }}</div>
                         <div class="actions">
                           <button type="button" class="remove-item item-button" aria-label="Remove item"><div class="icon trash"></div></button>
@@ -105,11 +97,7 @@
                     <a href=""></a>
                   </div>
                   <div class="meta">
-                    <div class="quantity">
-                      <button type="button" class="minus item-button"><div class="icon minus"></div></button>
-                      <input name="updates[]" size="2" value="1" />
-                      <button type="button" class="plus item-button"><div class="icon plus"></div></button>
-                    </div>
+                    {% render 'cart-quantity-control', value: 1 %}
                     <div class="price"></div>
                     <div class="actions">
                       <button type="button" class="remove-item item-button" aria-label="Remove item"><div class="icon trash"></div></button>

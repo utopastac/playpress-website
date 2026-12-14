@@ -5,10 +5,13 @@ window.addEventListener('load', () => {
   const cartModalClose = document.querySelector('#cart-modal-close');
   const cartBackdrop = document.querySelector('#cart-drawer-backdrop');
   const drawerItemsEl = document.querySelector('#cart-drawer-items');
+  const drawerItemTemplate = document.querySelector('#cart-drawer-item-template');
   const drawerEmptyEl = document.querySelector('#cart-drawer-empty');
   const drawerFooterEl = document.querySelector('#cart-drawer-footer');
   const drawerCountEl = document.querySelector('#cart-drawer-count');
   const drawerSubtotalEl = document.querySelector('#cart-drawer-subtotal');
+  const drawerShippingEl = document.querySelector('#cart-drawer-shipping');
+  const drawerTotalEl = document.querySelector('#cart-drawer-total');
   const drawerPostageEl = document.querySelector('#cart-drawer-postage');
   const drawerPostageTextEl = document.querySelector('#cart-drawer-postage-text');
   const drawerPostageFillEl = document.querySelector('#cart-drawer-postage-fill');
@@ -29,6 +32,8 @@ window.addEventListener('load', () => {
   const cartChangeUrl = cartModal?.dataset.cartChangeUrl ?? '/cart/change.js';
   const postageThresholdCents = Number(cartModal?.dataset.postageThreshold) || 1000;
   const postageThresholdLabel = cartModal?.dataset.postageThresholdLabel || '£10';
+  const ukShippingCents = Number(cartModal?.dataset.ukShippingCents) || 0;
+  const ukShippingLabel = cartModal?.dataset.ukShippingLabel || 'Charged at checkout';
 
   cartModalClose?.addEventListener('click', hideModal);
   cartBackdrop?.addEventListener('click', hideModal);
@@ -84,19 +89,19 @@ window.addEventListener('load', () => {
   });
 
   drawerItemsEl?.addEventListener('click', (e) => {
-    const row = e.target.closest('.cart-drawer__item');
+    const row = e.target.closest('.cart-item');
     const key = row?.dataset.key;
     if (!row || !key || row.classList.contains('is-loading')) { return; }
 
-    if (e.target.closest('.cart-drawer__remove')) {
+    if (e.target.closest('.remove-item')) {
       updateDrawerItem(row, key, 0);
       return;
     }
 
-    const qtyBtn = e.target.closest('.cart-drawer__qty button');
+    const qtyBtn = e.target.closest('.quantity button');
     if (qtyBtn) {
       const currentQty = Number(row.dataset.qty) || 1;
-      const nextQty = qtyBtn.dataset.action === 'plus' ? currentQty + 1 : Math.max(0, currentQty - 1);
+      const nextQty = qtyBtn.classList.contains('plus') ? currentQty + 1 : Math.max(0, currentQty - 1);
       updateDrawerItem(row, key, nextQty);
     }
   });
@@ -151,10 +156,15 @@ window.addEventListener('load', () => {
     if (!cartModal || !cart) { return; }
     const format = document.querySelector('[data-money-format]')?.getAttribute('data-money-format') ?? '';
 
+    const met = (cart.total_price ?? 0) >= postageThresholdCents;
+    const shippingCents = met ? 0 : ukShippingCents;
+    const totalWithShipping = (cart.total_price ?? 0) + shippingCents;
+
     if (drawerCountEl) { drawerCountEl.textContent = String(cart.item_count ?? 0); }
     if (drawerSubtotalEl) { drawerSubtotalEl.textContent = window.formatMoney(cart.total_price ?? 0, format); }
+    if (drawerShippingEl) { drawerShippingEl.textContent = met ? 'Free' : ukShippingLabel; }
+    if (drawerTotalEl) { drawerTotalEl.textContent = window.formatMoney(totalWithShipping, format); }
 
-    const met = (cart.total_price ?? 0) >= postageThresholdCents;
     const pct = Math.min(100, Math.round(((cart.total_price ?? 0) / postageThresholdCents) * 100));
     if (drawerPostageEl) {
       drawerPostageEl.classList.toggle('is-met', met);
@@ -206,66 +216,37 @@ window.addEventListener('load', () => {
       }
     }
 
-    if (drawerItemsEl) {
+    if (drawerItemsEl && drawerItemTemplate) {
       drawerItemsEl.innerHTML = '';
       (cart.items ?? []).forEach(item => {
-        const li = document.createElement('li');
-        li.className = 'cart-drawer__item';
+        const li = drawerItemTemplate.content.firstElementChild.cloneNode(true);
         li.dataset.key = item.key;
         li.dataset.qty = String(item.quantity);
 
-        const img = document.createElement('img');
-        img.className = 'cart-drawer__item-img';
-        img.src = item.image || '';
-        img.alt = item.product_title || '';
-        img.width = 128;
-        img.height = 128;
+        const imgLink = li.querySelector('.image a');
+        const img = li.querySelector('.image img');
+        const titleLink = li.querySelector('.title a');
+        const qtyInput = li.querySelector('.quantity input');
+        const priceEl = li.querySelector('.price');
+        const removeBtn = li.querySelector('.remove-item');
 
-        const info = document.createElement('div');
-        info.className = 'cart-drawer__item-info';
+        if (imgLink) { imgLink.href = item.url || '#'; }
+        if (img) {
+          img.src = item.image || '';
+          img.alt = item.product_title || '';
+        }
+        if (titleLink) {
+          titleLink.href = item.url || '#';
+          titleLink.textContent = item.product_title || '';
+        }
+        if (qtyInput) { qtyInput.value = String(item.quantity); }
+        if (priceEl) {
+          priceEl.textContent = window.formatMoney(item.final_line_price ?? item.line_price ?? 0, format);
+        }
+        if (removeBtn) {
+          removeBtn.setAttribute('aria-label', `Remove ${item.product_title || 'item'}`);
+        }
 
-        const title = document.createElement('a');
-        title.className = 'cart-drawer__item-title';
-        title.href = item.url || '#';
-        title.textContent = item.product_title || '';
-
-        const meta = document.createElement('div');
-        meta.className = 'cart-drawer__item-meta';
-
-        const qty = document.createElement('div');
-        qty.className = 'cart-drawer__qty';
-
-        const minusBtn = document.createElement('button');
-        minusBtn.type = 'button';
-        minusBtn.dataset.action = 'minus';
-        minusBtn.setAttribute('aria-label', 'Decrease quantity');
-        minusBtn.textContent = '−';
-
-        const qtyVal = document.createElement('span');
-        qtyVal.textContent = String(item.quantity);
-
-        const plusBtn = document.createElement('button');
-        plusBtn.type = 'button';
-        plusBtn.dataset.action = 'plus';
-        plusBtn.setAttribute('aria-label', 'Increase quantity');
-        plusBtn.textContent = '+';
-
-        qty.append(minusBtn, qtyVal, plusBtn);
-
-        const price = document.createElement('p');
-        price.className = 'cart-drawer__item-price';
-        price.textContent = window.formatMoney(item.final_line_price ?? item.line_price ?? 0, format);
-
-        meta.append(qty, price);
-        info.append(title, meta);
-
-        const removeBtn = document.createElement('button');
-        removeBtn.type = 'button';
-        removeBtn.className = 'cart-drawer__remove';
-        removeBtn.setAttribute('aria-label', `Remove ${item.product_title || 'item'}`);
-        removeBtn.textContent = '×';
-
-        li.append(img, info, removeBtn);
         drawerItemsEl.appendChild(li);
       });
     }
