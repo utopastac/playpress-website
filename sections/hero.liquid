@@ -12,7 +12,9 @@
       {%- endif -%}
       
       <img
-        src="{{ section.settings.image | image_url: width: 2048 }}"
+        src="{{ section.settings.image | image_url: width: 1600 }}"
+        srcset="{{ section.settings.image | image_url: width: 600 }} 600w, {{ section.settings.image | image_url: width: 1000 }} 1000w, {{ section.settings.image | image_url: width: 1600 }} 1600w, {{ section.settings.image | image_url: width: 2048 }} 2048w"
+        sizes="(max-width: 769px) 100vw, 55vw"
         alt="{{ section.settings.image.alt | default: section.settings.heading | escape }}"
         is="in-action"
         loading="eager"

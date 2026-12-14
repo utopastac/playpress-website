@@ -52,25 +52,27 @@
             {%- endif -%}
             <h1>{{ product.title }}</h1>
             <spark-pdp parent-id="{{ product.id }}"></spark-pdp>
-            <p is="product-price" data-spark="b2c-only">{{ product.price | money }}</p>
           </header>
 
           <div data-spark="b2c-only">
-          {% form 'product', product %}
-            <select name="id" hidden>
-              {%- for variant in product.variants -%}
-                <option selected="selected" value="{{ variant.id }}"></option>
-              {%- endfor -%}
-            </select>
-            {%- if product.available -%}
-              <input min="1" type="number" id="quantity" name="quantity" value="1"/>
-              <button type="submit" class="add-to-cart">
-                Add to Cart
-              </button>
-            {%- else -%}
-              <p>Sold Out</p>
-            {%- endif -%}
-          {% endform %}
+          <div class="product-buy-row">
+            <p is="product-price">{{ product.price | money }}</p>
+            {% form 'product', product %}
+              <select name="id" hidden>
+                {%- for variant in product.variants -%}
+                  <option selected="selected" value="{{ variant.id }}"></option>
+                {%- endfor -%}
+              </select>
+              {%- if product.available -%}
+                <input min="1" type="number" id="quantity" name="quantity" value="1"/>
+                <button type="submit" class="add-to-cart">
+                  Add to Cart
+                </button>
+              {%- else -%}
+                <p>Sold Out</p>
+              {%- endif -%}
+            {% endform %}
+          </div>
           {%- if product.available -%}
             <p class="product-dispatch-note">
               <span class="icon delivery" aria-hidden="true"></span>

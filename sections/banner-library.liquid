@@ -174,7 +174,9 @@
         {{ "lifestyle-1" | placeholder_svg_tag: "placeholder-svg" }}
       {%- else -%}
         <img
-          src="{{ final_image | image_url: width: 2048 }}"
+          src="{{ final_image | image_url: width: 1200 }}"
+          srcset="{{ final_image | image_url: width: 600 }} 600w, {{ final_image | image_url: width: 1000 }} 1000w, {{ final_image | image_url: width: 1600 }} 1600w, {{ final_image | image_url: width: 2048 }} 2048w"
+          sizes="(max-width: 769px) 100vw, 50vw"
           alt="{{ final_image.alt | default: final_heading | escape }}"
           width="900"
           height="600"

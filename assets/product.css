@@ -294,6 +294,25 @@ div[is="product"] {
     margin-top: 0;
   }
 
+  & .product-buy-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-1-5);
+    margin-bottom: var(--space-2);
+
+    & p[is="product-price"] {
+      padding-inline-end: 0;
+      margin: 0;
+      flex: 0 0 auto;
+    }
+
+    & form {
+      flex: 1 1 20rem;
+      margin-bottom: 0;
+    }
+  }
+
   & form {
     display: flex;
     margin-bottom: var(--space-2);

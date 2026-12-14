@@ -1,27 +1,52 @@
 {{ 'cart-modal.css' | asset_url | stylesheet_tag }}
 
+{%- assign free_delivery_threshold = settings.free_uk_delivery_threshold | default: 10 -%}
+{%- assign free_delivery_threshold_cents = free_delivery_threshold | times: 100 -%}
 
-<div id="cart-modal">
-  <header>
-    <div class="header-title">
-      <div class="icon check"></div>
-      <h2 is="label">Added to cart</h2>
+<div
+  id="cart-modal"
+  data-postage-threshold="{{ free_delivery_threshold_cents }}"
+  data-postage-threshold-label="£{{ free_delivery_threshold }}"
+  data-cart-url="{{ routes.cart_url | default: '/cart' }}.js"
+  data-cart-change-url="{{ routes.cart_change_url | default: '/cart/change' }}.js"
+  aria-hidden="true"
+>
+  <div class="cart-drawer__backdrop" id="cart-drawer-backdrop"></div>
+  <aside class="cart-drawer__panel" role="dialog" aria-modal="true" aria-labelledby="cart-drawer-title">
+    <header class="cart-drawer__header">
+      <div class="cart-drawer__title-wrap">
+        <div class="icon cart" aria-hidden="true"></div>
+        <h2 id="cart-drawer-title" is="label">Your cart (<span id="cart-drawer-count">{{ cart.item_count }}</span>)</h2>
+      </div>
+      <button type="button" id="cart-modal-close" aria-label="Close cart">
+        <div class="icon close" aria-hidden="true"></div>
+      </button>
+    </header>
+
+    <div class="cart-drawer__postage" id="cart-drawer-postage">
+      <p class="cart-drawer__postage-text" id="cart-drawer-postage-text"></p>
+      <div class="cart-drawer__postage-bar" aria-hidden="true">
+        <span class="cart-drawer__postage-fill" id="cart-drawer-postage-fill" style="width: 0%;"></span>
+      </div>
     </div>
-    <div id="cart-modal-close">
-      <div class="icon close"></div>
+
+    <div class="cart-drawer__body">
+      <ul id="cart-drawer-items" class="cart-drawer__items"></ul>
+      <div id="cart-drawer-empty" class="cart-drawer__empty" hidden>
+        <p>Your cart is currently empty.</p>
+        <a href="/pages/shop" is="button">Browse playsets<div class="icon arrow-right"></div></a>
+      </div>
     </div>
-  </header>
-  <div class="product">
-    <div class="image">
-      <img id="cart-modal-image" src="{{ 'storytelling.png' | asset_url }}" width="200" height="200" alt="A photo of the product" />
-    </div>
-    <div>
-      <h3 id="cart-modal-title">Product title</h3>
-      <p id="cart-modal-price">Product price</p>
-    </div>
-  </div>
-  <footer>
-    <a href="/cart" id="cart-modal-cart-link">View cart</a>
-    <a href="/checkout" id="cart-modal-checkout-link" is="button">Checkout<div class="icon arrow-right"></div></a>
-  </footer>
+
+    <footer class="cart-drawer__footer" id="cart-drawer-footer">
+      <div class="cart-drawer__subtotal">
+        <span>Subtotal</span>
+        <strong id="cart-drawer-subtotal">{{ cart.total_price | money }}</strong>
+      </div>
+      <div class="cart-drawer__actions">
+        <a href="/cart" id="cart-modal-cart-link">View cart</a>
+        <a href="/checkout" id="cart-modal-checkout-link" is="button">Checkout<div class="icon arrow-right"></div></a>
+      </div>
+    </footer>
+  </aside>
 </div>

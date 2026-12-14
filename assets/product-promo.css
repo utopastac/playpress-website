@@ -113,8 +113,7 @@
     }
 
     & img.image-2 {
-      visibility: visible;
-      position: relative;
+      display: block;
     }
   }
 
@@ -126,10 +125,7 @@
     }
 
     &.image-2 {
-      visibility: hidden;
-      position: absolute;
-      top: 0;
-      left: 0;
+      display: none;
     }
   }
 
