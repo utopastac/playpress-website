@@ -22,8 +22,9 @@ div[is="product"] {
     }
 
     & .award {
-      background: var(--color-yolk-1200);
-      color: var(--color-blue-1000);
+      background: linear-gradient(135deg, #f7d972 0%, #e6ab1e 55%, #cf8f08 100%);
+      color: #362200;
+      box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.45);
     }
   }
 
