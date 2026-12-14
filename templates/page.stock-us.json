@@ -237,6 +237,74 @@
         "show_colour": false,
         "last_on_page": false
       }
+    },
+    "gap_9chVV3": {
+      "type": "gap",
+      "name": "Gap",
+      "settings": {
+        "size": 2
+      }
+    },
+    "shop_by_tiles_HcFppR": {
+      "type": "shop-by-tiles",
+      "blocks": {
+        "tile_PWjBBH": {
+          "type": "tile",
+          "settings": {
+            "badge": "Ages 3+",
+            "title": "Tiny Builders",
+            "subtitle": "First builds & animal friends",
+            "url": "/collections/3",
+            "bg_color": "#e8f5e9",
+            "text_color": "#1b5e20"
+          }
+        },
+        "tile_JwzC4q": {
+          "type": "tile",
+          "settings": {
+            "badge": "Ages 4+",
+            "title": "Story Builders",
+            "subtitle": "Pirate ships, castles & minis",
+            "url": "/collections/4-5",
+            "bg_color": "#e3f2fd",
+            "text_color": "#1565c0"
+          }
+        },
+        "tile_4wWq69": {
+          "type": "tile",
+          "settings": {
+            "badge": "Ages 6+",
+            "title": "World Builders",
+            "subtitle": "Detailed scenes & museums",
+            "url": "/collections/ages-6-8",
+            "bg_color": "#fff3e0",
+            "text_color": "#e65100"
+          }
+        },
+        "tile_iCjzct": {
+          "type": "tile",
+          "settings": {
+            "badge": "Ages 8+",
+            "title": "Master Builders",
+            "subtitle": "Challenging landmark builds",
+            "url": "/collections/8",
+            "bg_color": "#f3e5f5",
+            "text_color": "#6a1b9a"
+          }
+        }
+      },
+      "block_order": [
+        "tile_PWjBBH",
+        "tile_JwzC4q",
+        "tile_4wWq69",
+        "tile_iCjzct"
+      ],
+      "name": "Shop by Age",
+      "settings": {
+        "preset": "age",
+        "title": "Shop by age",
+        "text": ""
+      }
     }
   },
   "order": [
@@ -256,6 +324,8 @@
     "e6ebaaa9-3488-4fdd-9d2c-32fcc86d1f0b",
     "4b849851-8b36-45e9-9283-91fb033152d9",
     "0495fd63-7334-42f1-bfbd-8ae590f72954",
-    "95907736-68fc-42a5-8391-983bf894a869"
+    "95907736-68fc-42a5-8391-983bf894a869",
+    "gap_9chVV3",
+    "shop_by_tiles_HcFppR"
   ]
 }
