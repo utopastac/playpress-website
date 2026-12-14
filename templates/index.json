@@ -233,7 +233,7 @@
             "badge": "£6–£8",
             "title": "Stocking Fillers",
             "subtitle": "Mini playsets & pocket treats",
-            "url": "/collections/mini-sets",
+            "url": "shopify://collections/under-11",
             "bg_color": "#fce4ec",
             "text_color": "#ad1457"
           }
