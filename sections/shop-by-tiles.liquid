@@ -1,16 +1,13 @@
 {{ 'shop-by-tiles.css' | asset_url | stylesheet_tag }}
 
 <section is="section" class="shop-by-tiles">
-  {%- if section.settings.title != blank or section.settings.text != blank -%}
+  {%- if section.settings.title != blank -%}
+    {% render 'section-header', title: section.settings.title, text: section.settings.text %}
+  {%- elsif section.settings.text != blank -%}
     {{ 'section-header.css' | asset_url | stylesheet_tag }}
-    <header is="section-header" class="shop-by-tiles__header">
+    <header is="section-header">
       <div>
-        {%- if section.settings.title != blank -%}
-          <h2 is="label">{{ section.settings.title | escape }}</h2>
-        {%- endif -%}
-        {%- if section.settings.text != blank -%}
-          <p>{{ section.settings.text }}</p>
-        {%- endif -%}
+        <p>{{ section.settings.text }}</p>
       </div>
     </header>
   {%- endif -%}
