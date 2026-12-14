@@ -78,8 +78,60 @@
         "size": 2
       }
     },
-    "shop_by_tiles_VQVymK": {
+    "shop_by_tiles_qRJFqL": {
       "type": "shop-by-tiles",
+      "blocks": {
+        "tile_FN7EVf": {
+          "type": "tile",
+          "settings": {
+            "badge": "3+",
+            "title": "Ages 3+",
+            "subtitle": "First builds & animal friends",
+            "url": "shopify://collections/3",
+            "bg_color": "#e8f5e9",
+            "text_color": "#1b5e20"
+          }
+        },
+        "tile_YRYtfn": {
+          "type": "tile",
+          "settings": {
+            "badge": "4–5",
+            "title": "Ages 4–5",
+            "subtitle": "Pirate ships, castles & minis",
+            "url": "/pages/shop",
+            "bg_color": "#e3f2fd",
+            "text_color": "#1565c0"
+          }
+        },
+        "tile_EPiYEP": {
+          "type": "tile",
+          "settings": {
+            "badge": "6–8",
+            "title": "Ages 6–8",
+            "subtitle": "Detailed scenes & museums",
+            "url": "/pages/shop",
+            "bg_color": "#fff3e0",
+            "text_color": "#e65100"
+          }
+        },
+        "tile_Rh3r7t": {
+          "type": "tile",
+          "settings": {
+            "badge": "8+",
+            "title": "Ages 8+",
+            "subtitle": "Challenging landmark builds",
+            "url": "/pages/shop",
+            "bg_color": "#f3e5f5",
+            "text_color": "#6a1b9a"
+          }
+        }
+      },
+      "block_order": [
+        "tile_FN7EVf",
+        "tile_YRYtfn",
+        "tile_EPiYEP",
+        "tile_Rh3r7t"
+      ],
       "name": "Shop by Age",
       "settings": {
         "preset": "age",
@@ -222,7 +274,7 @@
     "265795d3-24f1-4483-9b2c-442aa5f6ffbc",
     "banner_library_nJGh63",
     "gap_ebE9AK",
-    "shop_by_tiles_VQVymK",
+    "shop_by_tiles_qRJFqL",
     "gap_qzNJBT",
     "banner_library_HKzrdn",
     "gap_8yLYyg",
