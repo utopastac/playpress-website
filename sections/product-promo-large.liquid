@@ -3,7 +3,7 @@
 {%- liquid
   assign promo_style = section.settings.style | default: 'standard'
   assign is_banner_style = false
-  if promo_style == 'banner' or promo_style == 'festive'
+  if promo_style == 'banner' or promo_style == 'festive' or section.settings.background_image != blank
     assign is_banner_style = true
   endif
 
@@ -23,7 +23,7 @@
 
 <section
   is="product-promo-large"
-  class="{% if section.settings.layout == 'right' %}swapped{% endif %}{% if promo_style == 'banner' %} is-banner{% elsif promo_style == 'festive' %} is-banner is-festive{% endif %} product-item"
+  class="{% if section.settings.layout == 'right' %}swapped{% endif %}{% if is_banner_style %} is-banner{% endif %}{% if promo_style == 'festive' %} is-festive{% endif %} product-item"
   {% if banner_inline_style != blank %}style="{{ banner_inline_style }}"{% endif %}
   data-id="{{ section.settings.product.variants.first.id }}"
 >
