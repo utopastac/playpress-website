@@ -30,8 +30,8 @@
         "link_url": "shopify://collections/gruffalo-playsets",
         "image": "shopify://shop_images/gruffalo_minis.png",
         "background_image": "shopify://shop_images/christmas-bokeh-teal_2.jpg",
-        "bg_color": "#2D8872",
-        "text_color": "#FFFFFF",
+        "bg_color": "#2d8872",
+        "text_color": "#ffffff",
         "layout": "right"
       }
     },
@@ -67,7 +67,10 @@
         "title": "Add a title",
         "text": "Hop on board and get ready for an adventure! Join the witch and cat, along with all of the animals they meet on their journey but just remember to watch out for the dragon!",
         "product": "room-on-the-broom-pop-out-playset",
-        "layout": "left"
+        "layout": "right",
+        "style": "festive",
+        "bg_color": "#1d5e4d",
+        "text_color": "#ffffff"
       }
     },
     "gap_4C3nat": {
@@ -140,9 +143,9 @@
       "settings": {
         "title": "More great gifts £10 and under",
         "text": "",
-        "text_color": "#FFFFFF",
-        "bg_color_1": "#B7993A",
-        "bg_color_2": "#2D3788",
+        "text_color": "#ffffff",
+        "bg_color_1": "#b7993a",
+        "bg_color_2": "#2d3788",
         "collection": "under-10"
       }
     },
