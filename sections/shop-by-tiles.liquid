@@ -1,23 +1,15 @@
 {{ 'shop-by-tiles.css' | asset_url | stylesheet_tag }}
 
-{%- liquid
-  assign default_title = ''
-  assign default_text = ''
-  if section.settings.preset == 'age'
-    assign default_title = 'Shop by Age'
-    assign default_text = 'Find the right playset for every builder'
-  elsif section.settings.preset == 'budget'
-    assign default_title = 'Shop by Budget'
-    assign default_text = 'Pocket-money treats and showstopper gifts'
-  endif
-
-  assign final_title = section.settings.title | default: default_title
-  assign final_text = section.settings.text | default: default_text
--%}
-
 <section is="section" class="shop-by-tiles">
-  {%- if final_title != blank or final_text != blank -%}
-    {% render 'section-header', title: final_title, text: final_text %}
+  {%- if section.settings.title != blank -%}
+    {% render 'section-header', title: section.settings.title, text: section.settings.text %}
+  {%- elsif section.settings.text != blank -%}
+    {{ 'section-header.css' | asset_url | stylesheet_tag }}
+    <header is="section-header">
+      <div>
+        <p>{{ section.settings.text }}</p>
+      </div>
+    </header>
   {%- endif -%}
 
   <div class="shop-by-tiles__grid">
@@ -133,12 +125,12 @@
     {
       "type": "text",
       "id": "title",
-      "label": "Heading (leave blank for preset)"
+      "label": "Heading"
     },
     {
       "type": "text",
       "id": "text",
-      "label": "Subheading (leave blank for preset)"
+      "label": "Subheading"
     }
   ],
   "blocks": [
@@ -192,11 +184,19 @@
   "presets": [
     {
       "name": "Shop by Age",
-      "settings": { "preset": "age" }
+      "settings": {
+        "preset": "age",
+        "title": "Shop by Age",
+        "text": "Find the right playset for every builder"
+      }
     },
     {
       "name": "Shop by Budget",
-      "settings": { "preset": "budget" }
+      "settings": {
+        "preset": "budget",
+        "title": "Shop by Budget",
+        "text": "Pocket-money treats and showstopper gifts"
+      }
     }
   ]
 }
