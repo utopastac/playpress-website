@@ -71,9 +71,9 @@ header[is="header"].christmas {
       left: 0;
       right: 0;
       bottom: 0;
-      height: 1rem;
+      height: 0.7rem;
       pointer-events: none;
-      background: var(--christmas-snowdrift-bottom) bottom left / 200px 10px repeat-x;
+      background: var(--christmas-snowdrift-bottom) bottom left / 200px 7px repeat-x;
     }
   }
 
@@ -81,6 +81,12 @@ header[is="header"].christmas {
   & > .header-actions {
     position: relative;
     z-index: 2;
+  }
+
+  @media (max-width: 769px) {
+    & > nav {
+      padding-block: 0.2rem 0.6rem;
+    }
   }
 
   &::before {
@@ -105,10 +111,10 @@ header[is="header"].christmas {
     left: 0;
     right: 0;
     bottom: 0;
-    height: 1rem;
+    height: 0.7rem;
     pointer-events: none;
     z-index: 1;
-    background: var(--christmas-snowdrift-bottom) bottom left / 200px 10px repeat-x;
+    background: var(--christmas-snowdrift-bottom) bottom left / 200px 7px repeat-x;
   }
 }
 
@@ -146,11 +152,11 @@ body.christmas-mode main#main {
 
 a[is="delivery-bar"].christmas {
   background:
-    var(--christmas-snowdrift-top) top left / 200px 9px repeat-x,
+    var(--christmas-snowdrift-top) top left / 200px 7px repeat-x,
     var(--christmas-snow-tile-fine) 0 0 / 90px 90px repeat,
     #a81e37;
   border-bottom: none;
-  padding-top: calc(var(--space-1) + 0.6rem);
+  padding-top: calc(var(--space-1) + 0.4rem);
 
   &::before {
     content: "";
@@ -171,7 +177,7 @@ a[is="delivery-bar"].christmas {
 
   &:hover {
     background:
-      var(--christmas-snowdrift-top) top left / 200px 9px repeat-x,
+      var(--christmas-snowdrift-top) top left / 200px 7px repeat-x,
       var(--christmas-snow-tile-fine) 0 0 / 90px 90px repeat,
       linear-gradient(90deg, #8c162c 0%, #a51e37 50%, #8c162c 100%);
   }
