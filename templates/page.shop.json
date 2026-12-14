@@ -71,6 +71,15 @@
         "layout": "preset"
       }
     },
+    "shop_by_tiles_VQVymK": {
+      "type": "shop-by-tiles",
+      "name": "Shop by Age",
+      "settings": {
+        "preset": "age",
+        "title": "",
+        "text": ""
+      }
+    },
     "gap_qzNJBT": {
       "type": "gap",
       "name": "Gap",
@@ -147,6 +156,7 @@
     "a12f4da8-1300-4739-888c-f63a371dfdb5",
     "265795d3-24f1-4483-9b2c-442aa5f6ffbc",
     "banner_library_nJGh63",
+    "shop_by_tiles_VQVymK",
     "gap_qzNJBT",
     "banner_library_HKzrdn",
     "gap_8yLYyg",
