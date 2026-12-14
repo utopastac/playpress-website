@@ -35,16 +35,39 @@
   &:hover {
     transform: translateY(-3px);
     box-shadow: var(--shadow-dropdown);
+
+    & .shop-by-tiles__arrow {
+      transform: translateX(3px);
+    }
   }
+}
+
+.shop-by-tiles__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-1);
 }
 
 .shop-by-tiles__badge {
   display: inline-block;
-  align-self: flex-start;
   font-family: var(--font-heading);
-  font-size: var(--text-heading-s);
+  font-size: var(--text-body-4);
   font-weight: var(--weight-bold);
-  line-height: 1.1;
+  line-height: 1.2;
+  padding: 0.3rem 0.9rem;
+  border-radius: var(--radius-pill);
+  background: rgb(255 255 255 / 0.65);
+}
+
+.shop-by-tiles__arrow {
+  margin-inline-start: auto;
+  font-family: var(--font-heading);
+  font-size: var(--text-body-1);
+  font-weight: var(--weight-bold);
+  line-height: 1;
+  opacity: 0.75;
+  transition: transform var(--duration-normal) var(--ease-standard);
 }
 
 .shop-by-tiles__body {
@@ -55,14 +78,15 @@
 
 .shop-by-tiles__title {
   font-family: var(--font-heading);
-  font-size: var(--text-body-1);
+  font-size: var(--text-heading-3);
   font-weight: var(--weight-bold);
   line-height: var(--leading-snug);
+  color: inherit;
   margin: 0;
 }
 
 .shop-by-tiles__subtitle {
-  font-size: var(--text-body-4);
+  font-size: var(--text-body-3);
   line-height: var(--leading-snug);
   opacity: 0.85;
   margin: 0;
