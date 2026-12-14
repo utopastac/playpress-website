@@ -12,6 +12,18 @@ window.addEventListener('load', () => {
   const drawerPostageEl = document.querySelector('#cart-drawer-postage');
   const drawerPostageTextEl = document.querySelector('#cart-drawer-postage-text');
   const drawerPostageFillEl = document.querySelector('#cart-drawer-postage-fill');
+  const drawerSuggestEl = document.querySelector('#cart-drawer-suggest');
+  const drawerSuggestLinkEl = document.querySelector('#cart-drawer-suggest-link');
+  const drawerSuggestImgEl = document.querySelector('#cart-drawer-suggest-img');
+  const drawerSuggestTitleEl = document.querySelector('#cart-drawer-suggest-title');
+  const drawerSuggestMetaEl = document.querySelector('#cart-drawer-suggest-meta');
+  const drawerSuggestAddBtn = document.querySelector('#cart-drawer-suggest-add');
+
+  let miniProducts = [];
+  try {
+    const rawMinis = document.querySelector('#cart-drawer-minis')?.textContent;
+    if (rawMinis) { miniProducts = JSON.parse(rawMinis); }
+  } catch { /* ignore invalid JSON */ }
 
   const cartUrl = cartModal?.dataset.cartUrl ?? '/cart.js';
   const cartChangeUrl = cartModal?.dataset.cartChangeUrl ?? '/cart/change.js';
@@ -27,19 +39,28 @@ window.addEventListener('load', () => {
     }
   });
 
-  // Open drawer from header cart link when not already on /cart and not hidden by B2B
-  document.querySelector('header .header-cart > a')?.addEventListener('click', async (e) => {
-    if (!cartModal || window.location.pathname === '/cart') { return; }
-    if (window.getComputedStyle(cartModal).display === 'none') { return; }
-    e.preventDefault();
+  drawerSuggestAddBtn?.addEventListener('click', async () => {
+    const variantId = drawerSuggestAddBtn.dataset.id;
+    if (!variantId) { return; }
+    drawerSuggestAddBtn.classList.add('button-loading');
+    drawerSuggestAddBtn.disabled = true;
     try {
+      const addRes = await fetch('/cart/add.js', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({ items: [{ id: Number(variantId), quantity: 1 }] }),
+      });
+      if (!addRes.ok) { throw new Error('Add to cart failed'); }
       const cartRes = await fetch(cartUrl, { headers: { Accept: 'application/json' } });
       if (!cartRes.ok) { throw new Error('Cart fetch failed'); }
       const cart = await cartRes.json();
+      updateHeaderPrices(cart);
       renderDrawer(cart);
-      openModal();
-    } catch {
-      window.location.href = e.currentTarget.href;
+    } catch (err) {
+      console.error(err);
+    } finally {
+      drawerSuggestAddBtn.classList.remove('button-loading');
+      drawerSuggestAddBtn.disabled = false;
     }
   });
 
@@ -149,6 +170,39 @@ window.addEventListener('load', () => {
         drawerPostageTextEl.textContent = cart.item_count > 0
           ? `Add ${window.formatMoney(remaining, format)} more for free UK delivery`
           : `Free UK delivery on orders over ${postageThresholdLabel}`;
+      }
+    }
+
+    if (drawerSuggestEl) {
+      const remaining = Math.max(0, postageThresholdCents - (cart.total_price ?? 0));
+      let suggestion = null;
+      if (!met && cart.item_count > 0 && miniProducts.length > 0) {
+        const inCartIds = new Set((cart.items ?? []).map(i => i.product_id));
+        const candidates = miniProducts.filter(p => !inCartIds.has(p.id));
+        const fitting = candidates.filter(p => p.price >= remaining).sort((a, b) => a.price - b.price);
+        suggestion = fitting[0] ?? candidates[0] ?? null;
+      }
+
+      if (suggestion) {
+        if (drawerSuggestLinkEl) { drawerSuggestLinkEl.href = suggestion.url; }
+        if (drawerSuggestImgEl) {
+          drawerSuggestImgEl.src = suggestion.image;
+          drawerSuggestImgEl.alt = suggestion.title;
+        }
+        if (drawerSuggestTitleEl) {
+          drawerSuggestTitleEl.href = suggestion.url;
+          drawerSuggestTitleEl.textContent = suggestion.title;
+        }
+        if (drawerSuggestMetaEl) {
+          const unlocks = suggestion.price >= remaining;
+          drawerSuggestMetaEl.innerHTML = unlocks
+            ? `${window.formatMoney(suggestion.price, format)} <span>· Unlocks free delivery</span>`
+            : window.formatMoney(suggestion.price, format);
+        }
+        if (drawerSuggestAddBtn) { drawerSuggestAddBtn.dataset.id = String(suggestion.variantId); }
+        drawerSuggestEl.hidden = false;
+      } else {
+        drawerSuggestEl.hidden = true;
       }
     }
 

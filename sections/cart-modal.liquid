@@ -28,7 +28,40 @@
       <div class="cart-drawer__postage-bar" aria-hidden="true">
         <span class="cart-drawer__postage-fill" id="cart-drawer-postage-fill" style="width: 0%;"></span>
       </div>
+      <div class="cart-drawer__suggest" id="cart-drawer-suggest" hidden>
+        <a class="cart-drawer__suggest-image" id="cart-drawer-suggest-link" href="#">
+          <img id="cart-drawer-suggest-img" src="" alt="" width="120" height="120" loading="lazy" />
+        </a>
+        <div class="cart-drawer__suggest-info">
+          <a class="cart-drawer__suggest-title" id="cart-drawer-suggest-title" href="#"></a>
+          <p class="cart-drawer__suggest-meta" id="cart-drawer-suggest-meta"></p>
+        </div>
+        <button type="button" class="cart-drawer__suggest-add" id="cart-drawer-suggest-add">Add</button>
+      </div>
     </div>
+
+    {%- assign mini_sets = collections['mini-sets'] -%}
+    <script type="application/json" id="cart-drawer-minis">
+      [
+        {%- if mini_sets != blank -%}
+          {%- assign first_mini = true -%}
+          {%- for p in mini_sets.products -%}
+            {%- if p.available and p.variants.first != blank -%}
+              {%- unless first_mini -%},{%- endunless -%}
+              {%- assign first_mini = false -%}
+              {
+                "id": {{ p.id }},
+                "variantId": {{ p.variants.first.id }},
+                "title": {{ p.title | json }},
+                "url": {{ p.url | json }},
+                "price": {{ p.price }},
+                "image": {{ p.featured_media | image_url: width: 180 | json }}
+              }
+            {%- endif -%}
+          {%- endfor -%}
+        {%- endif -%}
+      ]
+    </script>
 
     <div class="cart-drawer__body">
       <ul id="cart-drawer-items" class="cart-drawer__items"></ul>
