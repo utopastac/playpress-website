@@ -15,9 +15,9 @@
       "settings": {
         "title": "",
         "text": "",
-        "text_color": "#FFFFFF",
-        "bg_color_1": "#006D21",
-        "bg_color_2": "#006D21",
+        "text_color": "#ffffff",
+        "bg_color_1": "#006d21",
+        "bg_color_2": "#006d21",
         "collection": "new-sets"
       }
     },
@@ -41,6 +41,7 @@
         "collection": "shop-featured",
         "grid": 4,
         "rows": 20,
+        "dynamic_grid": false,
         "show_signpost_link": false,
         "show_sorting_options": true,
         "show_filtering_options": true,
@@ -55,20 +56,48 @@
         "size": 2
       }
     },
-    "7504f886-e145-4c65-bce0-03930b2ca39a": {
-      "type": "hero",
+    "banner_library_nJGh63": {
+      "type": "banner-library",
+      "name": "Banner Library",
       "settings": {
-        "heading": "Mini sets, Maxi fun!",
-        "subtitle": "⭐️ Playpress Minis ⭐️",
+        "preset": "gruffalo_minis",
+        "heading": "",
         "text": "",
-        "link_text": "Check them out",
-        "link_url": "shopify://pages/playpress-minis",
-        "image": "shopify://shop_images/mini-sets.jpg",
-        "bg_color": "#9bedf2",
-        "is_text_color": false,
-        "text_color": "#0a122a",
-        "is_large": false,
-        "is_dark": false
+        "subtext": "",
+        "link_text": "",
+        "link_url": "",
+        "bg_color": "",
+        "text_color": "",
+        "layout": "preset"
+      }
+    },
+    "gap_qzNJBT": {
+      "type": "gap",
+      "name": "Gap",
+      "settings": {
+        "size": 2
+      }
+    },
+    "banner_library_HKzrdn": {
+      "type": "banner-library",
+      "name": "Banner Library",
+      "settings": {
+        "preset": "minis",
+        "heading": "",
+        "text": "",
+        "subtext": "",
+        "link_text": "",
+        "link_url": "",
+        "bg_color": "",
+        "text_color": "",
+        "layout": "preset"
+      }
+    },
+    "gap_8yLYyg": {
+      "type": "gap",
+      "name": "Gap",
+      "settings": {
+        "size": 2
       }
     },
     "ab76a4f6-0a2f-49f0-9a8d-281a4ef03842": {
@@ -117,7 +146,10 @@
     "2b832ae5-50d4-4ffe-bf15-0f4e85bf0691",
     "a12f4da8-1300-4739-888c-f63a371dfdb5",
     "265795d3-24f1-4483-9b2c-442aa5f6ffbc",
-    "7504f886-e145-4c65-bce0-03930b2ca39a",
+    "banner_library_nJGh63",
+    "gap_qzNJBT",
+    "banner_library_HKzrdn",
+    "gap_8yLYyg",
     "ab76a4f6-0a2f-49f0-9a8d-281a4ef03842",
     "23ad1d65-3e83-4fd5-ad9f-e8aba8def8f8",
     "3763d930-8449-428e-8345-451975526916"
