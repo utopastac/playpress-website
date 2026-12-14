@@ -1,0 +1,90 @@
+{{ 'stockist-logos.css' | asset_url | stylesheet_tag }}
+
+<section is="section" class="stockist-logos">
+  {%- if section.settings.heading != blank -%}
+    <h2 class="stockist-logos__heading">{{ section.settings.heading | escape }}</h2>
+  {%- endif -%}
+
+  {%- if section.blocks.size > 0 -%}
+    <ul class="stockist-logos__list">
+      {%- for block in section.blocks -%}
+        <li class="stockist-logos__item" {{ block.shopify_attributes }}>
+          {%- capture logo_inner -%}
+            {%- if block.settings.image != blank -%}
+              <img
+                src="{{ block.settings.image | image_url: width: 400 }}"
+                alt="{{ block.settings.image.alt | default: block.settings.name | escape }}"
+                class="stockist-logos__img"
+                width="190"
+                height="60"
+                loading="lazy"
+              />
+            {%- elsif block.settings.name != blank -%}
+              <span class="stockist-logos__fallback">{{ block.settings.name | escape }}</span>
+            {%- endif -%}
+          {%- endcapture -%}
+
+          {%- if block.settings.url != blank -%}
+            <a href="{{ block.settings.url }}" class="stockist-logos__link" aria-label="{{ block.settings.name | escape }}">
+              {{ logo_inner }}
+            </a>
+          {%- else -%}
+            <span class="stockist-logos__link">
+              {{ logo_inner }}
+            </span>
+          {%- endif -%}
+        </li>
+      {%- endfor -%}
+    </ul>
+  {%- endif -%}
+</section>
+
+{% schema %}
+{
+  "name": "As Seen In / Stockists",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Stocked at & trusted by"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "logo",
+      "name": "Logo",
+      "settings": [
+        {
+          "type": "text",
+          "id": "name",
+          "label": "Name (used for alt text & fallback)",
+          "default": "Partner"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Logo image"
+        },
+        {
+          "type": "url",
+          "id": "url",
+          "label": "Optional link"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "As Seen In / Stockists",
+      "blocks": [
+        { "type": "logo", "settings": { "name": "Natural History Museum" } },
+        { "type": "logo", "settings": { "name": "Shakespeare's Globe" } },
+        { "type": "logo", "settings": { "name": "English Heritage" } },
+        { "type": "logo", "settings": { "name": "The British Library" } },
+        { "type": "logo", "settings": { "name": "RNLI" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

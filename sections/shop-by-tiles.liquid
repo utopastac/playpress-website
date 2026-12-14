@@ -1,0 +1,203 @@
+{{ 'shop-by-tiles.css' | asset_url | stylesheet_tag }}
+
+{%- liquid
+  assign default_title = ''
+  assign default_text = ''
+  if section.settings.preset == 'age'
+    assign default_title = 'Shop by Age'
+    assign default_text = 'Find the right playset for every builder'
+  elsif section.settings.preset == 'budget'
+    assign default_title = 'Shop by Budget'
+    assign default_text = 'Pocket-money treats and showstopper gifts'
+  endif
+
+  assign final_title = section.settings.title | default: default_title
+  assign final_text = section.settings.text | default: default_text
+-%}
+
+<section is="section" class="shop-by-tiles">
+  {%- if final_title != blank or final_text != blank -%}
+    {% render 'section-header', title: final_title, text: final_text %}
+  {%- endif -%}
+
+  <div class="shop-by-tiles__grid">
+    {%- if section.blocks.size > 0 -%}
+      {%- for block in section.blocks -%}
+        <a
+          href="{{ block.settings.url | default: '/pages/shop' }}"
+          class="shop-by-tiles__card"
+          style="background-color: {{ block.settings.bg_color }}; color: {{ block.settings.text_color }};"
+          {{ block.shopify_attributes }}
+        >
+          {%- if block.settings.badge != blank -%}
+            <span class="shop-by-tiles__badge">{{ block.settings.badge | escape }}</span>
+          {%- endif -%}
+          {%- if block.settings.image != blank -%}
+            <img
+              src="{{ block.settings.image | image_url: width: 600 }}"
+              alt="{{ block.settings.image.alt | default: block.settings.title | escape }}"
+              class="shop-by-tiles__thumb"
+              width="400"
+              height="225"
+              loading="lazy"
+            />
+          {%- endif -%}
+          <div class="shop-by-tiles__body">
+            {%- if block.settings.title != blank -%}
+              <h3 class="shop-by-tiles__title">{{ block.settings.title | escape }}</h3>
+            {%- endif -%}
+            {%- if block.settings.subtitle != blank -%}
+              <p class="shop-by-tiles__subtitle">{{ block.settings.subtitle | escape }}</p>
+            {%- endif -%}
+          </div>
+        </a>
+      {%- endfor -%}
+    {%- elsif section.settings.preset == 'age' -%}
+      <a href="/pages/shop" class="shop-by-tiles__card" style="background-color: #e8f5e9; color: #1b5e20;">
+        <span class="shop-by-tiles__badge">3+</span>
+        <div class="shop-by-tiles__body">
+          <h3 class="shop-by-tiles__title">Ages 3+</h3>
+          <p class="shop-by-tiles__subtitle">First builds &amp; animal friends</p>
+        </div>
+      </a>
+      <a href="/pages/shop" class="shop-by-tiles__card" style="background-color: #e3f2fd; color: #1565c0;">
+        <span class="shop-by-tiles__badge">4–5</span>
+        <div class="shop-by-tiles__body">
+          <h3 class="shop-by-tiles__title">Ages 4–5</h3>
+          <p class="shop-by-tiles__subtitle">Pirate ships, castles &amp; minis</p>
+        </div>
+      </a>
+      <a href="/pages/shop" class="shop-by-tiles__card" style="background-color: #fff3e0; color: #e65100;">
+        <span class="shop-by-tiles__badge">6–8</span>
+        <div class="shop-by-tiles__body">
+          <h3 class="shop-by-tiles__title">Ages 6–8</h3>
+          <p class="shop-by-tiles__subtitle">Detailed scenes &amp; museums</p>
+        </div>
+      </a>
+      <a href="/pages/shop" class="shop-by-tiles__card" style="background-color: #f3e5f5; color: #6a1b9a;">
+        <span class="shop-by-tiles__badge">8+</span>
+        <div class="shop-by-tiles__body">
+          <h3 class="shop-by-tiles__title">Ages 8+</h3>
+          <p class="shop-by-tiles__subtitle">Challenging landmark builds</p>
+        </div>
+      </a>
+    {%- elsif section.settings.preset == 'budget' -%}
+      <a href="/collections/mini-sets" class="shop-by-tiles__card" style="background-color: #fce4ec; color: #ad1457;">
+        <span class="shop-by-tiles__badge">£6–£8</span>
+        <div class="shop-by-tiles__body">
+          <h3 class="shop-by-tiles__title">Stocking Fillers</h3>
+          <p class="shop-by-tiles__subtitle">Mini playsets &amp; pocket treats</p>
+        </div>
+      </a>
+      <a href="/collections/under-10" class="shop-by-tiles__card" style="background-color: #e8eaf6; color: #283593;">
+        <span class="shop-by-tiles__badge">Under £10</span>
+        <div class="shop-by-tiles__body">
+          <h3 class="shop-by-tiles__title">Under £10</h3>
+          <p class="shop-by-tiles__subtitle">Great birthday party gifts</p>
+        </div>
+      </a>
+      <a href="/collections/best-sellers" class="shop-by-tiles__card" style="background-color: #e0f2f1; color: #00695c;">
+        <span class="shop-by-tiles__badge">£10–£15</span>
+        <div class="shop-by-tiles__body">
+          <h3 class="shop-by-tiles__title">£10 – £15</h3>
+          <p class="shop-by-tiles__subtitle">Best-selling classic playsets</p>
+        </div>
+      </a>
+      <a href="/pages/shop" class="shop-by-tiles__card" style="background-color: #fff8e1; color: #f57f17;">
+        <span class="shop-by-tiles__badge">£15+</span>
+        <div class="shop-by-tiles__body">
+          <h3 class="shop-by-tiles__title">Showstopper Sets</h3>
+          <p class="shop-by-tiles__subtitle">Large builds &amp; collector gifts</p>
+        </div>
+      </a>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Shop by Age / Budget",
+  "settings": [
+    {
+      "type": "select",
+      "id": "preset",
+      "label": "Preset",
+      "default": "age",
+      "info": "Used when no custom Tile blocks are added below. Add Tile blocks to customise or override.",
+      "options": [
+        { "value": "age", "label": "Shop by Age" },
+        { "value": "budget", "label": "Shop by Budget" },
+        { "value": "custom", "label": "Custom (blocks only)" }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading (leave blank for preset)"
+    },
+    {
+      "type": "text",
+      "id": "text",
+      "label": "Subheading (leave blank for preset)"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "tile",
+      "name": "Tile",
+      "settings": [
+        {
+          "type": "text",
+          "id": "badge",
+          "label": "Big label / number",
+          "default": "4+"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Ages 4+"
+        },
+        {
+          "type": "text",
+          "id": "subtitle",
+          "label": "Subtitle",
+          "default": "Fun pop-out playsets"
+        },
+        {
+          "type": "url",
+          "id": "url",
+          "label": "Link"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Optional image"
+        },
+        {
+          "type": "color",
+          "id": "bg_color",
+          "label": "Background color",
+          "default": "#e3f2fd"
+        },
+        {
+          "type": "color",
+          "id": "text_color",
+          "label": "Text color",
+          "default": "#1565c0"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Shop by Age",
+      "settings": { "preset": "age" }
+    },
+    {
+      "name": "Shop by Budget",
+      "settings": { "preset": "budget" }
+    }
+  ]
+}
+{% endschema %}

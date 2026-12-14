@@ -1,0 +1,133 @@
+{{ 'in-action-bento.css' | asset_url | stylesheet_tag }}
+
+<section is="section" class="in-action-bento">
+  {%- if section.settings.title != blank or section.settings.text != blank -%}
+    {% render 'section-header', title: section.settings.title, text: section.settings.text %}
+  {%- endif -%}
+
+  {%- if section.blocks.size > 0 -%}
+    <div class="in-action-bento__grid">
+      {%- for block in section.blocks -%}
+        {%- liquid
+          assign tile_class = ''
+          if block.settings.size == 'large' or (block.settings.size == 'auto' and forloop.first)
+            assign tile_class = 'is-large'
+          elsif block.settings.size == 'wide'
+            assign tile_class = 'is-wide'
+          endif
+
+          assign tile_url = block.settings.link_url
+          assign linked_product = block.settings.product
+          if linked_product != blank
+            assign tile_url = linked_product.url
+          endif
+        -%}
+
+        <{% if tile_url != blank %}a href="{{ tile_url }}"{% else %}div{% endif %}
+          class="in-action-bento__tile {{ tile_class }}"
+          {{ block.shopify_attributes }}
+        >
+          {%- if block.settings.image != blank -%}
+            <img
+              src="{{ block.settings.image | image_url: width: 1200 }}"
+              alt="{{ block.settings.image.alt | default: block.settings.caption | default: linked_product.title | escape }}"
+              class="in-action-bento__img"
+              width="800"
+              height="600"
+              loading="lazy"
+            />
+          {%- else -%}
+            <div class="in-action-bento__placeholder">
+              {{ 'lifestyle-1' | placeholder_svg_tag }}
+            </div>
+          {%- endif -%}
+
+          {%- if block.settings.caption != blank or linked_product != blank -%}
+            <div class="in-action-bento__overlay">
+              {%- if block.settings.caption != blank -%}
+                <p class="in-action-bento__caption">{{ block.settings.caption | escape }}</p>
+              {%- endif -%}
+              {%- if linked_product != blank -%}
+                <span class="in-action-bento__product-pill">
+                  {{ linked_product.title | escape }} · {{ linked_product.price | money }}
+                </span>
+              {%- endif -%}
+            </div>
+          {%- endif -%}
+        </{% if tile_url != blank %}a{% else %}div{% endif %}>
+      {%- endfor -%}
+    </div>
+  {%- endif -%}
+</section>
+
+{% schema %}
+{
+  "name": "In Action Bento Grid",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "default": "Playpress in action"
+    },
+    {
+      "type": "text",
+      "id": "text",
+      "label": "Subheading",
+      "default": "See how little builders bring our playsets to life"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "tile",
+      "name": "Photo tile",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Photo"
+        },
+        {
+          "type": "text",
+          "id": "caption",
+          "label": "Optional caption"
+        },
+        {
+          "type": "product",
+          "id": "product",
+          "label": "Tag a product (optional)"
+        },
+        {
+          "type": "url",
+          "id": "link_url",
+          "label": "Custom link (used if no product tagged)"
+        },
+        {
+          "type": "select",
+          "id": "size",
+          "label": "Tile size",
+          "default": "auto",
+          "options": [
+            { "value": "auto", "label": "Auto (first tile 2×2, others 1×1)" },
+            { "value": "large", "label": "Large (2×2)" },
+            { "value": "wide", "label": "Wide (2×1)" },
+            { "value": "small", "label": "Standard (1×1)" }
+          ]
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "In Action Bento Grid",
+      "blocks": [
+        { "type": "tile", "settings": { "size": "large" } },
+        { "type": "tile", "settings": { "size": "small" } },
+        { "type": "tile", "settings": { "size": "small" } },
+        { "type": "tile", "settings": { "size": "small" } },
+        { "type": "tile", "settings": { "size": "small" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

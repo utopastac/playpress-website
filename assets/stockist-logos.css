@@ -1,0 +1,73 @@
+.stockist-logos {
+  max-width: var(--content-max);
+  margin: 0 auto;
+  text-align: center;
+}
+
+.stockist-logos__heading {
+  font-family: var(--font-heading);
+  font-size: var(--text-body-3);
+  font-weight: var(--weight-bold);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-text-subtle);
+  margin: 0 0 var(--space-2);
+}
+
+.stockist-logos__list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2) var(--space-4);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+
+  @media (width >= 770px) {
+    gap: var(--space-3) var(--space-6);
+  }
+}
+
+.stockist-logos__item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.stockist-logos__link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  opacity: 0.8;
+  transition: opacity var(--duration-normal) var(--ease-standard), transform var(--duration-normal) var(--ease-standard);
+
+  &:hover {
+    opacity: 1;
+    transform: translateY(-1px);
+  }
+}
+
+.stockist-logos__img {
+  max-height: 4.4rem;
+  width: auto;
+  max-width: 16rem;
+  object-fit: contain;
+  display: block;
+
+  @media (width >= 770px) {
+    max-height: 5.2rem;
+    max-width: 19rem;
+  }
+}
+
+.stockist-logos__fallback {
+  font-family: var(--font-heading);
+  font-size: var(--text-body-2);
+  font-weight: var(--weight-bold);
+  color: var(--color-blue-1000);
+  padding: 0.6rem 1.4rem;
+  border-radius: var(--radius-pill);
+  background: var(--color-blue-50);
+}

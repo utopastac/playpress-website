@@ -1,0 +1,99 @@
+.in-action-bento {
+  max-width: var(--content-max);
+  margin: 0 auto;
+}
+
+.in-action-bento__grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  grid-auto-rows: 17rem;
+  gap: var(--space-1-5);
+
+  @media (width >= 770px) {
+    grid-template-columns: repeat(4, 1fr);
+    grid-auto-rows: 22rem;
+    gap: var(--space-2);
+  }
+}
+
+.in-action-bento__tile {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border-radius: var(--radius-m);
+  background: var(--color-grey-100);
+  text-decoration: none;
+  color: var(--color-white);
+
+  &.is-large {
+    grid-column: span 2;
+    grid-row: span 2;
+  }
+
+  &.is-wide {
+    grid-column: span 2;
+  }
+
+  &:hover .in-action-bento__img {
+    transform: scale(1.04);
+  }
+}
+
+.in-action-bento__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform var(--duration-normal) var(--ease-standard);
+}
+
+.in-action-bento__placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-blue-50);
+  color: var(--color-blue-1000);
+
+  & svg {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+.in-action-bento__overlay {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: var(--space-2);
+  background: linear-gradient(to top, rgb(10 18 42 / 0.72) 0%, rgb(10 18 42 / 0) 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.6rem;
+  pointer-events: none;
+}
+
+.in-action-bento__caption {
+  font-size: var(--text-body-3);
+  font-weight: var(--weight-medium);
+  line-height: var(--leading-snug);
+  color: var(--color-white);
+  margin: 0;
+}
+
+.in-action-bento__product-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem 1rem;
+  border-radius: var(--radius-pill);
+  background: var(--color-white);
+  color: var(--color-blue-1000);
+  font-family: var(--font-heading);
+  font-size: var(--text-body-4);
+  font-weight: var(--weight-bold);
+  line-height: 1.2;
+  box-shadow: 0 2px 8px rgb(0 0 0 / 0.15);
+}
