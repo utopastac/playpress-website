@@ -35,6 +35,31 @@
         "layout": "right"
       }
     },
+    "gap_zPk7iy": {
+      "type": "gap",
+      "name": "Gap",
+      "settings": {
+        "size": 2
+      }
+    },
+    "product_promos_pDQmcN": {
+      "type": "product-promos",
+      "name": "Product promos",
+      "settings": {
+        "title": "",
+        "text": "",
+        "collection": "gruffalo-playsets",
+        "grid": 4,
+        "rows": 1,
+        "dynamic_grid": false,
+        "show_signpost_link": false,
+        "show_sorting_options": false,
+        "show_filtering_options": false,
+        "excluded_collections": "",
+        "link_text": "View all",
+        "link_url": ""
+      }
+    },
     "gap_Lq7DzT": {
       "type": "gap",
       "name": "Gap",
@@ -92,11 +117,11 @@
         "collection": "under-10"
       }
     },
-    "gap_4C3nat": {
+    "gap_3LVjbE": {
       "type": "gap",
       "name": "Gap",
       "settings": {
-        "size": 1
+        "size": 4
       }
     },
     "product_promo_large_RgWaTQ": {
@@ -127,6 +152,7 @@
         "product": "legends-castle",
         "layout": "left",
         "style": "festive",
+        "background_image": "shopify://shop_images/christmas-bokeh-blue_1.jpg",
         "bg_color": "#1d5e4d",
         "text_color": "#ffffff"
       }
@@ -163,11 +189,13 @@
   "order": [
     "intro",
     "big_banner_PTdMXF",
+    "gap_zPk7iy",
+    "product_promos_pDQmcN",
     "gap_Lq7DzT",
     "22a59a63-5a74-47a0-8f03-eec5e802c120",
     "gap_pGGmAe",
     "product_carousel_UKHFAh",
-    "gap_4C3nat",
+    "gap_3LVjbE",
     "product_promo_large_RgWaTQ",
     "a355abff-5c8f-43b0-ad9b-3a81fb94f3a3",
     "split_hero_mCtDde"
