@@ -80,9 +80,32 @@
         "size": 2
       }
     },
+    "product_carousel_UKHFAh": {
+      "type": "product-carousel",
+      "name": "Product carousel",
+      "settings": {
+        "title": "Great gifts £10 and under",
+        "text": "",
+        "text_color": "#ffffff",
+        "bg_color_1": "#b7993a",
+        "bg_color_2": "#2d3788",
+        "collection": "under-10"
+      }
+    },
+    "gap_4C3nat": {
+      "type": "gap",
+      "name": "Gap",
+      "settings": {
+        "size": 1
+      }
+    },
     "product_promo_large_RgWaTQ": {
       "type": "product-promo-large",
       "blocks": {
+        "gallery_image_QLVjKY": {
+          "type": "gallery_image",
+          "settings": {}
+        },
         "gallery_image_ahCcN9": {
           "type": "gallery_image",
           "settings": {}
@@ -90,16 +113,12 @@
         "gallery_image_ncyzhw": {
           "type": "gallery_image",
           "settings": {}
-        },
-        "gallery_image_i7KKxL": {
-          "type": "gallery_image",
-          "settings": {}
         }
       },
       "block_order": [
+        "gallery_image_QLVjKY",
         "gallery_image_ahCcN9",
-        "gallery_image_ncyzhw",
-        "gallery_image_i7KKxL"
+        "gallery_image_ncyzhw"
       ],
       "name": "Product promo large",
       "settings": {
@@ -112,38 +131,8 @@
         "text_color": "#ffffff"
       }
     },
-    "gap_4C3nat": {
+    "a355abff-5c8f-43b0-ad9b-3a81fb94f3a3": {
       "type": "gap",
-      "name": "Gap",
-      "settings": {
-        "size": 1
-      }
-    },
-    "68c0bc06-dba5-4ffa-b01a-72ed9611d7ba": {
-      "type": "gap",
-      "settings": {
-        "size": 1
-      }
-    },
-    "big_banner_M4p8Cf": {
-      "type": "big-banner",
-      "name": "Big Banner",
-      "settings": {
-        "heading": "Legends Castle",
-        "text": "Highly commended by Gift of the Year 2026",
-        "subtext": "",
-        "link_text": "Check it out",
-        "link_url": "shopify://products/legends-castle",
-        "image": "shopify://shop_images/promo.png",
-        "background_image": "shopify://shop_images/christmas-bokeh-blue_1.jpg",
-        "bg_color": "#b7993a",
-        "text_color": "#ffffff",
-        "layout": "left"
-      }
-    },
-    "gap_AeTw9A": {
-      "type": "gap",
-      "name": "Gap",
       "settings": {
         "size": 2
       }
@@ -169,31 +158,6 @@
         "bg_color_b": "#ebedfa",
         "text_color_b": "#ffffff"
       }
-    },
-    "a355abff-5c8f-43b0-ad9b-3a81fb94f3a3": {
-      "type": "gap",
-      "settings": {
-        "size": 2
-      }
-    },
-    "product_carousel_UKHFAh": {
-      "type": "product-carousel",
-      "name": "Product carousel",
-      "settings": {
-        "title": "Great gifts £10 and under",
-        "text": "",
-        "text_color": "#ffffff",
-        "bg_color_1": "#b7993a",
-        "bg_color_2": "#2d3788",
-        "collection": "under-10"
-      }
-    },
-    "gap_fjmd3Y": {
-      "type": "gap",
-      "name": "Gap",
-      "settings": {
-        "size": 2
-      }
     }
   },
   "order": [
@@ -202,13 +166,9 @@
     "gap_Lq7DzT",
     "22a59a63-5a74-47a0-8f03-eec5e802c120",
     "gap_pGGmAe",
-    "product_promo_large_RgWaTQ",
-    "gap_4C3nat",
-    "68c0bc06-dba5-4ffa-b01a-72ed9611d7ba",
-    "big_banner_M4p8Cf",
-    "gap_AeTw9A",
     "product_carousel_UKHFAh",
-    "gap_fjmd3Y",
+    "gap_4C3nat",
+    "product_promo_large_RgWaTQ",
     "a355abff-5c8f-43b0-ad9b-3a81fb94f3a3",
     "split_hero_mCtDde"
   ]
