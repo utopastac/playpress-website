@@ -10,7 +10,9 @@
       {%- for block in section.blocks -%}
         {%- liquid
           assign tile_class = ''
-          if block.settings.size == 'large' or (block.settings.size == 'auto' and forloop.first)
+          if block.settings.size == 'large'
+            assign tile_class = 'is-large'
+          elsif block.settings.size == 'auto' and forloop.first
             assign tile_class = 'is-large'
           elsif block.settings.size == 'wide'
             assign tile_class = 'is-wide'
