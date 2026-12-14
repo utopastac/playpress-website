@@ -1,6 +1,11 @@
 {{ 'product-carousel-item.css' | asset_url | stylesheet_tag }}
 
-<div is="product-carousel-item" class="product-item" data-id="{{ product.variants.first.id }}">
+<div
+  is="product-carousel-item"
+  class="product-item"
+  data-id="{{ product.variants.first.id }}"
+  style="--carousel-btn-bg: {{ section.settings.text_color }}; --carousel-btn-color: {{ section.settings.bg_color_2 }};"
+>
   <a href="{{ product.url }}" >
     <div class="image" style="background: {{ section.settings.bg_color_1 }}">
       <img
@@ -28,6 +33,14 @@
       <p style="color: {{ section.settings.text_color }} !important" data-spark="b2c-only">{{ product.price | money }}</p>
     </div>
   </a>
+
+  <div data-spark="b2c-only">
+    <form method="post" action="/cart/add">
+      <input type="hidden" name="id" value="{{ product.variants.first.id }}" />
+      <input type="hidden" min="1" type="number" id="quantity" name="quantity" value="1"/>
+      <button type="submit" value="Add" class="add-to-cart">Add</button>
+    </form>
+  </div>
   
   {% comment %} {%- if product.metafields.product.is_new == true -%}
     <div class="new">New</div>

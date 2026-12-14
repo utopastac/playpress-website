@@ -395,7 +395,7 @@ body.christmas-mode :is(
   button[type="submit"],
   #checkout-button,
   .b2b-btn-primary
-):not(div[is="product-promo"] button, .cart-suggest__add) {
+):not(div[is="product-promo"] button, div[is="product-carousel-item"] button, .cart-suggest__add) {
   background:
     var(--christmas-button-snow) top left / 160px 12px repeat-x,
     var(--btn-bg);
