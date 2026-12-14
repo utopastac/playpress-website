@@ -71,6 +71,13 @@
         "layout": "preset"
       }
     },
+    "gap_ebE9AK": {
+      "type": "gap",
+      "name": "Gap",
+      "settings": {
+        "size": 2
+      }
+    },
     "shop_by_tiles_VQVymK": {
       "type": "shop-by-tiles",
       "name": "Shop by Age",
@@ -128,6 +135,64 @@
         "text_color_b": "#2d3788"
       }
     },
+    "gap_h7pkdJ": {
+      "type": "gap",
+      "name": "Gap",
+      "settings": {
+        "size": 2
+      }
+    },
+    "stockist_logos_in4tFh": {
+      "type": "stockist-logos",
+      "blocks": {
+        "logo_FA4CkQ": {
+          "type": "logo",
+          "settings": {
+            "name": "Natural History Museum",
+            "url": ""
+          }
+        },
+        "logo_jfMkCC": {
+          "type": "logo",
+          "settings": {
+            "name": "Shakespeare's Globe",
+            "url": ""
+          }
+        },
+        "logo_Dpwkh8": {
+          "type": "logo",
+          "settings": {
+            "name": "English Heritage",
+            "url": ""
+          }
+        },
+        "logo_DJDyKz": {
+          "type": "logo",
+          "settings": {
+            "name": "The British Library",
+            "url": ""
+          }
+        },
+        "logo_NALeCr": {
+          "type": "logo",
+          "settings": {
+            "name": "RNLI",
+            "url": ""
+          }
+        }
+      },
+      "block_order": [
+        "logo_FA4CkQ",
+        "logo_jfMkCC",
+        "logo_Dpwkh8",
+        "logo_DJDyKz",
+        "logo_NALeCr"
+      ],
+      "name": "As Seen In / Stockists",
+      "settings": {
+        "heading": "Stocked at & trusted by"
+      }
+    },
     "23ad1d65-3e83-4fd5-ad9f-e8aba8def8f8": {
       "type": "gap",
       "settings": {
@@ -156,11 +221,14 @@
     "a12f4da8-1300-4739-888c-f63a371dfdb5",
     "265795d3-24f1-4483-9b2c-442aa5f6ffbc",
     "banner_library_nJGh63",
+    "gap_ebE9AK",
     "shop_by_tiles_VQVymK",
     "gap_qzNJBT",
     "banner_library_HKzrdn",
     "gap_8yLYyg",
     "ab76a4f6-0a2f-49f0-9a8d-281a4ef03842",
+    "gap_h7pkdJ",
+    "stockist_logos_in4tFh",
     "23ad1d65-3e83-4fd5-ad9f-e8aba8def8f8",
     "3763d930-8449-428e-8345-451975526916"
   ]
