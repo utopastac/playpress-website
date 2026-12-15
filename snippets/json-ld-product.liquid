@@ -1,3 +1,25 @@
+{%- liquid
+  assign review_count = 0
+  assign rating_sum = 0.0
+  for review in metaobjects.review.values
+    if product == review.product.value and review.stars != blank
+      assign review_count = review_count | plus: 1
+      assign rating_sum = rating_sum | plus: review.stars
+    endif
+  endfor
+  if review_count > 0
+    assign rating_avg = rating_sum | divided_by: review_count | round: 1
+  endif
+
+  assign free_delivery_threshold = settings.free_uk_delivery_threshold | default: 10
+  assign free_delivery_threshold_cents = free_delivery_threshold | times: 100
+  assign uk_charge_pounds = settings.uk_delivery_charge_below_threshold | default: 2.50
+  if product.price >= free_delivery_threshold_cents
+    assign shipping_rate = 0
+  else
+    assign shipping_rate = uk_charge_pounds
+  endif
+-%}
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -19,12 +41,56 @@
   {%- if product.variants.first.sku != blank %}
   "sku": {{ product.variants.first.sku | json }},
   {%- endif %}
+  {%- if review_count > 0 %}
+  "aggregateRating": {
+    "@type": "AggregateRating",
+    "ratingValue": {{ rating_avg }},
+    "reviewCount": {{ review_count }},
+    "bestRating": 5,
+    "worstRating": 1
+  },
+  "review": [
+    {%- assign emitted_reviews = 0 -%}
+    {%- for review in metaobjects.review.values -%}
+      {%- if product == review.product.value and review.stars != blank -%}
+        {%- if emitted_reviews > 0 -%},{%- endif -%}
+        {%- assign emitted_reviews = emitted_reviews | plus: 1 -%}
+        {
+          "@type": "Review",
+          "author": {
+            "@type": "Person",
+            "name": {{ review.name | default: 'Customer' | json }}
+          },
+          "reviewRating": {
+            "@type": "Rating",
+            "ratingValue": {{ review.stars }},
+            "bestRating": 5,
+            "worstRating": 1
+          },
+          "reviewBody": {{ review.body | strip_html | json }}
+        }
+      {%- endif -%}
+    {%- endfor -%}
+  ],
+  {%- endif %}
   "offers": {
     "@type": "Offer",
     "url": {{ shop.url | append: product.url | json }},
     "priceCurrency": {{ cart.currency.iso_code | json }},
     "price": {{ product.price | money_without_currency | strip_html | json }},
     "availability": "https://schema.org/{% if product.available %}InStock{% else %}OutOfStock{% endif %}",
+    "shippingDetails": {
+      "@type": "OfferShippingDetails",
+      "shippingRate": {
+        "@type": "MonetaryAmount",
+        "value": {{ shipping_rate }},
+        "currency": "GBP"
+      },
+      "shippingDestination": {
+        "@type": "DefinedRegion",
+        "addressCountry": "GB"
+      }
+    },
     "seller": {
       "@type": "Organization",
       "name": {{ shop.name | json }}

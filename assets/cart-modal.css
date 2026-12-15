@@ -273,6 +273,24 @@ body.christmas-mode .cart-drawer__postage.is-met .cart-drawer__postage-fill {
   }
 }
 
+.cart-drawer__under-ten-link {
+  display: inline-block;
+  margin-top: var(--space-1);
+  font-size: var(--text-body-4);
+  font-weight: var(--weight-bold);
+  color: var(--color-blue-1000);
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+  }
+
+  &[hidden],
+  .cart-drawer__postage.is-met & {
+    display: none;
+  }
+}
+
 .cart-drawer__body {
   flex: 0 1 auto;
   min-height: 0;

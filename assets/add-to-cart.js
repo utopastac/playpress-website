@@ -21,6 +21,7 @@ window.addEventListener('load', () => {
   const drawerSuggestTitleEl = document.querySelector('#cart-drawer-suggest-title');
   const drawerSuggestMetaEl = document.querySelector('#cart-drawer-suggest-meta');
   const drawerSuggestAddBtn = document.querySelector('#cart-drawer-suggest-add');
+  const drawerUnderTenEl = document.querySelector('#cart-drawer-under-ten');
 
   let miniProducts = [];
   try {
@@ -214,6 +215,10 @@ window.addEventListener('load', () => {
       } else {
         drawerSuggestEl.hidden = true;
       }
+    }
+
+    if (drawerUnderTenEl) {
+      drawerUnderTenEl.hidden = met || (cart.item_count ?? 0) === 0;
     }
 
     if (drawerItemsEl && drawerItemTemplate) {

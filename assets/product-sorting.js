@@ -39,6 +39,15 @@ document.addEventListener('DOMContentLoaded', function() {
   const newOnlyCheckboxes = document.querySelectorAll('input[name="new-only"]');
   const awardCheckboxes = document.querySelectorAll('input[name="award-winning"]');
   const travelCheckboxes = document.querySelectorAll('input[name="travel-sized"]');
+  const keywordInputs = document.querySelectorAll('input[name="keyword-filter"]');
+
+  function getKeywordQuery() {
+    for (const input of keywordInputs) {
+      const val = input.value.trim().toLowerCase();
+      if (val) { return val; }
+    }
+    return '';
+  }
 
   function getCheckedValues(inputs) {
     const values = new Set();
@@ -121,7 +130,7 @@ document.addEventListener('DOMContentLoaded', function() {
       return true;
     }
 
-    if (isNewOnlyActive() || isAwardActive() || isTravelActive()) {
+    if (isNewOnlyActive() || isAwardActive() || isTravelActive() || getKeywordQuery()) {
       return true;
     }
 
@@ -129,6 +138,9 @@ document.addEventListener('DOMContentLoaded', function() {
   }
 
   function clearFilters() {
+    keywordInputs.forEach(input => {
+      input.value = '';
+    });
     collectionCheckboxes.forEach(checkbox => {
       checkbox.checked = false;
     });
@@ -220,6 +232,14 @@ document.addEventListener('DOMContentLoaded', function() {
       return false;
     }
 
+    if (filters.keyword) {
+      const matchesTitle = product.title.includes(filters.keyword);
+      const matchesCollection = product.collections.some(c => c.includes(filters.keyword));
+      if (!matchesTitle && !matchesCollection) {
+        return false;
+      }
+    }
+
     return true;
   }
 
@@ -231,7 +251,8 @@ document.addEventListener('DOMContentLoaded', function() {
       piecesRanges: getCheckedValues(piecesCheckboxes),
       newOnly: isNewOnlyActive(),
       awardWinning: isAwardActive(),
-      travelSized: isTravelActive()
+      travelSized: isTravelActive(),
+      keyword: getKeywordQuery()
     };
   }
 
@@ -409,6 +430,7 @@ document.addEventListener('DOMContentLoaded', function() {
     if (current.newOnly) { params.set('new', 'true'); }
     if (current.awardWinning) { params.set('award', 'true'); }
     if (current.travelSized) { params.set('travel', 'true'); }
+    if (current.keyword) { params.set('q', current.keyword); }
 
     const sortBy = sortSelect ? sortSelect.value : 'featured';
     if (sortBy && sortBy !== 'featured') { params.set('sort', sortBy); }
@@ -833,11 +855,25 @@ document.addEventListener('DOMContentLoaded', function() {
       travelCheckboxes.forEach(cb => { cb.checked = true; });
     }
 
+    const qParam = params.get('q');
+    if (qParam) {
+      keywordInputs.forEach(input => { input.value = qParam; });
+    }
+
     const sortParam = params.get('sort');
     if (sortParam && sortSelect && Array.from(sortSelect.options).some(o => o.value === sortParam)) {
       sortSelect.value = sortParam;
     }
   }
+
+  keywordInputs.forEach(input => {
+    input.addEventListener('input', () => {
+      keywordInputs.forEach(other => {
+        if (other !== input) { other.value = input.value; }
+      });
+      updateDisplay();
+    });
+  });
 
   // Apply URL query pre-filters and run initial display update
   applyUrlQueryFilters();

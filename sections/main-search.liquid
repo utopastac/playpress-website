@@ -3,17 +3,26 @@
 
 <div is="search-page">
   {%- if search.performed -%}
+    {%- assign escaped_terms = search.terms | escape -%}
     {%- if search.results_count > 0 -%}
       {%- capture search_heading -%}
-        {{ 'general.search.results_with_count' | t: terms: search.terms, count: search.results_count }}
+        {{ 'general.search.results_with_count' | t: terms: escaped_terms, count: search.results_count }}
       {%- endcapture -%}
     {%- else -%}
       {%- capture search_heading -%}
-        {{ 'general.search.no_results_title' | t: terms: search.terms }}
+        {{ 'general.search.no_results_title' | t: terms: escaped_terms }}
       {%- endcapture -%}
     {%- endif -%}
 
-    {% render 'section-header', title: search_heading, large: true, center: true %}
+    {{ 'section-header.css' | asset_url | stylesheet_tag }}
+    <header is="section-header" class="large center">
+      <div>
+        <h2 class="heading-m">{{ search_heading }}</h2>
+        {%- if search.results_count == 0 -%}
+          <p>{{ 'general.search.no_results_message' | t }}</p>
+        {%- endif -%}
+      </div>
+    </header>
 
     {%- paginate search.results by 24 -%}
       {%- assign has_products = false -%}
@@ -83,10 +92,12 @@
     {%- endpaginate -%}
 
     {%- if search.results_count == 0 -%}
-      <p class="search-empty-message">{{ 'general.search.no_results_message' | t }}</p>
-      <p class="search-empty-link">
-        <a href="{{ routes.root_url }}">{{ 'general.404.link' | t }}</a>
-      </p>
+      <div class="search-empty-actions">
+        <a href="#search" is="button" onclick="event.preventDefault(); document.querySelector('.header-search-trigger')?.click()">Search again</a>
+        <p class="search-empty-link">
+          <a href="{{ routes.root_url }}">{{ 'general.404.link' | t }}</a>
+        </p>
+      </div>
     {%- endif -%}
   {%- else -%}
     {%- assign search_page_title = 'general.search.title' | t -%}

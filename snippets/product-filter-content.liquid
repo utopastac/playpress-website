@@ -1,6 +1,16 @@
 <div class="filter-group filter-clear-group">
   <button type="button" class="filter-clear-button">Clear filters</button>
 </div>
+<div class="filter-group filter-keyword-group">
+  <input
+    type="search"
+    name="keyword-filter"
+    class="filter-keyword-input"
+    placeholder="Filter by keyword…"
+    aria-label="Filter by keyword"
+    autocomplete="off"
+  />
+</div>
 {%- if show_new_filter or show_award_filter or show_travel_filter -%}
 <div class="filter-group">
   <div class="new-checkboxes">

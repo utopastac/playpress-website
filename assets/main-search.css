@@ -82,6 +82,7 @@ div[is="search-page"] {
 .search-empty-message,
 .search-empty-link {
   text-align: center;
+  margin-inline: auto;
   font-size: var(--text-body-2);
   line-height: var(--leading-body);
 }
@@ -89,6 +90,13 @@ div[is="search-page"] {
 .search-empty-message {
   color: var(--color-text-muted);
   margin-bottom: var(--space-2);
+}
+
+.search-empty-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
 }
 
 .search-empty-link a {

@@ -355,6 +355,93 @@ div[is="product"] {
     }
   }
 
+  & .product-unlock-nudge {
+    display: flex;
+    align-items: stretch;
+    gap: var(--space-1-5);
+    height: 6.4rem;
+    margin: 0 0 var(--space-2);
+    background: var(--color-blue-50);
+    border: 1px solid color-mix(in srgb, var(--color-blue-1000) 20%, transparent);
+    border-radius: var(--radius-xs);
+    overflow: hidden;
+
+    & .product-unlock-nudge__image {
+      flex-shrink: 0;
+      align-self: stretch;
+      overflow: hidden;
+
+      & img {
+        display: block;
+        height: 100%;
+        width: auto;
+        border-radius: 0;
+      }
+    }
+
+    & .product-unlock-nudge__info {
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+      justify-content: center;
+      min-width: 0;
+      padding-block: var(--space-0-5);
+    }
+
+    & .product-unlock-nudge__title {
+      display: block;
+      font-size: var(--text-body-3);
+      font-weight: var(--weight-bold);
+      line-height: var(--leading-snug);
+      color: var(--color-text);
+      text-decoration: none;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+
+      &:hover {
+        text-decoration: underline;
+      }
+    }
+
+    & .product-unlock-nudge__meta {
+      margin: 0.2rem 0 0;
+      font-size: var(--text-body-4);
+      line-height: var(--leading-snug);
+      color: var(--color-text-muted);
+
+      & span {
+        color: var(--color-green-1000);
+      }
+    }
+
+    & .product-unlock-nudge__add {
+      position: relative;
+      overflow: hidden;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      align-self: center;
+      flex-shrink: 0;
+      height: var(--btn-height-micro);
+      margin-inline-end: var(--space-1-5);
+      padding-inline: var(--space-1-5);
+      border: none;
+      border-radius: var(--radius-xs);
+      background: var(--color-blue-100);
+      color: var(--color-blue-1000);
+      font-size: var(--text-body-4);
+      font-weight: var(--weight-bold);
+      cursor: pointer;
+      box-shadow: none;
+
+      &:hover {
+        background: var(--color-blue-1000);
+        color: var(--color-white);
+      }
+    }
+  }
+
   @media (width >= 770px) {
     & > div section {
       display: grid;

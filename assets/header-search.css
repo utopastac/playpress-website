@@ -11,19 +11,26 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: var(--btn-height-micro);
+  gap: 0.6rem;
   height: var(--btn-height-micro);
-  padding: 0;
-  border: none;
+  padding: 0 1.2rem;
+  border: 1px solid rgb(255 255 255 / 0.35);
   border-radius: 0.5rem;
   background: transparent;
+  color: var(--color-white);
+  font-family: inherit;
+  font-size: var(--text-body-3);
+  font-weight: var(--weight-bold);
+  line-height: var(--leading-snug);
+  white-space: nowrap;
   cursor: pointer;
-  transition: background-color 0.2s;
+  transition: background-color 0.2s, border-color 0.2s;
 
   & .icon.search {
     background-color: var(--color-white);
-    width: 2rem;
-    height: 2rem;
+    width: 1.8rem;
+    height: 1.8rem;
+    flex-shrink: 0;
     mask-image: url(icon-search.svg);
     mask-position: center;
     mask-repeat: no-repeat;
@@ -34,6 +41,7 @@
   &:focus-visible {
     outline: none;
     background-color: var(--color-blue-1200);
+    border-color: var(--color-white);
   }
 }
 

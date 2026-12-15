@@ -18,12 +18,13 @@
   <button
     type="button"
     class="header-search-trigger"
+    aria-label="{{ 'general.search.open' | t }}"
     aria-haspopup="dialog"
     aria-controls="header-search-palette"
     aria-expanded="false"
   >
     <span class="icon search" aria-hidden="true"></span>
-    <span class="visually-hidden">{{ 'general.search.open' | t }}</span>
+    <span class="header-search-trigger__label">Search</span>
   </button>
 
   <div
