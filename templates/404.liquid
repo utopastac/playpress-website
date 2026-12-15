@@ -1,7 +1,121 @@
-<div is="page">
-  <h1>{{ 'general.404.title' | t }}</h1>
-  <p>{{ 'general.404.subtext' | t }}</p>
-  <p>
-    <a href="{{ routes.root_url }}">{{ 'general.404.link' | t }}</a>
-  </p>
-</div>
+{% section 'main-404' %}
+
+{{ 'gap.css' | asset_url | stylesheet_tag }}
+{{ 'shop-by-tiles.css' | asset_url | stylesheet_tag }}
+{{ 'section-header.css' | asset_url | stylesheet_tag }}
+{{ 'product-carousel.css' | asset_url | stylesheet_tag }}
+
+<div is="gap" class="extra-small"></div>
+
+<section is="section" class="shop-by-tiles">
+  <header is="section-header" class="shop-by-tiles__header">
+    <div>
+      <h2 class="heading-m">Shop by age</h2>
+    </div>
+  </header>
+  <div class="shop-by-tiles__grid">
+    <a href="/collections/3" class="shop-by-tiles__card" style="background-color: #e8f5e9; color: #1b5e20;">
+      <div class="shop-by-tiles__top">
+        <span class="shop-by-tiles__badge">Ages 3+</span>
+        <span class="shop-by-tiles__arrow" aria-hidden="true">→</span>
+      </div>
+      <div class="shop-by-tiles__body">
+        <h3 class="shop-by-tiles__title">Tiny Builders</h3>
+        <p class="shop-by-tiles__subtitle">First builds &amp; animal friends</p>
+      </div>
+    </a>
+    <a href="/collections/4-5" class="shop-by-tiles__card" style="background-color: #e3f2fd; color: #1565c0;">
+      <div class="shop-by-tiles__top">
+        <span class="shop-by-tiles__badge">Ages 4+</span>
+        <span class="shop-by-tiles__arrow" aria-hidden="true">→</span>
+      </div>
+      <div class="shop-by-tiles__body">
+        <h3 class="shop-by-tiles__title">Story Builders</h3>
+        <p class="shop-by-tiles__subtitle">Pirate ships, castles &amp; minis</p>
+      </div>
+    </a>
+    <a href="/collections/ages-6-8" class="shop-by-tiles__card" style="background-color: #fff3e0; color: #e65100;">
+      <div class="shop-by-tiles__top">
+        <span class="shop-by-tiles__badge">Ages 6+</span>
+        <span class="shop-by-tiles__arrow" aria-hidden="true">→</span>
+      </div>
+      <div class="shop-by-tiles__body">
+        <h3 class="shop-by-tiles__title">World Builders</h3>
+        <p class="shop-by-tiles__subtitle">Detailed scenes &amp; museums</p>
+      </div>
+    </a>
+    <a href="/collections/8" class="shop-by-tiles__card" style="background-color: #f3e5f5; color: #6a1b9a;">
+      <div class="shop-by-tiles__top">
+        <span class="shop-by-tiles__badge">Ages 8+</span>
+        <span class="shop-by-tiles__arrow" aria-hidden="true">→</span>
+      </div>
+      <div class="shop-by-tiles__body">
+        <h3 class="shop-by-tiles__title">Master Builders</h3>
+        <p class="shop-by-tiles__subtitle">Challenging landmark builds</p>
+      </div>
+    </a>
+  </div>
+</section>
+
+<div is="gap" class="small"></div>
+
+{%- assign best_sellers = collections['best-sellers'] -%}
+{%- if best_sellers != blank and best_sellers.products.size > 0 -%}
+  <section is="section" class="carousel is-small">
+    {% render 'section-header', title: 'Best sellers' %}
+    <div is="product-carousel">
+      <div>
+        {%- for product in best_sellers.products limit: 12 -%}
+          {%- if product.available -%}
+            <div
+              is="product-carousel-item"
+              class="product-item"
+              data-id="{{ product.variants.first.id }}"
+              style="--carousel-btn-bg: #FFFFFF; --carousel-btn-color: #2D3788;"
+            >
+              <a href="{{ product.url }}">
+                <div class="image" style="background: #FAB638">
+                  <img
+                    alt="{{ product.featured_image.alt | default: product.title | escape }}"
+                    src="{{ product.featured_media | image_url: width: 600 }}"
+                    srcset="{{ product.featured_media | image_url: width: 300 }} 300w, {{ product.featured_media | image_url: width: 450 }} 450w, {{ product.featured_media | image_url: width: 600 }} 600w, {{ product.featured_media | image_url: width: 900 }} 900w"
+                    sizes="(max-width: 769px) 60vw, 340px"
+                    class="image-1"
+                    loading="lazy"
+                    width="600"
+                    height="400"
+                  />
+                  {%- for media in product.media offset: 2 limit: 1 -%}
+                    <img
+                      src="{{ media | image_url: width: 600 }}"
+                      srcset="{{ media | image_url: width: 300 }} 300w, {{ media | image_url: width: 450 }} 450w, {{ media | image_url: width: 600 }} 600w, {{ media | image_url: width: 900 }} 900w"
+                      sizes="(max-width: 769px) 60vw, 340px"
+                      alt="{{ media.alt | default: product.title | escape }}"
+                      class="image-2"
+                      loading="lazy"
+                      width="600"
+                      height="400"
+                    />
+                  {%- endfor -%}
+                </div>
+                <div class="content" style="background: #2D3788">
+                  <h3 style="color: #FFFFFF !important">{{ product.title }}</h3>
+                  <spark-product-card parent-id="{{ product.id }}"></spark-product-card>
+                  <p style="color: #FFFFFF !important" data-spark="b2c-only">{{ product.price | money }}</p>
+                </div>
+              </a>
+              <div data-spark="b2c-only">
+                <form method="post" action="/cart/add">
+                  <input type="hidden" name="id" value="{{ product.variants.first.id }}" />
+                  <input type="hidden" min="1" type="number" name="quantity" value="1" />
+                  <button type="submit" value="Add" class="add-to-cart">Add</button>
+                </form>
+              </div>
+            </div>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+    </div>
+  </section>
+  {{ 'product-carousel-item.css' | asset_url | stylesheet_tag }}
+{%- endif -%}

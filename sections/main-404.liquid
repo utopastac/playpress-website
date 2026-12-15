@@ -1,0 +1,81 @@
+{{ 'section-header.css' | asset_url | stylesheet_tag }}
+
+<style>
+  .not-found-page {
+    max-width: var(--content-max);
+    margin: 0 auto;
+    padding-block: var(--space-4) var(--space-2);
+    text-align: center;
+  }
+
+  .not-found-page__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+  }
+
+  .not-found-page__search {
+    font-family: var(--font-heading);
+    font-size: var(--text-body-2);
+    font-weight: var(--weight-bold);
+    color: var(--color-blue-1000);
+    text-decoration: underline;
+    cursor: pointer;
+  }
+</style>
+
+<section class="not-found-page">
+  <header is="section-header" class="large center">
+    <div>
+      <h1 class="heading-m">{{ section.settings.title | default: 'Page not found' | escape }}</h1>
+      <p>{{ section.settings.subtext | default: "Sorry, we couldn't find that page. Try searching or explore our playsets below." | escape }}</p>
+    </div>
+  </header>
+
+  <div class="not-found-page__actions">
+    <a href="{{ section.settings.cta_url | default: '/pages/shop' }}" is="button">
+      {{ section.settings.cta_text | default: 'Browse all playsets' | escape }}
+      <div class="icon arrow-right"></div>
+    </a>
+    <a
+      href="#search"
+      class="not-found-page__search"
+      onclick="event.preventDefault(); document.querySelector('.header-search-trigger')?.click()"
+    >
+      Search site
+    </a>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "404 Header",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "default": "Page not found"
+    },
+    {
+      "type": "text",
+      "id": "subtext",
+      "label": "Subtext",
+      "default": "Sorry, we couldn't find that page. Try searching or explore our playsets below."
+    },
+    {
+      "type": "text",
+      "id": "cta_text",
+      "label": "Button text",
+      "default": "Browse all playsets"
+    },
+    {
+      "type": "url",
+      "id": "cta_url",
+      "label": "Button URL"
+    }
+  ]
+}
+{% endschema %}
