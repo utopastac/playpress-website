@@ -108,12 +108,19 @@
       scale: 1.05;
     }
 
-    & img.image-1 {
-      display: none;
-    }
-
     & img.image-2 {
       display: block;
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0;
+      transition: opacity 0.18s var(--ease-standard);
+
+      &.is-loaded {
+        opacity: 1;
+      }
     }
   }
 

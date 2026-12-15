@@ -9,7 +9,9 @@
   <div is="split-hero-promo-container">
     <div is="split-hero-image">
       <img
-        src="{{ promo_image | image_url: width: 2048 }}"
+        src="{{ promo_image | image_url: width: 1200 }}"
+        srcset="{{ promo_image | image_url: width: 600 }} 600w, {{ promo_image | image_url: width: 1000 }} 1000w, {{ promo_image | image_url: width: 1600 }} 1600w, {{ promo_image | image_url: width: 2048 }} 2048w"
+        sizes="(max-width: 769px) 100vw, 50vw"
         alt="{{ promo_image.alt | default: promo_heading | escape }}"
         loading="lazy"
         width="1200"

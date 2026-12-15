@@ -25,3 +25,14 @@ function formatMoney(cents, format) {
 }
 
 window.formatMoney = formatMoney;
+
+document.addEventListener('mouseover', (e) => {
+  const card = e.target.closest('[is="product-promo"], [is="product-carousel-item"]');
+  const img2 = card?.querySelector('img.image-2');
+  if (!img2 || img2.classList.contains('is-loaded')) { return; }
+  if (img2.complete && img2.naturalWidth > 0) {
+    img2.classList.add('is-loaded');
+  } else {
+    img2.addEventListener('load', () => img2.classList.add('is-loaded'), { once: true });
+  }
+});

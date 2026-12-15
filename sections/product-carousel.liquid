@@ -1,6 +1,6 @@
 {{ 'product-carousel.css' | asset_url | stylesheet_tag }}
 
-<section is="section" class="carousel">
+<section is="section" class="carousel{% if section.settings.size == 'small' %} is-small{% endif %}">
   
   {% render 'section-header', title: section.settings.title, text: section.settings.text %}
 
@@ -58,6 +58,16 @@
       "id": "collection",
       "type": "collection",
       "label": "Collection"
+    },
+    {
+      "type": "select",
+      "id": "size",
+      "label": "Card size",
+      "default": "default",
+      "options": [
+        { "value": "default", "label": "Default" },
+        { "value": "small", "label": "Small" }
+      ]
     }
   ],
   "presets": [

@@ -863,3 +863,12 @@ a[is="skip"] {
     }
   }
 }
+
+/* ─── Below-the-fold rendering optimization ──────────────────────── */
+
+footer[is="footer"],
+.reviews,
+.page-features {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 500px;
+}

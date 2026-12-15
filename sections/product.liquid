@@ -230,5 +230,29 @@
       </div>
     </div><!--End lightbox -->
 
+    {%- if product.available -%}
+      <div id="sticky-atc" class="sticky-atc product-item" data-id="{{ product.variants.first.id }}" data-spark="b2c-only" aria-hidden="true">
+        <div class="sticky-atc__info">
+          <p class="sticky-atc__title">{{ product.title | escape }}</p>
+          <p class="sticky-atc__price">{{ product.price | money }}</p>
+        </div>
+        <button type="button" class="add-to-cart sticky-atc__btn">Add to Cart</button>
+      </div>
+      <script>
+        (() => {
+          const buyRow = document.querySelector('.product-buy-row');
+          const sticky = document.getElementById('sticky-atc');
+          if (!buyRow || !sticky || !('IntersectionObserver' in window)) { return; }
+          const observer = new IntersectionObserver((entries) => {
+            const entry = entries[0];
+            const scrolledPast = !entry.isIntersecting && entry.boundingClientRect.top < 0;
+            sticky.classList.toggle('is-visible', scrolledPast);
+            sticky.setAttribute('aria-hidden', String(!scrolledPast));
+          }, { threshold: 0 });
+          observer.observe(buyRow);
+        })();
+      </script>
+    {%- endif -%}
+
   </div>
 </div>

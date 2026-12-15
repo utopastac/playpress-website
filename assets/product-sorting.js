@@ -398,10 +398,31 @@ document.addEventListener('DOMContentLoaded', function() {
   }
 
   // Function to update display
+  function syncUrlQueryFromFilters() {
+    const params = new URLSearchParams();
+    const current = getCurrentFilters();
+
+    if (current.collections.length) { params.set('collection', current.collections.join(',')); }
+    if (current.prices.length) { params.set('price', current.prices.join(',')); }
+    if (current.ageRanges.length) { params.set('age', current.ageRanges.join(',')); }
+    if (current.piecesRanges.length) { params.set('pieces', current.piecesRanges.join(',')); }
+    if (current.newOnly) { params.set('new', 'true'); }
+    if (current.awardWinning) { params.set('award', 'true'); }
+    if (current.travelSized) { params.set('travel', 'true'); }
+
+    const sortBy = sortSelect ? sortSelect.value : 'featured';
+    if (sortBy && sortBy !== 'featured') { params.set('sort', sortBy); }
+
+    const query = params.toString();
+    const nextUrl = query ? `${window.location.pathname}?${query}` : window.location.pathname;
+    window.history.replaceState(null, '', nextUrl);
+  }
+
   function updateDisplay() {
     const sortBy = sortSelect ? sortSelect.value : 'featured';
 
     updateClearFiltersVisibility();
+    syncUrlQueryFromFilters();
     
     // Apply filters first
     let filteredProducts = applyFilters(allProducts);
@@ -778,6 +799,47 @@ document.addEventListener('DOMContentLoaded', function() {
     }
   });
 
-  // Initial display update
+  function applyUrlQueryFilters() {
+    const params = new URLSearchParams(window.location.search);
+    if (!params.toString()) { return; }
+
+    function checkMatching(inputs, values) {
+      if (!values.length) { return; }
+      const wanted = new Set(values.map(v => v.trim().toLowerCase()).filter(Boolean));
+      inputs.forEach(input => {
+        if (wanted.has(input.value.trim().toLowerCase())) {
+          input.checked = true;
+          input.closest('details')?.setAttribute('open', '');
+        }
+      });
+    }
+
+    function splitParam(name) {
+      return params.getAll(name).flatMap(v => v.split(','));
+    }
+
+    checkMatching(collectionCheckboxes, [...splitParam('collection'), ...splitParam('collections')]);
+    checkMatching(priceCheckboxes, splitParam('price'));
+    checkMatching(ageRangeCheckboxes, [...splitParam('age'), ...splitParam('age-range')]);
+    checkMatching(piecesCheckboxes, splitParam('pieces'));
+
+    if (params.get('new') === 'true' || params.get('new') === '1') {
+      newOnlyCheckboxes.forEach(cb => { cb.checked = true; });
+    }
+    if (params.get('award') === 'true' || params.get('award') === '1') {
+      awardCheckboxes.forEach(cb => { cb.checked = true; });
+    }
+    if (params.get('travel') === 'true' || params.get('travel') === '1') {
+      travelCheckboxes.forEach(cb => { cb.checked = true; });
+    }
+
+    const sortParam = params.get('sort');
+    if (sortParam && sortSelect && Array.from(sortSelect.options).some(o => o.value === sortParam)) {
+      sortSelect.value = sortParam;
+    }
+  }
+
+  // Apply URL query pre-filters and run initial display update
+  applyUrlQueryFilters();
   updateDisplay();
 });
