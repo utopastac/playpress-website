@@ -158,23 +158,23 @@
   }
 
   & .content {
-    padding: var(--space-1) var(--space-1-5) var(--space-1-5);
+    padding: 0.6rem var(--space-1) var(--space-1);
 
     & h3 {
       font-size: var(--text-body-3);
       line-height: var(--leading-snug);
-      width: calc(100% - 5.5rem);
+      width: calc(100% - 5rem);
     }
 
     & p {
       font-size: var(--text-body-3);
       line-height: var(--leading-snug);
-      margin-top: var(--space-0-5);
+      margin-top: 0.2rem;
     }
   }
 
   & form {
-    bottom: var(--space-1-5);
-    right: var(--space-1-5);
+    bottom: var(--space-1);
+    right: var(--space-1);
   }
 }
