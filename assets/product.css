@@ -368,13 +368,15 @@ div[is="product"] {
 
     & .product-unlock-nudge__image {
       flex-shrink: 0;
+      width: 8.4rem;
       align-self: stretch;
       overflow: hidden;
 
       & img {
         display: block;
+        width: 100%;
         height: 100%;
-        width: auto;
+        object-fit: cover;
         border-radius: 0;
       }
     }
@@ -430,8 +432,10 @@ div[is="product"] {
       border-radius: var(--radius-xs);
       background: var(--color-blue-100);
       color: var(--color-blue-1000);
+      font-family: var(--font-body);
       font-size: var(--text-body-4);
       font-weight: var(--weight-bold);
+      line-height: var(--leading-snug);
       cursor: pointer;
       box-shadow: none;
 

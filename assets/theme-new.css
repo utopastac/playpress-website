@@ -406,6 +406,7 @@ button[is="outline-button"] {
   align-items: center;
   justify-content: center;
   cursor: pointer;
+  font-family: var(--font-body);
   font-size: var(--text-body-4);
   font-weight: var(--weight-bold);
   line-height: var(--leading-snug);

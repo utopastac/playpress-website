@@ -107,9 +107,9 @@
                 <div class="product-unlock-nudge product-item" data-id="{{ nudge_product.variants.first.id }}">
                   <a class="product-unlock-nudge__image" href="{{ nudge_product.url }}">
                     <img
-                      src="{{ nudge_product.featured_media | image_url: width: 160 }}"
+                      src="{{ nudge_product.featured_image | default: nudge_product.featured_media | image_url: width: 180 }}"
                       alt="{{ nudge_product.featured_media.alt | default: nudge_product.title | escape }}"
-                      width="120"
+                      width="180"
                       height="120"
                       loading="lazy"
                     />
