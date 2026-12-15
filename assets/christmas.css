@@ -150,6 +150,10 @@ body.christmas-mode main#main {
   z-index: 0;
 }
 
+body.christmas-mode:has(#filter-modal.is-visible) main#main {
+  z-index: var(--z-modal);
+}
+
 a[is="delivery-bar"].christmas {
   background:
     var(--christmas-snowdrift-top) top left / 200px 7px repeat-x,

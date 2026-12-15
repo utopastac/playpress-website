@@ -491,8 +491,8 @@ div[is="product"] {
   }
 
   & .sticky-atc__title {
-    font-size: var(--text-body-4);
-    font-weight: var(--weight-bold);
+    font-size: var(--text-body-2);
+    font-weight: var(--weight-regular);
     line-height: var(--leading-snug);
     color: var(--color-text);
     margin: 0;
@@ -502,17 +502,30 @@ div[is="product"] {
   }
 
   & .sticky-atc__price {
-    font-size: var(--text-body-3);
-    font-weight: var(--weight-bold);
+    font-size: var(--text-body-2);
+    font-weight: var(--weight-medium);
     line-height: var(--leading-snug);
     color: var(--color-text-subtle);
     margin: 0;
   }
 
   & .sticky-atc__btn {
+    position: relative;
+    overflow: hidden;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     flex-shrink: 0;
     height: var(--btn-height-sm);
     padding-inline: var(--space-2-5);
+    border-radius: var(--btn-radius);
+    font-family: var(--font-heading);
+    font-size: var(--text-body-2);
+    font-weight: var(--weight-bold);
+    color: var(--btn-color);
+    background: var(--btn-bg);
+    box-shadow: var(--btn-shadow);
+    cursor: pointer;
     white-space: nowrap;
   }
 

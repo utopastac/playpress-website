@@ -750,6 +750,7 @@ document.addEventListener('DOMContentLoaded', function() {
       return;
     }
     filterModal.classList.remove('is-visible');
+    document.body.style.overflow = '';
     window.setTimeout(function() {
       if (!filterModal.classList.contains('is-visible')) {
         filterModal.style.display = 'none';
@@ -762,6 +763,7 @@ document.addEventListener('DOMContentLoaded', function() {
       return;
     }
     filterModal.style.display = 'flex';
+    document.body.style.overflow = 'hidden';
     window.requestAnimationFrame(function() {
       window.requestAnimationFrame(function() {
         filterModal.classList.add('is-visible');
@@ -782,6 +784,7 @@ document.addEventListener('DOMContentLoaded', function() {
       if (filterModal) {
         filterModal.classList.remove('is-visible');
         filterModal.style.display = 'none';
+        document.body.style.overflow = '';
       }
     } else if (filterSidebar) {
       // On small screens, hide sidebar
