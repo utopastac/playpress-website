@@ -422,9 +422,13 @@ body.christmas-mode footer[is="footer"] {
   ) 12;
   padding-bottom: var(--space-10);
 
-  & > div:not([is="playpress-pete"]) {
+  & > div > :not([is="playpress-pete"]) {
     position: relative;
     z-index: 2;
+  }
+
+  & div[is="playpress-pete"] {
+    z-index: 3;
   }
 
   &::before {

@@ -31,8 +31,8 @@ footer[is="footer"] {
     width: var(--space-12);
     left: 50%;
     position: absolute;
-    top: -5.2rem;
-    transform: translateX(-50%);
+    top: -6px;
+    transform: translate(-50%, -50%);
     z-index: 2;
   }
 
