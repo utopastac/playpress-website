@@ -16,9 +16,10 @@
         "title": "",
         "text": "",
         "text_color": "#ffffff",
-        "bg_color_1": "#014E32",
-        "bg_color_2": "#014E32",
-        "collection": "new-sets"
+        "bg_color_1": "#014e32",
+        "bg_color_2": "#014e32",
+        "collection": "new-sets",
+        "size": "small"
       }
     },
     "79d35488-96a4-4333-8e48-117ea264ecc8": {
