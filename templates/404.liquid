@@ -3,7 +3,7 @@
 {{ 'gap.css' | asset_url | stylesheet_tag }}
 {{ 'shop-by-tiles.css' | asset_url | stylesheet_tag }}
 {{ 'section-header.css' | asset_url | stylesheet_tag }}
-{{ 'product-carousel.css' | asset_url | stylesheet_tag }}
+{{ 'product-promos.css' | asset_url | stylesheet_tag }}
 
 <div is="gap" class="extra-small"></div>
 
@@ -61,61 +61,19 @@
 
 {%- assign best_sellers = collections['best-sellers'] -%}
 {%- if best_sellers != blank and best_sellers.products.size > 0 -%}
-  <section is="section" class="carousel is-small">
+  <section is="section" class="shop-by-tiles">
     {% render 'section-header', title: 'Best sellers' %}
-    <div is="product-carousel">
-      <div>
-        {%- for product in best_sellers.products limit: 12 -%}
+    <div is="product-promos">
+      <div class="four">
+        {%- assign shown_count = 0 -%}
+        {%- for product in best_sellers.products -%}
           {%- if product.available -%}
-            <div
-              is="product-carousel-item"
-              class="product-item"
-              data-id="{{ product.variants.first.id }}"
-              style="--carousel-btn-bg: #FFFFFF; --carousel-btn-color: #2D3788;"
-            >
-              <a href="{{ product.url }}">
-                <div class="image" style="background: #FAB638">
-                  <img
-                    alt="{{ product.featured_image.alt | default: product.title | escape }}"
-                    src="{{ product.featured_media | image_url: width: 600 }}"
-                    srcset="{{ product.featured_media | image_url: width: 300 }} 300w, {{ product.featured_media | image_url: width: 450 }} 450w, {{ product.featured_media | image_url: width: 600 }} 600w, {{ product.featured_media | image_url: width: 900 }} 900w"
-                    sizes="(max-width: 769px) 60vw, 340px"
-                    class="image-1"
-                    loading="lazy"
-                    width="600"
-                    height="400"
-                  />
-                  {%- for media in product.media offset: 2 limit: 1 -%}
-                    <img
-                      src="{{ media | image_url: width: 600 }}"
-                      srcset="{{ media | image_url: width: 300 }} 300w, {{ media | image_url: width: 450 }} 450w, {{ media | image_url: width: 600 }} 600w, {{ media | image_url: width: 900 }} 900w"
-                      sizes="(max-width: 769px) 60vw, 340px"
-                      alt="{{ media.alt | default: product.title | escape }}"
-                      class="image-2"
-                      loading="lazy"
-                      width="600"
-                      height="400"
-                    />
-                  {%- endfor -%}
-                </div>
-                <div class="content" style="background: #2D3788">
-                  <h3 style="color: #FFFFFF !important">{{ product.title }}</h3>
-                  <spark-product-card parent-id="{{ product.id }}"></spark-product-card>
-                  <p style="color: #FFFFFF !important" data-spark="b2c-only">{{ product.price | money }}</p>
-                </div>
-              </a>
-              <div data-spark="b2c-only">
-                <form method="post" action="/cart/add">
-                  <input type="hidden" name="id" value="{{ product.variants.first.id }}" />
-                  <input type="hidden" min="1" type="number" name="quantity" value="1" />
-                  <button type="submit" value="Add" class="add-to-cart">Add</button>
-                </form>
-              </div>
-            </div>
+            {% render 'product-promo', product: product %}
+            {%- assign shown_count = shown_count | plus: 1 -%}
+            {%- if shown_count >= 8 -%}{%- break -%}{%- endif -%}
           {%- endif -%}
         {%- endfor -%}
       </div>
     </div>
   </section>
-  {{ 'product-carousel-item.css' | asset_url | stylesheet_tag }}
 {%- endif -%}

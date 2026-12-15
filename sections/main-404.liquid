@@ -15,15 +15,6 @@
     justify-content: center;
     gap: var(--space-2);
   }
-
-  .not-found-page__search {
-    font-family: var(--font-heading);
-    font-size: var(--text-body-2);
-    font-weight: var(--weight-bold);
-    color: var(--color-blue-1000);
-    text-decoration: underline;
-    cursor: pointer;
-  }
 </style>
 
 <section class="not-found-page">
@@ -38,13 +29,6 @@
     <a href="{{ section.settings.cta_url | default: '/pages/shop' }}" is="button">
       {{ section.settings.cta_text | default: 'Browse all playsets' | escape }}
       <div class="icon arrow-right"></div>
-    </a>
-    <a
-      href="#search"
-      class="not-found-page__search"
-      onclick="event.preventDefault(); document.querySelector('.header-search-trigger')?.click()"
-    >
-      Search site
     </a>
   </div>
 </section>
