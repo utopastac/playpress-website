@@ -138,27 +138,29 @@
 
 .carousel.is-small [is="product-carousel-item"] {
   width: 46%;
+  border-radius: var(--radius-xs);
+  margin-inline-end: var(--space-0-5);
 
   @media (width >= 770px) {
     width: 24rem;
   }
 
   & .image {
-    padding: 0.35rem;
+    padding: 0.25rem;
 
     & img {
-      border-radius: 7px;
+      border-radius: calc(var(--radius-xs) - 2px);
     }
   }
 
   &:hover img.image-2 {
-    inset: 0.35rem;
-    width: calc(100% - 0.7rem);
-    height: calc(100% - 0.7rem);
+    inset: 0.25rem;
+    width: calc(100% - 0.5rem);
+    height: calc(100% - 0.5rem);
   }
 
   & .content {
-    padding: 0.6rem var(--space-1) var(--space-1);
+    padding: 0.3rem var(--space-1) var(--space-1);
 
     & h3 {
       font-size: var(--text-body-3);
@@ -174,7 +176,7 @@
   }
 
   & form {
-    bottom: var(--space-1);
+    bottom: 1.6rem;
     right: var(--space-1);
   }
 }
