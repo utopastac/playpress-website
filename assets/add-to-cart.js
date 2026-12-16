@@ -276,6 +276,19 @@ window.addEventListener('load', () => {
     document.body.style.overflow = '';
   }
 
+  window.addEventListener('cart:open', async () => {
+    try {
+      const cartRes = await fetch(cartUrl, { headers: { Accept: 'application/json' } });
+      if (!cartRes.ok) { return; }
+      const cart = await cartRes.json();
+      updateHeaderPrices(cart);
+      renderDrawer(cart);
+      openModal();
+    } catch (err) {
+      console.error(err);
+    }
+  });
+
   function updateHeaderPrices(cart) {
     const format = document.querySelector('[data-money-format]')?.getAttribute('data-money-format') ?? '';
     const totalEl = document.querySelector('#header-cart-total');

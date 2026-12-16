@@ -1,4 +1,46 @@
 
+function updateDispatchCountdown() {
+  const el = document.querySelector('[data-dispatch-countdown]');
+  if (!el) return;
+
+  try {
+    const parts = new Intl.DateTimeFormat('en-GB', {
+      timeZone: 'Europe/London',
+      weekday: 'short',
+      hour: 'numeric',
+      minute: 'numeric',
+      hour12: false,
+    }).formatToParts(new Date());
+
+    const map = Object.fromEntries(parts.map((p) => [p.type, p.value]));
+    const day = map.weekday;
+    const hour = Number(map.hour) % 24;
+    const minute = Number(map.minute);
+    const isWeekday = !['Sat', 'Sun'].includes(day);
+    const cutoffMinutes = 16 * 60;
+    const nowMinutes = hour * 60 + minute;
+
+    if (isWeekday && nowMinutes < cutoffMinutes) {
+      const diff = cutoffMinutes - nowMinutes;
+      const hrs = Math.floor(diff / 60);
+      const mins = diff % 60;
+      const timeStr = hrs > 0 ? `${hrs}h ${mins}m` : `${mins}m`;
+      el.innerHTML = `Order within <strong>${timeStr}</strong> for same-day Royal Mail 1st Class Tracked dispatch`;
+    } else if (day === 'Fri' || day === 'Sat' || day === 'Sun') {
+      el.innerHTML = `Order before <strong>4pm Monday</strong> for Royal Mail 1st Class Tracked dispatch`;
+    } else {
+      el.innerHTML = `Order before <strong>4pm tomorrow</strong> for Royal Mail 1st Class Tracked dispatch`;
+    }
+  } catch {
+    // Keep static fallback copy
+  }
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  updateDispatchCountdown();
+  setInterval(updateDispatchCountdown, 60000);
+});
+
 window.addEventListener("load", function(){
   const images = document.querySelectorAll('.page-image');
   const galleryLightbox = document.querySelector('#gallery-lightbox');

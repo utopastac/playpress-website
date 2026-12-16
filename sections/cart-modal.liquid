@@ -128,6 +128,16 @@
         <a href="/cart" id="cart-modal-cart-link">View cart</a>
         <a href="/checkout" id="cart-modal-checkout-link" is="button">Checkout<div class="icon arrow-right"></div></a>
       </div>
+      <div class="cart-drawer__trust">
+        {%- if shop.enabled_payment_types.size > 0 -%}
+          <ul class="cart-drawer__payments" aria-label="Accepted payment methods">
+            {%- for type in shop.enabled_payment_types -%}
+              <li>{{ type | payment_type_svg_tag }}</li>
+            {%- endfor -%}
+          </ul>
+        {%- endif -%}
+        <p class="cart-drawer__trust-note">UK made · Plastic-free · Tracked Royal Mail</p>
+      </div>
     </footer>
   </aside>
 </div>

@@ -172,6 +172,41 @@ div[is="product"] {
   }
 
   & #reviews {
+    & header {
+      & .reviews-header-summary {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        margin-inline-end: var(--space-1-5);
+        flex-shrink: 0;
+      }
+
+      & .reviews-header-stars {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.1rem;
+
+        & .icon.star {
+          flex: none;
+          width: 1.5rem;
+          height: 1.5rem;
+          margin: 0;
+          background: var(--color-yolk-1000);
+
+          &.is-empty {
+            opacity: 0.25;
+          }
+        }
+      }
+
+      & .reviews-header-count {
+        flex: none;
+        font-size: var(--text-body-3);
+        font-weight: var(--weight-medium);
+        color: var(--color-text-subtle);
+      }
+    }
+
     &.active #reviews-content {
       padding: 0 var(--space-3) var(--space-2);
     }

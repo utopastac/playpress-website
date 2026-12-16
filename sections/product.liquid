@@ -84,7 +84,7 @@
           {%- if product.available -%}
             <p class="product-dispatch-note">
               <span class="icon delivery" aria-hidden="true"></span>
-              <span>Order before 4pm for same-day Royal Mail 1st Class Tracked dispatch</span>
+              <span data-dispatch-countdown>Order before 4pm for same-day Royal Mail 1st Class Tracked dispatch</span>
             </p>
             {%- assign free_delivery_threshold = settings.free_uk_delivery_threshold | default: 10 -%}
             {%- assign free_delivery_threshold_cents = free_delivery_threshold | times: 100 -%}
@@ -150,18 +150,28 @@
         
         <div id="expanding-content">
 
-          {% assign has_reviews = false %}
+          {% assign review_count = 0 %}
+          {% assign review_stars_total = 0 %}
           {% for review in metaobjects.review.values %}
             {%- if product == review.product.value -%}
-              {% assign has_reviews = true %}
-              {% break %}
+              {% assign review_count = review_count | plus: 1 %}
+              {% assign review_stars_total = review_stars_total | plus: review.stars %}
             {%- endif -%}
           {% endfor %}
 
-          {% if has_reviews %}
+          {% if review_count > 0 %}
+            {% assign avg_stars = review_stars_total | times: 1.0 | divided_by: review_count | round %}
             <div id="reviews">
               <header>
                 <span><div class="icon star"></div>Reviews</span>
+                <div class="reviews-header-summary" aria-label="{{ avg_stars }} out of 5 stars from {{ review_count }} {% if review_count == 1 %}review{% else %}reviews{% endif %}">
+                  <div class="reviews-header-stars" aria-hidden="true">
+                    {%- for i in (1..5) -%}
+                      <span class="icon star{% if i > avg_stars %} is-empty{% endif %}"></span>
+                    {%- endfor -%}
+                  </div>
+                  <span class="reviews-header-count">({{ review_count }})</span>
+                </div>
                 <div class="icon chevron-down" id="reviews-icon"></div>
               </header>
               <div id="reviews-content" class="content">

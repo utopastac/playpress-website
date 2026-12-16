@@ -310,6 +310,21 @@
                 </tbody>
               </table>
               <button type="button" id="checkout-button"{% if cart.item_count == 0 %} disabled{% endif %}>Proceed to checkout<div class="icon arrow-right"></div></button>
+              {%- if additional_checkout_buttons -%}
+                <form action="{{ routes.cart_url }}" method="post" class="cart-express-checkout" id="cart-express-checkout"{% if cart.item_count == 0 %} hidden{% endif %}>
+                  {{ content_for_additional_checkout_buttons }}
+                </form>
+              {%- endif -%}
+              <div class="cart-trust">
+                {%- if shop.enabled_payment_types.size > 0 -%}
+                  <ul class="cart-trust__payments" aria-label="Accepted payment methods">
+                    {%- for type in shop.enabled_payment_types -%}
+                      <li>{{ type | payment_type_svg_tag }}</li>
+                    {%- endfor -%}
+                  </ul>
+                {%- endif -%}
+                <p class="cart-trust__note">UK made · Plastic-free · Tracked Royal Mail</p>
+              </div>
             </div>
           </div>
           {% render 'delivery' %}

@@ -476,10 +476,12 @@ window.addEventListener('load', () => {
     const title = document.querySelector('#main-title');
     const table = document.querySelector('#cart-table');
     const checkoutBtn = document.querySelector('#checkout-button');
+    const expressCheckout = document.querySelector('#cart-express-checkout');
 
     if (title) { title.textContent = isEmpty ? 'Your cart is empty' : 'Your cart'; }
     if (table) { table.hidden = isEmpty; }
     if (checkoutBtn) { checkoutBtn.disabled = isEmpty; }
+    if (expressCheckout) { expressCheckout.hidden = isEmpty; }
   }
 
   function updatePostageUi(totalCents, format) {

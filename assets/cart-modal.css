@@ -439,3 +439,39 @@ body.christmas-mode .cart-drawer__postage.is-met .cart-drawer__postage-fill {
     width: auto;
   }
 }
+
+.cart-drawer__trust {
+  margin-top: var(--space-1-5);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.cart-drawer__payments {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.35rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+
+  & li {
+    display: flex;
+  }
+
+  & svg {
+    height: 1.8rem;
+    width: auto;
+  }
+}
+
+.cart-drawer__trust-note {
+  margin: 0;
+  font-size: var(--text-body-4);
+  line-height: var(--leading-snug);
+  color: var(--color-text-subtle);
+  text-align: center;
+}
