@@ -10,6 +10,8 @@ window.addEventListener('load', () => {
   const drawerFooterEl = document.querySelector('#cart-drawer-footer');
   const drawerCountEl = document.querySelector('#cart-drawer-count');
   const drawerSubtotalEl = document.querySelector('#cart-drawer-subtotal');
+  const drawerDiscountRowEl = document.querySelector('#cart-drawer-discount-row');
+  const drawerDiscountEl = document.querySelector('#cart-drawer-discount');
   const drawerShippingEl = document.querySelector('#cart-drawer-shipping');
   const drawerTotalEl = document.querySelector('#cart-drawer-total');
   const drawerPostageEl = document.querySelector('#cart-drawer-postage');
@@ -161,8 +163,17 @@ window.addEventListener('load', () => {
     const shippingCents = met ? 0 : ukShippingCents;
     const totalWithShipping = (cart.total_price ?? 0) + shippingCents;
 
+    const totalDiscount = cart.total_discount ?? 0;
+    const subtotalCents = totalDiscount > 0
+      ? (cart.original_total_price ?? (cart.total_price ?? 0) + totalDiscount)
+      : (cart.total_price ?? 0);
+
     if (drawerCountEl) { drawerCountEl.textContent = String(cart.item_count ?? 0); }
-    if (drawerSubtotalEl) { drawerSubtotalEl.textContent = window.formatMoney(cart.total_price ?? 0, format); }
+    if (drawerSubtotalEl) { drawerSubtotalEl.textContent = window.formatMoney(subtotalCents, format); }
+    if (drawerDiscountRowEl) { drawerDiscountRowEl.hidden = totalDiscount <= 0; }
+    if (drawerDiscountEl && totalDiscount > 0) {
+      drawerDiscountEl.textContent = `−${window.formatMoney(totalDiscount, format)}`;
+    }
     if (drawerShippingEl) { drawerShippingEl.textContent = met ? 'Free' : ukShippingLabel; }
     if (drawerTotalEl) { drawerTotalEl.textContent = window.formatMoney(totalWithShipping, format); }
 
@@ -246,7 +257,13 @@ window.addEventListener('load', () => {
         }
         if (qtyInput) { qtyInput.value = String(item.quantity); }
         if (priceEl) {
-          priceEl.textContent = window.formatMoney(item.final_line_price ?? item.line_price ?? 0, format);
+          const finalPrice = item.final_line_price ?? item.line_price ?? 0;
+          const originalPrice = item.original_line_price ?? finalPrice;
+          if (originalPrice > finalPrice) {
+            priceEl.innerHTML = `<span class="price-original">${window.formatMoney(originalPrice, format)}</span><span class="price-discounted">${window.formatMoney(finalPrice, format)}</span>`;
+          } else {
+            priceEl.textContent = window.formatMoney(finalPrice, format);
+          }
         }
         if (removeBtn) {
           removeBtn.setAttribute('aria-label', `Remove ${item.product_title || 'item'}`);

@@ -113,7 +113,11 @@
       <div class="cart-drawer__totals">
         <div class="cart-drawer__totals-row">
           <span>Subtotal</span>
-          <span id="cart-drawer-subtotal">{{ cart.total_price | money }}</span>
+          <span id="cart-drawer-subtotal">{{ cart.original_total_price | money }}</span>
+        </div>
+        <div class="cart-drawer__totals-row is-discount" id="cart-drawer-discount-row"{% unless cart.total_discount > 0 %} hidden{% endunless %}>
+          <span>Discount</span>
+          <span id="cart-drawer-discount">−{{ cart.total_discount | money }}</span>
         </div>
         <div class="cart-drawer__totals-row">
           <span>Estimated UK shipping</span>

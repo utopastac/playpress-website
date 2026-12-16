@@ -380,8 +380,14 @@ window.addEventListener('load', () => {
   }
 
   function syncAppliedDiscountFromCart(cart) {
-    const codeFromCart = cart.cart_level_discount_applications?.[0]?.title
-      ?? cart.items?.flatMap(item => item.discounts ?? []).find(discount => discount.title)?.title;
+    const cartCode = cart.cart_level_discount_applications?.find(
+      (app) => app.type === 'discount_code' && app.title,
+    )?.title;
+    const lineCode = cart.items
+      ?.flatMap((item) => item.line_level_discount_allocations ?? [])
+      .find((alloc) => alloc.discount_application?.type === 'discount_code' && alloc.discount_application?.title)
+      ?.discount_application?.title;
+    const codeFromCart = cartCode ?? lineCode;
 
     if (!codeFromCart) { return; }
 

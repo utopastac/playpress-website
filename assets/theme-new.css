@@ -428,6 +428,7 @@ button[is="outline-button"] {
 a[is="button"],
 p[is="button"],
 div[is="button"],
+button[is="button"],
 input[type="submit"],
 button[type="submit"],
 #checkout-button {

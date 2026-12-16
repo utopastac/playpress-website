@@ -342,6 +342,22 @@ body.christmas-mode .cart-drawer__postage.is-met .cart-drawer__postage-fill {
     & .price {
       padding: 0;
       font-size: var(--text-body-3);
+      display: inline-flex;
+      align-items: baseline;
+      gap: 0.4rem;
+      white-space: nowrap;
+
+      & .price-original {
+        text-decoration: line-through;
+        color: var(--color-text-subtle);
+        font-weight: var(--weight-regular);
+        font-size: var(--text-body-4);
+      }
+
+      & .price-discounted {
+        color: var(--color-green-1000);
+        font-weight: var(--weight-bold);
+      }
     }
   }
 }
@@ -393,6 +409,17 @@ body.christmas-mode .cart-drawer__postage.is-met .cart-drawer__postage-fill {
 
   & span:last-child {
     font-weight: var(--weight-medium);
+  }
+
+  &.is-discount {
+    &[hidden] {
+      display: none;
+    }
+
+    & span:last-child {
+      color: var(--color-green-1000);
+      font-weight: var(--weight-bold);
+    }
   }
 
   &.is-total {
