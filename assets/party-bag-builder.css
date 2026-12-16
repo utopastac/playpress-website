@@ -88,6 +88,72 @@ section[is="party-bag-builder"] {
         }
       }
     }
+
+    @media (width < 640px) {
+      display: block;
+
+      & thead {
+        display: none;
+      }
+
+      & tbody {
+        display: block;
+
+        & tr {
+          display: grid;
+          grid-template-columns: 6.4rem 1fr auto;
+          grid-template-areas:
+            "thumb title title"
+            "thumb price qty";
+          align-items: center;
+          row-gap: 0.5rem;
+          column-gap: var(--space-1-5);
+          padding: var(--space-1-5);
+
+          &:not(:last-child) {
+            border-bottom: 1px solid var(--color-blue-100);
+          }
+
+          &:not(:last-child) td,
+          &:last-child td {
+            border-bottom: none;
+          }
+        }
+
+        & td {
+          display: block;
+          padding: 0;
+
+          &:nth-child(1) {
+            display: contents;
+          }
+
+          &:nth-child(2) {
+            grid-area: price;
+          }
+
+          &:last-child {
+            grid-area: qty;
+            text-align: right;
+          }
+        }
+      }
+
+      & .party-bag-builder__product-cell {
+        display: contents;
+      }
+
+      & .party-bag-builder__product-image-wrapper {
+        grid-area: thumb;
+        width: 6.4rem;
+        height: 5.2rem;
+      }
+
+      & .party-bag-builder__product-title {
+        grid-area: title;
+        align-self: end;
+      }
+    }
   }
 
   & .party-bag-builder__product-cell {
@@ -420,6 +486,85 @@ section[is="party-bag-builder"] {
     text-align: center;
     padding: var(--space-5);
     color: var(--color-text-subtle);
+  }
+
+  /* ─── Mobile fixed bottom bar (when sidebar is out of view) ─────── */
+
+  & .party-bag-builder__sticky-bar {
+    display: none;
+
+    @media (width < 900px) {
+      display: block;
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: var(--z-navigation);
+      background: var(--color-white);
+      border-top: 1px solid var(--color-blue-100);
+      box-shadow: 0 -4px 20px rgb(10 18 42 / 0.12);
+      transform: translateY(105%);
+      transition: transform 0.25s var(--ease-standard);
+
+      &.is-visible {
+        transform: translateY(0);
+      }
+    }
+  }
+
+  & .party-bag-builder__sticky-progress {
+    padding: var(--space-1) var(--space-2);
+    background: var(--color-blue-50);
+    border-bottom: 1px solid color-mix(in srgb, var(--color-blue-1000) 12%, transparent);
+
+    & .party-bag-builder__discount-current {
+      font-size: var(--text-body-3);
+    }
+
+    & .party-bag-builder__progress-bar {
+      margin-top: 0.6rem;
+      height: 0.5rem;
+    }
+  }
+
+  & .party-bag-builder__sticky-action {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-1-5);
+    padding: var(--space-1) var(--space-2);
+    padding-bottom: calc(var(--space-1) + env(safe-area-inset-bottom, 0px));
+  }
+
+  & .party-bag-builder__sticky-summary {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  & .party-bag-builder__sticky-total {
+    font-family: var(--font-heading);
+    font-size: var(--text-body-1);
+    font-weight: var(--weight-bold);
+    line-height: var(--leading-tight);
+    color: var(--color-text);
+  }
+
+  & .party-bag-builder__sticky-count {
+    font-size: var(--text-body-4);
+    line-height: var(--leading-snug);
+    color: var(--color-text-subtle);
+  }
+
+  & .party-bag-builder__sticky-cta {
+    margin: 0;
+    flex-shrink: 0;
+
+    &:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      scale: 1;
+    }
   }
 
   /* ─── Quick View modal (matches Mini Bundle Builder) ────────────── */

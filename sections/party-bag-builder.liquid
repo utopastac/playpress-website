@@ -251,6 +251,38 @@
         </aside>
       </div>
 
+      <div class="party-bag-builder__sticky-bar" data-sticky-bar aria-hidden="true">
+        <div class="party-bag-builder__sticky-progress party-bag-builder__progress" data-discount-banner>
+          <div class="party-bag-builder__progress-top">
+            <div class="party-bag-builder__progress-heading">
+              <span class="icon check party-bag-builder__progress-check" aria-hidden="true"></span>
+              <p class="party-bag-builder__discount-current" data-current-tier>
+                Select items to build your party bag
+              </p>
+            </div>
+            <p class="party-bag-builder__discount-next" data-next-tier></p>
+          </div>
+          <div class="party-bag-builder__progress-bar" aria-hidden="true">
+            <div class="party-bag-builder__progress-fill" data-progress-fill style="width: 0%;"></div>
+          </div>
+        </div>
+        <div class="party-bag-builder__sticky-action">
+          <div class="party-bag-builder__sticky-summary">
+            <span class="party-bag-builder__sticky-total" data-total>{{ 0 | money }}</span>
+            <span class="party-bag-builder__sticky-count"><span data-total-quantity>0</span> items</span>
+          </div>
+          <button
+            type="button"
+            is="button"
+            class="party-bag-builder__sticky-cta"
+            data-add-to-cart
+            disabled
+          >
+            <span>{{ section.settings.button_text | default: 'Add to cart' }}</span>
+          </button>
+        </div>
+      </div>
+
       <script type="application/json" data-party-bag-products>
         {
           {%- assign first_json = true -%}

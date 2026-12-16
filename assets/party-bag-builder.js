@@ -81,10 +81,28 @@ class PartyBagBuilder {
       if (e.key === 'Escape') this.closeQuickView();
     });
 
-    const addToCartButton = this.root.querySelector('[data-add-to-cart]');
-    if (addToCartButton) {
-      addToCartButton.addEventListener('click', () => this.handleAddToCart());
-    }
+    this.root.querySelectorAll('[data-add-to-cart]').forEach((button) => {
+      button.addEventListener('click', () => this.handleAddToCart(button));
+    });
+
+    this.setupStickyBar();
+  }
+
+  setupStickyBar() {
+    const stickyBar = this.root.querySelector('[data-sticky-bar]');
+    const sidebar = this.root.querySelector('.party-bag-builder__sidebar');
+    if (!stickyBar || !sidebar || !('IntersectionObserver' in window)) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        const show = !entry.isIntersecting;
+        stickyBar.classList.toggle('is-visible', show);
+        stickyBar.setAttribute('aria-hidden', String(!show));
+      },
+      { threshold: 0.1 },
+    );
+
+    observer.observe(sidebar);
   }
 
   openQuickView(variantId, data) {
@@ -174,19 +192,24 @@ class PartyBagBuilder {
     const discountAmount = Math.round(subtotal * (discountPercent / 100));
     const total = subtotal - discountAmount;
 
-    const totalQuantityEl = this.root.querySelector('[data-total-quantity]');
-    const subtotalEl = this.root.querySelector('[data-subtotal]');
-    const discountAmountEl = this.root.querySelector('[data-discount-amount]');
-    const totalEl = this.root.querySelector('[data-total]');
-    const discountRow = this.root.querySelector('[data-discount-row]');
-    const addToCartBtn = this.root.querySelector('[data-add-to-cart]');
-
-    if (totalQuantityEl) totalQuantityEl.textContent = String(totalQuantity);
-    if (subtotalEl) subtotalEl.textContent = this.formatMoney(subtotal);
-    if (discountAmountEl) discountAmountEl.textContent = `−${this.formatMoney(discountAmount)}`;
-    if (totalEl) totalEl.textContent = this.formatMoney(total);
-    if (discountRow) discountRow.hidden = discountAmount <= 0;
-    if (addToCartBtn) addToCartBtn.disabled = totalQuantity === 0;
+    this.root.querySelectorAll('[data-total-quantity]').forEach((el) => {
+      el.textContent = String(totalQuantity);
+    });
+    this.root.querySelectorAll('[data-subtotal]').forEach((el) => {
+      el.textContent = this.formatMoney(subtotal);
+    });
+    this.root.querySelectorAll('[data-discount-amount]').forEach((el) => {
+      el.textContent = `−${this.formatMoney(discountAmount)}`;
+    });
+    this.root.querySelectorAll('[data-total]').forEach((el) => {
+      el.textContent = this.formatMoney(total);
+    });
+    this.root.querySelectorAll('[data-discount-row]').forEach((el) => {
+      el.hidden = discountAmount <= 0;
+    });
+    this.root.querySelectorAll('[data-add-to-cart]').forEach((btn) => {
+      btn.disabled = totalQuantity === 0;
+    });
 
     this.updateDiscountBanner(totalQuantity, currentTier);
   }
@@ -207,50 +230,49 @@ class PartyBagBuilder {
   }
 
   updateDiscountBanner(quantity, currentTier) {
-    const bannerEl = this.root.querySelector('[data-discount-banner]');
-    const currentTierEl = this.root.querySelector('[data-current-tier]');
-    const nextTierEl = this.root.querySelector('[data-next-tier]');
-    const fillEl = this.root.querySelector('[data-progress-fill]');
-
     const discountPercent = currentTier ? currentTier.discount : 0;
     const nextTier = this.getNextTier(quantity);
 
-    bannerEl?.classList.toggle('is-saving', discountPercent > 0);
-    bannerEl?.classList.toggle('is-max', discountPercent > 0 && !nextTier);
-
-    if (currentTierEl) {
-      if (quantity === 0) {
-        const first = this.discountTiers[0];
-        currentTierEl.textContent = first
-          ? `Add ${first.minQty} items to save ${first.discount}%`
-          : 'Select items to build your party bag';
-      } else if (discountPercent > 0) {
-        currentTierEl.textContent = `You’re saving ${discountPercent}%!`;
-      } else {
-        currentTierEl.textContent = `${quantity} item${quantity === 1 ? '' : 's'} selected`;
-      }
+    let currentText = 'Select items to build your party bag';
+    if (quantity === 0) {
+      const first = this.discountTiers[0];
+      currentText = first
+        ? `Add ${first.minQty} items to save ${first.discount}%`
+        : 'Select items to build your party bag';
+    } else if (discountPercent > 0) {
+      currentText = `You’re saving ${discountPercent}%!`;
+    } else {
+      currentText = `${quantity} item${quantity === 1 ? '' : 's'} selected`;
     }
 
-    if (nextTierEl) {
-      if (quantity === 0) {
-        nextTierEl.textContent = '';
-      } else if (nextTier) {
+    let nextText = '';
+    if (quantity > 0) {
+      if (nextTier) {
         const needed = nextTier.minQty - quantity;
-        nextTierEl.textContent = `Add ${needed} more to save ${nextTier.discount}%`;
+        nextText = `Add ${needed} more to save ${nextTier.discount}%`;
       } else if (this.discountTiers.length > 0) {
-        nextTierEl.textContent = 'Maximum bulk discount unlocked!';
-      } else {
-        nextTierEl.textContent = '';
+        nextText = 'Maximum bulk discount unlocked!';
       }
     }
 
-    if (fillEl) {
-      const target = nextTier
-        ? nextTier.minQty
-        : (this.discountTiers[this.discountTiers.length - 1]?.minQty || 1);
-      const pct = Math.min(100, Math.round((quantity / target) * 100));
-      fillEl.style.width = `${pct}%`;
-    }
+    const target = nextTier
+      ? nextTier.minQty
+      : (this.discountTiers[this.discountTiers.length - 1]?.minQty || 1);
+    const pct = Math.min(100, Math.round((quantity / target) * 100));
+
+    this.root.querySelectorAll('[data-discount-banner]').forEach((el) => {
+      el.classList.toggle('is-saving', discountPercent > 0);
+      el.classList.toggle('is-max', discountPercent > 0 && !nextTier);
+    });
+    this.root.querySelectorAll('[data-current-tier]').forEach((el) => {
+      el.textContent = currentText;
+    });
+    this.root.querySelectorAll('[data-next-tier]').forEach((el) => {
+      el.textContent = nextText;
+    });
+    this.root.querySelectorAll('[data-progress-fill]').forEach((el) => {
+      el.style.width = `${pct}%`;
+    });
 
     this.root.querySelectorAll('[data-tier-item]').forEach((li) => {
       const minQty = Number(li.dataset.tierItem);
@@ -258,7 +280,7 @@ class PartyBagBuilder {
     });
   }
 
-  async handleAddToCart() {
+  async handleAddToCart(triggerBtn) {
     const items = [];
     for (const productId in this.quantities) {
       const item = this.quantities[productId];
@@ -269,9 +291,9 @@ class PartyBagBuilder {
 
     if (items.length === 0) return;
 
-    const addToCartBtn = this.root.querySelector('[data-add-to-cart]');
-    addToCartBtn?.classList.add('button-loading');
-    if (addToCartBtn) addToCartBtn.disabled = true;
+    const buttons = Array.from(this.root.querySelectorAll('[data-add-to-cart]'));
+    triggerBtn?.classList.add('button-loading');
+    buttons.forEach((b) => { b.disabled = true; });
 
     try {
       const response = await fetch(this.root.dataset.cartUrl, {
@@ -282,18 +304,18 @@ class PartyBagBuilder {
 
       if (!response.ok) throw new Error('Failed to add items to cart');
 
-      addToCartBtn?.classList.remove('button-loading');
-      addToCartBtn?.classList.add('button-added');
+      triggerBtn?.classList.remove('button-loading');
+      triggerBtn?.classList.add('button-added');
       setTimeout(() => {
-        addToCartBtn?.classList.remove('button-added');
-        if (addToCartBtn) addToCartBtn.disabled = false;
+        triggerBtn?.classList.remove('button-added');
+        buttons.forEach((b) => { b.disabled = false; });
       }, 1400);
 
       window.dispatchEvent(new CustomEvent('cart:open'));
     } catch (error) {
       console.error(error);
-      addToCartBtn?.classList.remove('button-loading');
-      if (addToCartBtn) addToCartBtn.disabled = false;
+      triggerBtn?.classList.remove('button-loading');
+      buttons.forEach((b) => { b.disabled = false; });
       this.showMessage('Could not add items to cart. Please try again.', 'error');
     }
   }
