@@ -176,10 +176,12 @@ class PartyBagBuilder {
       });
 
       if (response.ok) {
-        this.showMessage('Items added to cart successfully!', 'success');
-        setTimeout(() => {
-          window.location.href = '/cart';
-        }, 1000);
+        this.showMessage('Items added to cart!', 'success');
+        if (addToCartBtn) {
+          addToCartBtn.disabled = false;
+          addToCartBtn.textContent = this.buttonText;
+        }
+        window.dispatchEvent(new CustomEvent('cart:open'));
       } else {
         throw new Error('Failed to add items to cart');
       }
