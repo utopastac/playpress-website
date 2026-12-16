@@ -1,4 +1,5 @@
 {{ 'awards.css' | asset_url | stylesheet_tag }}
+{{ 'award.css' | asset_url | stylesheet_tag }}
 
 <section is="awards">
   {% assign sorted_awards = metaobjects.award.values | sort: 'date_year' | reverse %}

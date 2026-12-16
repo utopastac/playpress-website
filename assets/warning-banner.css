@@ -9,7 +9,7 @@ section[is="warning-banner"] {
     display: flex;
     max-width: var(--content-max);
     margin: 0 auto;
-    transition: all 0.2s var(--ease-standard);
+    transition: scale 0.2s var(--ease-standard);
 
     &:hover {
       scale: 1.03;

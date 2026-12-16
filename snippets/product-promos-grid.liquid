@@ -1,69 +1,74 @@
 <script src="{{ 'product-sorting.js' | asset_url }}" defer></script>
 {{ 'product-promos.css' | asset_url | stylesheet_tag }}
+{{ 'product-promo.css' | asset_url | stylesheet_tag }}
 
 {%- assign limit_count = product_limit | default: 200 -%}
 
 {%- comment -%} Collect all unique collections, age ranges, and product flags for filtering {%- endcomment -%}
 {%- if show_filtering_options -%}
-  {%- assign excluded_collections_string = excluded_collections | strip -%}
-  {%- assign excluded_collections_list = excluded_collections_string | split: ',' -%}
+  {%- assign excluded_collections_padded = '' -%}
+  {%- if excluded_collections != blank -%}
+    {%- assign raw_excluded = excluded_collections | split: ',' -%}
+    {%- for excluded_handle in raw_excluded -%}
+      {%- assign excluded_handle_trimmed = excluded_handle | strip -%}
+      {%- if excluded_handle_trimmed != '' -%}
+        {%- assign excluded_collections_padded = excluded_collections_padded | append: ',' | append: excluded_handle_trimmed | append: ',' -%}
+      {%- endif -%}
+    {%- endfor -%}
+  {%- endif -%}
+  {%- assign all_collections_padded = ',' -%}
   {%- assign all_collections = '' -%}
+  {%- assign all_age_ranges_padded = ',' -%}
   {%- assign all_age_ranges = '' -%}
   {%- assign has_new_products = false -%}
   {%- assign has_award_products = false -%}
   {%- assign has_travel_sized_products = false -%}
   {%- assign has_pieces_products = false -%}
-  {%- assign min_price = 999999 -%}
-  {%- assign max_price = 0 -%}
   {%- for product in products limit: limit_count -%}
     {%- if product.available -%}
-      {%- for product_collection in product.collections -%}
-        {%- assign should_exclude = false -%}
-        {%- if excluded_collections_string != '' -%}
-          {%- for excluded_handle in excluded_collections_list -%}
-            {%- assign excluded_handle_trimmed = excluded_handle | strip -%}
-            {%- if product_collection.handle == excluded_handle_trimmed -%}
-              {%- assign should_exclude = true -%}
-              {%- break -%}
-            {%- endif -%}
-          {%- endfor -%}
-        {%- endif -%}
-        {%- unless all_collections contains product_collection.handle or should_exclude -%}
+      {%- assign product_handles = product.collections | map: 'handle' -%}
+      {%- for handle in product_handles -%}
+        {%- assign handle_token = ',' | append: handle | append: ',' -%}
+        {%- unless all_collections_padded contains handle_token or excluded_collections_padded contains handle_token -%}
+          {%- assign all_collections_padded = all_collections_padded | append: handle | append: ',' -%}
           {%- if all_collections == '' -%}
-            {%- assign all_collections = product_collection.handle -%}
+            {%- assign all_collections = handle -%}
           {%- else -%}
-            {%- assign all_collections = all_collections | append: ',' | append: product_collection.handle -%}
+            {%- assign all_collections = all_collections | append: ',' | append: handle -%}
           {%- endif -%}
         {%- endunless -%}
       {%- endfor -%}
-      {%- if product.metafields.product.is_new == true -%}
-        {%- assign has_new_products = true -%}
-      {%- endif -%}
-      {%- if product.metafields.custom.award.value != blank and product.metafields.custom.award.value.award_status != blank -%}
-        {%- assign has_award_products = true -%}
-      {%- endif -%}
-      {%- if product.tags contains 'mini' -%}
-        {%- assign has_travel_sized_products = true -%}
-      {%- endif -%}
-      {%- if product.metafields.product.pieces != blank -%}
-        {%- assign has_pieces_products = true -%}
-      {%- endif -%}
+      {%- unless has_new_products -%}
+        {%- if product.metafields.product.is_new == true -%}
+          {%- assign has_new_products = true -%}
+        {%- endif -%}
+      {%- endunless -%}
+      {%- unless has_award_products -%}
+        {%- if product.metafields.custom.award.value != blank and product.metafields.custom.award.value.award_status != blank -%}
+          {%- assign has_award_products = true -%}
+        {%- endif -%}
+      {%- endunless -%}
+      {%- unless has_travel_sized_products -%}
+        {%- if product.tags contains 'mini' -%}
+          {%- assign has_travel_sized_products = true -%}
+        {%- endif -%}
+      {%- endunless -%}
+      {%- unless has_pieces_products -%}
+        {%- if product.metafields.product.pieces != blank -%}
+          {%- assign has_pieces_products = true -%}
+        {%- endif -%}
+      {%- endunless -%}
       {%- if product.metafields.product.age_range != blank -%}
         {%- assign age_range = product.metafields.product.age_range | strip -%}
-        {%- unless all_age_ranges contains age_range -%}
+        {%- assign age_token = ',' | append: age_range | append: ',' -%}
+        {%- unless all_age_ranges_padded contains age_token -%}
+          {%- assign all_age_ranges_padded = all_age_ranges_padded | append: age_range | append: ',' -%}
           {%- if all_age_ranges == '' -%}
             {%- assign all_age_ranges = age_range -%}
           {%- else -%}
             {%- assign all_age_ranges = all_age_ranges | append: ',' | append: age_range -%}
           {%- endif -%}
         {%- endunless -%}
-      {%- endif -%}
-      {%- assign product_price_num = product.price | money_without_currency | remove: ',' | times: 1 -%}
-      {%- if product_price_num < min_price -%}
-        {%- assign min_price = product_price_num -%}
-      {%- endif -%}
-      {%- if product_price_num > max_price -%}
-        {%- assign max_price = product_price_num -%}
       {%- endif -%}
     {%- endif -%}
   {%- endfor -%}

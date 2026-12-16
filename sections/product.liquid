@@ -88,23 +88,31 @@
             </p>
             {%- assign free_delivery_threshold = settings.free_uk_delivery_threshold | default: 10 -%}
             {%- assign free_delivery_threshold_cents = free_delivery_threshold | times: 100 -%}
-            {%- if product.price < free_delivery_threshold_cents -%}
-              {%- assign remaining_with_this = free_delivery_threshold_cents | minus: product.price -%}
+            {%- if cart.item_count > 0 and cart.total_price < free_delivery_threshold_cents -%}
+              {%- assign remaining_for_free = free_delivery_threshold_cents | minus: cart.total_price -%}
+              {%- assign cart_product_ids = cart.items | map: 'product_id' -%}
               {%- assign nudge_product = blank -%}
               {%- assign nudge_fit_price = blank -%}
               {%- assign mini_sets = collections['mini-sets'] -%}
               {%- if mini_sets != blank -%}
                 {%- for candidate in mini_sets.products -%}
-                  {%- if candidate.available and candidate.id != product.id and candidate.price >= remaining_with_this -%}
-                    {%- if nudge_fit_price == blank or candidate.price < nudge_fit_price -%}
-                      {%- assign nudge_product = candidate -%}
-                      {%- assign nudge_fit_price = candidate.price -%}
+                  {%- unless cart_product_ids contains candidate.id -%}
+                    {%- if candidate.available and candidate.id != product.id and candidate.price >= remaining_for_free -%}
+                      {%- if nudge_fit_price == blank or candidate.price < nudge_fit_price -%}
+                        {%- assign nudge_product = candidate -%}
+                        {%- assign nudge_fit_price = candidate.price -%}
+                      {%- endif -%}
                     {%- endif -%}
-                  {%- endif -%}
+                  {%- endunless -%}
                 {%- endfor -%}
               {%- endif -%}
               {%- if nudge_product != blank -%}
-                <div class="product-unlock-nudge product-item" data-id="{{ nudge_product.variants.first.id }}">
+                <div
+                  class="product-unlock-nudge product-item"
+                  data-id="{{ nudge_product.variants.first.id }}"
+                  data-nudge-price="{{ nudge_product.price }}"
+                  data-free-threshold="{{ free_delivery_threshold_cents }}"
+                >
                   <a class="product-unlock-nudge__image" href="{{ nudge_product.url }}">
                     <img
                       src="{{ nudge_product.featured_image | default: nudge_product.featured_media | image_url: width: 180 }}"

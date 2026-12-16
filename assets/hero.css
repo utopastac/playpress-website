@@ -26,7 +26,7 @@ section[is="hero"] {
     position: relative;
     overflow: hidden;
     border-radius: var(--radius-m);
-    transition: all var(--duration-normal);
+    transition: scale var(--duration-normal), transform var(--duration-normal);
     transition-timing-function: var(--ease-spring);
 
     &.large h1 {
@@ -49,7 +49,7 @@ section[is="hero"] {
 
     & img {
       position: relative;
-      transition: all 0.4s;
+      transition: scale 0.4s, transform 0.4s;
       transition-timing-function: var(--ease-spring);
       border-radius: var(--radius-m);
     }
@@ -82,7 +82,7 @@ section[is="hero"] {
     align-self: flex-end;
     position: relative;
     padding: var(--space-3);
-    transition: all 0.55s;
+    transition: scale 0.55s, transform 0.55s;
     transition-timing-function: var(--ease-spring);
     background: var(--color-white);
     border-radius: var(--radius-s);

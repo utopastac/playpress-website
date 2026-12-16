@@ -19,7 +19,7 @@ section[is="split-hero"] {
   & div[is="sub-promo"] {
     border-radius: var(--radius-s);
     flex: 1;
-    transition: all var(--duration-normal);
+    transition: scale var(--duration-normal), transform var(--duration-normal);
     transition-timing-function: var(--ease-spring);
 
     &:hover {
@@ -70,7 +70,7 @@ section[is="split-hero"] {
     box-shadow: var(--shadow-inset-surface);
     position: relative;
     z-index: var(--z-base);
-    transition: all var(--duration-normal);
+    transition: scale var(--duration-normal), transform var(--duration-normal);
     transition-timing-function: var(--ease-spring);
 
     & > div:first-child {
@@ -96,7 +96,7 @@ section[is="split-hero"] {
     flex-shrink: 0;
     position: relative;
     z-index: var(--z-navigation);
-    transition: all var(--duration-normal);
+    transition: scale var(--duration-normal), transform var(--duration-normal);
     transition-timing-function: var(--ease-spring);
 
     @media (width >= 770px) {

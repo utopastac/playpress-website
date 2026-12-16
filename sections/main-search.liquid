@@ -1,5 +1,6 @@
 {{ 'main-search.css' | asset_url | stylesheet_tag }}
 {{ 'shop.css' | asset_url | stylesheet_tag }}
+{{ 'product-promo.css' | asset_url | stylesheet_tag }}
 
 <div is="search-page">
   {%- if search.performed -%}
@@ -14,7 +15,6 @@
       {%- endcapture -%}
     {%- endif -%}
 
-    {{ 'section-header.css' | asset_url | stylesheet_tag }}
     <header is="section-header" class="large center">
       <div>
         <h2 class="heading-m">{{ search_heading }}</h2>

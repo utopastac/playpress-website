@@ -32,7 +32,7 @@ div[is="reviews"] article[is="review"] {
   height: 17.2rem;
   border: 1px solid var(--color-blue-100);
   border-radius: var(--radius-xs);
-  transition: all 0.2s var(--ease-standard);
+  transition: scale 0.2s var(--ease-standard), transform 0.2s var(--ease-standard);
 
   &:hover {
     scale: 1.07;

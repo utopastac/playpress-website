@@ -41,21 +41,51 @@
   --christmas-snowman: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='96' viewBox='0 0 80 96'%3E%3Cpath d='M30 27L22 10M26 18L18 16M24 14L27 9M50 27L58 10M54 18L62 16M56 14L53 9' stroke='%235c3a21' stroke-width='2.8' stroke-linecap='round'/%3E%3Cellipse cx='24' cy='32' rx='6' ry='3.5' transform='rotate(-25 24 32)' fill='%238b5a3c'/%3E%3Cellipse cx='56' cy='32' rx='6' ry='3.5' transform='rotate(25 56 32)' fill='%238b5a3c'/%3E%3Cellipse cx='40' cy='70' rx='18' ry='20' fill='%238b5a3c'/%3E%3Cellipse cx='40' cy='72' rx='10' ry='13' fill='%23d4a373'/%3E%3Ccircle cx='40' cy='41' r='15' fill='%238b5a3c'/%3E%3Cellipse cx='40' cy='46' rx='10' ry='7.5' fill='%23d4a373'/%3E%3Ccircle cx='34' cy='37' r='2' fill='%230a122a'/%3E%3Ccircle cx='46' cy='37' r='2' fill='%230a122a'/%3E%3Ccircle cx='40' cy='44' r='4' fill='%23b8233e'/%3E%3Crect x='27' y='52' width='26' height='5' rx='2.5' fill='%23b8233e'/%3E%3Ccircle cx='40' cy='58' r='3.5' fill='%23fab638'/%3E%3C/svg%3E");
 }
 
-@keyframes christmas-snowfall {
-  0% {
-    background-position: 0 0, 0 0;
+@keyframes christmas-snow-drift-a {
+  from {
+    transform: translate3d(0, 0, 0);
   }
-  100% {
-    background-position: 24px 120px, -18px 90px;
+  to {
+    transform: translate3d(211px, 211px, 0);
   }
 }
 
-@keyframes christmas-snowfall-footer {
-  0% {
-    background-position: 0 0, 0 0, 0 0;
+@keyframes christmas-snow-drift-b {
+  from {
+    transform: translate3d(0, 0, 0);
   }
-  100% {
-    background-position: 41px 211px, -29px 173px, 19px 137px;
+  to {
+    transform: translate3d(-120px, 120px, 0);
+  }
+}
+
+.christmas-snow {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 1;
+
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    background-repeat: repeat;
+    will-change: transform;
+  }
+
+  &::before {
+    inset: -211px 0 0 -211px;
+    background-image: var(--christmas-snow-tile-wide);
+    background-size: 211px 211px;
+    animation: christmas-snow-drift-a 24s linear infinite;
+  }
+
+  &::after {
+    inset: -120px -120px 0 0;
+    background-image: var(--christmas-snow-tile);
+    background-size: 120px 120px;
+    animation: christmas-snow-drift-b 16s linear infinite;
   }
 }
 
@@ -89,20 +119,8 @@ header[is="header"].christmas {
     }
   }
 
-  &::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    z-index: 1;
+  & > .christmas-snow {
     opacity: 0.65;
-    background-image:
-      var(--christmas-snow-tile-wide),
-      var(--christmas-snow-tile),
-      var(--christmas-snow-tile-fine);
-    background-size: 211px 211px, 173px 173px, 137px 137px;
-    background-repeat: repeat;
-    animation: christmas-snowfall-footer 20s linear infinite;
   }
 
   &::after {
@@ -435,20 +453,8 @@ body.christmas-mode footer[is="footer"] {
     z-index: 3;
   }
 
-  &::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    z-index: 1;
+  & > .christmas-snow {
     opacity: 0.35;
-    background-image:
-      var(--christmas-snow-tile-wide),
-      var(--christmas-snow-tile),
-      var(--christmas-snow-tile-fine);
-    background-size: 211px 211px, 173px 173px, 137px 137px;
-    background-repeat: repeat;
-    animation: christmas-snowfall-footer 22s linear infinite;
   }
 
   &::after {
@@ -486,8 +492,9 @@ body.christmas-mode footer[is="footer"] {
 /* ─── Reduced motion ──────────────────────────────────────────────── */
 
 @media (prefers-reduced-motion: reduce) {
-  header[is="header"].christmas::before,
-  body.christmas-mode footer[is="footer"]::before {
+  .christmas-snow::before,
+  .christmas-snow::after {
     animation: none;
+    will-change: auto;
   }
 }

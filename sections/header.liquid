@@ -2,6 +2,7 @@
 {{ 'nav.css' | asset_url | stylesheet_tag }}
 
 <header is="header" role="banner"{% if settings.enable_christmas_mode %} class="christmas"{% endif %}>
+  {%- if settings.enable_christmas_mode -%}<span class="christmas-snow" aria-hidden="true"></span>{%- endif -%}
   <a href="{{ routes.root_url }}" aria-label="Playpress">
     <img 
       src="{{ 'logo-no-r.svg' | asset_url }}"

@@ -1,6 +1,7 @@
 <script src="{{ 'cart-ajax.js' | asset_url }}" defer></script>
 {{ 'cart.css' | asset_url | stylesheet_tag }}
 {{ 'cart-item.css' | asset_url | stylesheet_tag }}
+{{ 'product-promo.css' | asset_url | stylesheet_tag }}
 
 {%- assign free_delivery_threshold = settings.free_uk_delivery_threshold | default: 10 -%}
 {%- assign free_delivery_threshold_cents = free_delivery_threshold | times: 100 -%}

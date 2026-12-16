@@ -3,7 +3,7 @@ a[is="page-feature"] {
   border-radius: var(--radius-m);
   box-shadow: var(--shadow-inset-surface);
   overflow: hidden;
-  transition: all var(--duration-slow);
+  transition: scale var(--duration-slow);
 
   & h3[is="label"] {
     margin-bottom: var(--space-0-5);
@@ -60,7 +60,7 @@ a[is="page-feature"] {
 
     & div[is="content"] {
       padding: var(--space-3);
-      transition: all var(--duration-slow);
+      transition: scale var(--duration-slow);
     }
 
     @media (width >= 770px) {

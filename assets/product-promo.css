@@ -7,7 +7,7 @@
   position: relative;
 
   & .image {
-    transition: all var(--duration-normal) var(--ease-standard);
+    transition: scale var(--duration-normal) var(--ease-standard);
     aspect-ratio: 3 / 2;
     overflow: hidden;
     position: relative;

@@ -282,5 +282,14 @@ window.addEventListener('load', () => {
     const countEl = document.querySelector('#header-cart-item-count');
     if (totalEl) { totalEl.textContent = window.formatMoney(cart.total_price, format); }
     if (countEl) { countEl.textContent = cart.item_count; }
+
+    const nudgeEl = document.querySelector('.product-unlock-nudge');
+    if (nudgeEl) {
+      const total = cart.total_price ?? 0;
+      const threshold = Number(nudgeEl.dataset.freeThreshold) || postageThresholdCents;
+      const nudgePrice = Number(nudgeEl.dataset.nudgePrice) || 0;
+      const shouldShow = (cart.item_count ?? 0) > 0 && total < threshold && (total + nudgePrice) >= threshold;
+      nudgeEl.hidden = !shouldShow;
+    }
   }
 });

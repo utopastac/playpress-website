@@ -458,7 +458,7 @@ button[type="submit"],
     margin-inline-start: var(--space-1);
     width: var(--space-2-5);
     height: var(--space-2-5);
-    transition: all var(--duration-normal);
+    transition: transform var(--duration-normal);
     transition-timing-function: var(--ease-bounce);
   }
 
@@ -475,13 +475,33 @@ button[type="submit"],
   }
 }
 
-.button-loading::after {
+@keyframes button-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.button-loading::before {
   content: "";
   display: block;
   position: absolute;
   inset: 0;
-  background: var(--color-blue-1000) url(loading-b.gif) no-repeat center center;
-  background-size: 24px 24px;
+  background: var(--color-blue-1000);
+}
+
+.button-loading::after {
+  content: "";
+  display: block;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 2rem;
+  height: 2rem;
+  margin: -1rem 0 0 -1rem;
+  border: 2.5px solid rgb(255 255 255 / 0.3);
+  border-top-color: var(--color-white);
+  border-radius: 50%;
+  animation: button-spin 0.7s linear infinite;
 }
 
 .button-added::after {
@@ -871,4 +891,60 @@ a[is="skip"] {
 .page-features {
   content-visibility: auto;
   contain-intrinsic-size: auto 500px;
+}
+
+/* ─── Gap & Section Header (consolidated to avoid duplicate <link>s) ─ */
+
+div[is="gap"] {
+  height: var(--space-8);
+
+  &.extra-small { height: var(--space-3); }
+  &.small       { height: var(--space-5); }
+  &.medium      { height: var(--space-8); }
+  &.large       { height: var(--space-12); }
+
+  @media (width >= 770px) {
+    height: var(--space-12);
+
+    &.extra-small { height: var(--space-4); }
+    &.small       { height: var(--space-8); }
+    &.medium      { height: var(--space-12); }
+    &.large       { height: var(--space-18); }
+  }
+}
+
+header[is="section-header"] {
+  max-width: var(--content-max);
+  margin: 0 auto;
+
+  & > div {
+    padding-block-end: var(--space-4);
+    max-width: 60rem;
+  }
+
+  & p {
+    font-size: var(--text-body-2);
+    font-weight: var(--weight-regular);
+    line-height: var(--leading-body);
+    margin-top: var(--space-1);
+  }
+
+  &.large h2 {
+    font-size: var(--text-heading-1);
+    margin-bottom: var(--space-2);
+  }
+
+  &.center {
+    & > div {
+      margin: 0 auto;
+      padding-block-end: var(--space-5);
+    }
+
+    & h2,
+    & h3,
+    & p {
+      text-align: center;
+      margin-inline: auto;
+    }
+  }
 }

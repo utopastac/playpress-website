@@ -1,6 +1,7 @@
 {{ 'footer.css' | asset_url | stylesheet_tag }}
 
 <footer is="footer" role="contentinfo">
+  {%- if settings.enable_christmas_mode -%}<span class="christmas-snow" aria-hidden="true"></span>{%- endif -%}
   <div>
     <div is="playpress-pete">
       <img 

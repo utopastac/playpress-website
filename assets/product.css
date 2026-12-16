@@ -358,6 +358,10 @@ div[is="product"] {
   & .product-unlock-nudge {
     display: flex;
     align-items: stretch;
+
+    &[hidden] {
+      display: none;
+    }
     gap: var(--space-1-5);
     height: 6.4rem;
     margin: 0 0 var(--space-2);

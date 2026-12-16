@@ -8,7 +8,7 @@
   width: 60%;
   border-radius: var(--radius-s);
   overflow: hidden;
-  transition: all var(--duration-fast);
+  transition: scale var(--duration-fast), transform var(--duration-fast);
   transition-timing-function: var(--ease-spring);
 
   & .image {

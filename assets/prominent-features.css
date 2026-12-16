@@ -5,7 +5,7 @@ article[is="prominent-feature"] {
     cursor: pointer;
 
     & img {
-      transition: all var(--duration-normal) var(--ease-standard);
+      transition: transform var(--duration-normal) var(--ease-standard);
     }
 
     &:hover img {
