@@ -7,7 +7,9 @@ document.addEventListener('DOMContentLoaded', () => {
 function initMiniBundleBuilder(root) {
   const bundleSize = Math.max(2, Number(root.dataset.bundleSize) || 3);
   const discountPercent = Math.min(100, Math.max(0, Number(root.dataset.discountPercent) || 50));
+  const cartUrl = root.dataset.cartUrl || '/cart.js';
   const cartAddUrl = root.dataset.cartAddUrl || '/cart/add.js';
+  const cartChangeUrl = root.dataset.cartChangeUrl || '/cart/change.js';
 
   function ordinal(n) {
     const mod100 = n % 100;
@@ -28,6 +30,11 @@ function initMiniBundleBuilder(root) {
   const submitBtn = root.querySelector('[data-bundle-submit]');
   const cards = Array.from(root.querySelectorAll('[data-bundle-card]'));
 
+  const cardByVariant = new Map();
+  cards.forEach((card) => {
+    cardByVariant.set(Number(card.dataset.variantId), card);
+  });
+
   let productDataMap = {};
   try {
     const rawProducts = root.querySelector('[data-bundle-products]')?.textContent;
@@ -47,8 +54,15 @@ function initMiniBundleBuilder(root) {
   const qvLink = root.querySelector('[data-qv-link]');
   let activeQvCard = null;
 
-  // Ordered array of selected items (length <= bundleSize)
-  const selected = [];
+  let latestCart = { items: [], total_discount: 0, item_count: 0 };
+  let mutationQueue = Promise.resolve();
+  let syncingFromSelf = false;
+
+  function enqueue(task) {
+    const next = mutationQueue.then(task, task);
+    mutationQueue = next.catch(() => {});
+    return next;
+  }
 
   function formatMoney(cents) {
     const format = document.querySelector('[data-money-format]')?.getAttribute('data-money-format') ?? '£{{amount}}';
@@ -58,86 +72,128 @@ function initMiniBundleBuilder(root) {
     return `£${(cents / 100).toFixed(2)}`;
   }
 
-  function countForVariant(variantId) {
-    return selected.filter((item) => item.variantId === variantId).length;
-  }
+  function getQualifyingItems(cart) {
+    const counts = new Map();
+    const expanded = [];
 
-  function addItem(card) {
-    if (selected.length >= bundleSize) return;
-    selected.push({
-      variantId: Number(card.dataset.variantId),
-      title: card.dataset.title,
-      price: Number(card.dataset.price) || 0,
-      image: card.dataset.image,
+    (cart.items ?? []).forEach((item) => {
+      const variantId = Number(item.variant_id);
+      const card = cardByVariant.get(variantId);
+      if (!card) return;
+
+      counts.set(variantId, (counts.get(variantId) || 0) + item.quantity);
+      for (let i = 0; i < item.quantity; i += 1) {
+        expanded.push({
+          variantId,
+          title: card.dataset.title || item.product_title || '',
+          price: Number(card.dataset.price) || item.original_price || 0,
+          image: card.dataset.image || item.image || '',
+        });
+      }
     });
-    render();
+
+    return { counts, expanded };
   }
 
-  function removeOneVariant(variantId) {
-    const idx = selected.findLastIndex((item) => item.variantId === variantId);
-    if (idx !== -1) {
-      selected.splice(idx, 1);
-      render();
+  function renderFromCart(cart) {
+    latestCart = cart || { items: [], total_discount: 0, item_count: 0 };
+    const { counts, expanded } = getQualifyingItems(latestCart);
+    const totalCount = expanded.length;
+    const completedBundles = Math.floor(totalCount / bundleSize);
+    const remainder = totalCount % bundleSize;
+    const isUnlocked = completedBundles >= 1;
+
+    let savings = latestCart.total_discount ?? 0;
+    if (isUnlocked && savings <= 0) {
+      const sortedPrices = expanded.map((i) => i.price).sort((a, b) => a - b);
+      savings = sortedPrices
+        .slice(0, completedBundles)
+        .reduce((sum, p) => sum + Math.round(p * (discountPercent / 100)), 0);
     }
-  }
 
-  function removeSlot(index) {
-    if (index >= 0 && index < selected.length) {
-      selected.splice(index, 1);
-      render();
-    }
-  }
-
-  function render() {
-    const isFull = selected.length >= bundleSize;
-    const remaining = bundleSize - selected.length;
-    const regularTotal = selected.reduce((sum, item) => sum + item.price, 0);
-    const cheapestPrice = selected.length > 0
-      ? Math.min(...selected.map((item) => item.price))
-      : 0;
-    const savings = isFull ? Math.round(cheapestPrice * (discountPercent / 100)) : 0;
-    const bundleTotal = regularTotal - savings;
-
-    barEl?.classList.toggle('is-ready', isFull);
+    barEl?.classList.toggle('is-ready', isUnlocked);
     if (submitBtn) {
-      submitBtn.disabled = !isFull;
+      submitBtn.disabled = totalCount === 0;
     }
 
     if (messageEl) {
-      if (isFull) {
-        messageEl.textContent = savings > 0
-          ? `Bundle ready! ${formatMoney(bundleTotal)} (save ${formatMoney(savings)})`
-          : `Bundle ready! ${formatMoney(bundleTotal)}`;
-      } else if (selected.length === 0) {
+      if (totalCount === 0) {
         messageEl.textContent = `Pick ${bundleSize} sets — get the ${ordinal(bundleSize)} ${discountLabel}`;
+      } else if (completedBundles === 0) {
+        messageEl.textContent = `Pick ${bundleSize - remainder} more to get your ${ordinal(bundleSize)} ${discountLabel}`;
       } else {
-        messageEl.textContent = `Pick ${remaining} more to get your ${ordinal(bundleSize)} ${discountLabel}`;
+        messageEl.textContent = savings > 0
+          ? `Saving ${formatMoney(savings)} (${totalCount} in cart)`
+          : `${totalCount} in cart`;
       }
     }
 
     if (slotsContainer) {
-      const slotEls = slotsContainer.querySelectorAll('.mini-bundle__slot');
-      slotEls.forEach((slotEl, i) => {
-        const item = selected[i];
-        slotEl.classList.toggle('is-filled', Boolean(item));
+      const parts = [];
+
+      // Render each completed bundle of `bundleSize` as a fanned/stacked deck
+      for (let b = 0; b < completedBundles; b += 1) {
+        const bundleItems = expanded.slice(b * bundleSize, (b + 1) * bundleSize);
+        const cardsHtml = bundleItems
+          .map(
+            (item, idx) => `
+              <img
+                class="mini-bundle__stack-card"
+                style="--stack-i: ${idx};"
+                src="${item.image}"
+                alt="${item.title.replace(/"/g, '&quot;')}"
+                width="80"
+                height="80"
+              />
+            `,
+          )
+          .join('');
+        parts.push(`
+          <button
+            type="button"
+            class="mini-bundle__stack"
+            data-open-cart
+            aria-label="Completed bundle ${b + 1} of ${bundleSize} sets — view in cart"
+            title="View bundle in cart"
+          >
+            <span class="mini-bundle__stack-fan">${cardsHtml}</span>
+            <span class="mini-bundle__stack-check" aria-hidden="true"><span class="icon check"></span></span>
+          </button>
+        `);
+      }
+
+      // Always show the next set of slots after any completed stacks
+      if (completedBundles > 0) {
+        parts.push('<span class="mini-bundle__slots-divider" aria-hidden="true"></span>');
+      }
+      const activeItems = remainder > 0 ? expanded.slice(totalCount - remainder, totalCount) : [];
+      for (let i = 0; i < bundleSize; i += 1) {
+        const item = activeItems[i];
         if (item) {
-          slotEl.innerHTML = `
-            <img src="${item.image}" alt="${item.title.replace(/"/g, '&quot;')}" width="80" height="80" />
-            <button type="button" class="mini-bundle__slot-remove" data-remove-slot="${i}" aria-label="Remove ${item.title.replace(/"/g, '&quot;')}"><span class="icon close" aria-hidden="true"></span></button>
-          `;
+          parts.push(`
+            <div class="mini-bundle__slot is-filled" data-slot-index="${i}">
+              <img src="${item.image}" alt="${item.title.replace(/"/g, '&quot;')}" width="80" height="80" />
+              <button type="button" class="mini-bundle__slot-remove" data-remove-variant="${item.variantId}" aria-label="Remove one ${item.title.replace(/"/g, '&quot;')}"><span class="icon close" aria-hidden="true"></span></button>
+            </div>
+          `);
         } else {
-          slotEl.innerHTML = `<span class="mini-bundle__slot-empty" aria-hidden="true">${i + 1}</span>`;
+          parts.push(`
+            <div class="mini-bundle__slot" data-slot-index="${i}">
+              <span class="mini-bundle__slot-empty" aria-hidden="true">${i + 1}</span>
+            </div>
+          `);
         }
-      });
+      }
+
+      slotsContainer.innerHTML = parts.join('');
     }
 
     cards.forEach((card) => {
       const variantId = Number(card.dataset.variantId);
-      const qty = countForVariant(variantId);
+      const qty = counts.get(variantId) || 0;
       const addBtn = card.querySelector('[data-bundle-add]');
       const stepper = card.querySelector('[data-bundle-stepper]');
       const qtyEl = card.querySelector('[data-card-qty]');
-      const incBtn = card.querySelector('[data-bundle-inc]');
       const badgeEl = card.querySelector('[data-card-badge]');
 
       card.classList.toggle('is-selected', qty > 0);
@@ -147,7 +203,6 @@ function initMiniBundleBuilder(root) {
       }
       if (addBtn) {
         addBtn.hidden = qty > 0;
-        addBtn.disabled = isFull;
       }
       if (stepper) {
         stepper.hidden = qty === 0;
@@ -155,17 +210,79 @@ function initMiniBundleBuilder(root) {
       if (qtyEl) {
         qtyEl.textContent = String(qty);
       }
-      if (incBtn) {
-        incBtn.disabled = isFull;
+    });
+  }
+
+  function addVariantToCart(variantId, triggerCard) {
+    const prevCount = getQualifyingItems(latestCart).expanded.length;
+    triggerCard?.classList.add('is-busy');
+
+    enqueue(async () => {
+      try {
+        const addRes = await fetch(cartAddUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({ items: [{ id: Number(variantId), quantity: 1 }] }),
+        });
+        if (!addRes.ok) throw new Error('Cart add failed');
+
+        const cartRes = await fetch(cartUrl, { headers: { Accept: 'application/json' } });
+        if (!cartRes.ok) throw new Error('Cart fetch failed');
+        const cart = await cartRes.json();
+
+        renderFromCart(cart);
+        const nextCount = getQualifyingItems(cart).expanded.length;
+
+        syncingFromSelf = true;
+        window.dispatchEvent(new CustomEvent('cart:sync', { detail: cart }));
+        syncingFromSelf = false;
+
+        // Open the cart drawer automatically each time the user completes a bundle (3, 6, 9...)
+        if (Math.floor(nextCount / bundleSize) > Math.floor(prevCount / bundleSize)) {
+          window.dispatchEvent(new CustomEvent('cart:open'));
+        }
+      } catch (err) {
+        console.error(err);
+      } finally {
+        triggerCard?.classList.remove('is-busy');
+      }
+    });
+  }
+
+  function removeOneVariantFromCart(variantId, triggerCard) {
+    triggerCard?.classList.add('is-busy');
+
+    enqueue(async () => {
+      try {
+        // Always look up the live line item key from the latest cart state
+        const line = (latestCart.items ?? []).find((i) => Number(i.variant_id) === Number(variantId));
+        if (!line) return;
+
+        const changeRes = await fetch(cartChangeUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({ id: line.key, quantity: Math.max(0, line.quantity - 1) }),
+        });
+        if (!changeRes.ok) throw new Error('Cart change failed');
+        const cart = await changeRes.json();
+
+        renderFromCart(cart);
+        syncingFromSelf = true;
+        window.dispatchEvent(new CustomEvent('cart:sync', { detail: cart }));
+        syncingFromSelf = false;
+      } catch (err) {
+        console.error(err);
+      } finally {
+        triggerCard?.classList.remove('is-busy');
       }
     });
   }
 
   cards.forEach((card) => {
     const variantId = Number(card.dataset.variantId);
-    card.querySelector('[data-bundle-add]')?.addEventListener('click', () => addItem(card));
-    card.querySelector('[data-bundle-inc]')?.addEventListener('click', () => addItem(card));
-    card.querySelector('[data-bundle-dec]')?.addEventListener('click', () => removeOneVariant(variantId));
+    card.querySelector('[data-bundle-add]')?.addEventListener('click', () => addVariantToCart(variantId, card));
+    card.querySelector('[data-bundle-inc]')?.addEventListener('click', () => addVariantToCart(variantId, card));
+    card.querySelector('[data-bundle-dec]')?.addEventListener('click', () => removeOneVariantFromCart(variantId, card));
 
     const img2 = card.querySelector('img.image-2');
     if (img2) {
@@ -188,7 +305,6 @@ function initMiniBundleBuilder(root) {
 
   function openQuickView(card, data) {
     activeQvCard = card;
-    const isFull = selected.length >= bundleSize;
 
     if (qvTitle) qvTitle.textContent = data.title || '';
     if (qvPrice) qvPrice.textContent = formatMoney(data.price || 0);
@@ -214,7 +330,7 @@ function initMiniBundleBuilder(root) {
           .map(
             (img, idx) => `
               <button type="button" class="mini-bundle__qv-thumb${idx === 0 ? ' is-active' : ''}" data-qv-thumb="${idx}" aria-label="View photo ${idx + 1}">
-                <img src="${img.thumb}" alt="" width="120" height="80" loading="lazy" />
+                <img src="${img.thumb}" alt="" width="160" height="106" loading="lazy" />
               </button>
             `,
           )
@@ -225,10 +341,8 @@ function initMiniBundleBuilder(root) {
     }
 
     if (qvAddBtn) {
-      qvAddBtn.disabled = isFull;
-      qvAddBtn.textContent = isFull
-        ? `Bundle full (${bundleSize}/${bundleSize})`
-        : 'Add to bundle';
+      qvAddBtn.disabled = false;
+      qvAddBtn.textContent = 'Add to cart';
     }
 
     qvModal.classList.add('is-open');
@@ -263,8 +377,9 @@ function initMiniBundleBuilder(root) {
   });
 
   qvAddBtn?.addEventListener('click', () => {
-    if (!activeQvCard || selected.length >= bundleSize) return;
-    addItem(activeQvCard);
+    if (!activeQvCard) return;
+    const variantId = Number(activeQvCard.dataset.variantId);
+    addVariantToCart(variantId, activeQvCard);
     closeQuickView();
   });
 
@@ -273,47 +388,32 @@ function initMiniBundleBuilder(root) {
   });
 
   slotsContainer?.addEventListener('click', (e) => {
-    const btn = e.target.closest('[data-remove-slot]');
-    if (!btn) return;
-    removeSlot(Number(btn.dataset.removeSlot));
-  });
-
-  submitBtn?.addEventListener('click', async () => {
-    if (selected.length < bundleSize || submitBtn.disabled) return;
-
-    const grouped = new Map();
-    selected.forEach((item) => {
-      grouped.set(item.variantId, (grouped.get(item.variantId) || 0) + 1);
-    });
-    const items = Array.from(grouped.entries()).map(([id, quantity]) => ({ id, quantity }));
-
-    submitBtn.classList.add('button-loading');
-    submitBtn.disabled = true;
-
-    try {
-      const res = await fetch(cartAddUrl, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({ items }),
-      });
-      if (!res.ok) throw new Error('Bundle add failed');
-      await res.json();
-
-      submitBtn.classList.remove('button-loading');
-      submitBtn.classList.add('button-added');
-      setTimeout(() => {
-        submitBtn.classList.remove('button-added');
-      }, 1500);
-
-      selected.length = 0;
-      render();
+    const stackBtn = e.target.closest('[data-open-cart]');
+    if (stackBtn) {
       window.dispatchEvent(new CustomEvent('cart:open'));
-    } catch (err) {
-      console.error(err);
-      submitBtn.classList.remove('button-loading');
-      render();
+      return;
     }
+    const btn = e.target.closest('[data-remove-variant]');
+    if (!btn) return;
+    const variantId = Number(btn.dataset.removeVariant);
+    removeOneVariantFromCart(variantId, cardByVariant.get(variantId));
   });
 
-  render();
+  submitBtn?.addEventListener('click', () => {
+    window.dispatchEvent(new CustomEvent('cart:open'));
+  });
+
+  // Stay in sync if the user edits items inside the slide-out cart drawer
+  window.addEventListener('cart:updated', (e) => {
+    if (syncingFromSelf || !e.detail) return;
+    renderFromCart(e.detail);
+  });
+
+  // Hydrate immediately from the live cart
+  fetch(cartUrl, { headers: { Accept: 'application/json' } })
+    .then((res) => (res.ok ? res.json() : null))
+    .then((cart) => {
+      if (cart) renderFromCart(cart);
+    })
+    .catch((err) => console.error(err));
 }

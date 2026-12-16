@@ -15,12 +15,17 @@
   class="mini-bundle"
   data-bundle-size="{{ bundle_size }}"
   data-discount-percent="{{ discount_percent }}"
+  data-cart-url="{{ routes.cart_url }}.js"
   data-cart-add-url="{{ routes.cart_add_url }}.js"
+  data-cart-change-url="{{ routes.cart_change_url }}.js"
   data-spark="b2c-only"
 >
   <div class="mini-bundle__inner">
     {%- if section.settings.title != blank -%}
       {% render 'section-header', title: section.settings.title, text: section.settings.subtitle, center: true %}
+    {%- endif -%}
+    {%- if section.settings.discount_note != blank -%}
+      <p class="mini-bundle__header-note">{{ section.settings.discount_note }}</p>
     {%- endif -%}
 
     {%- if bundle_collection != blank and bundle_collection.products_count > 0 -%}
@@ -37,9 +42,6 @@
           <p class="mini-bundle__message" data-bundle-message role="status">
             Pick {{ bundle_size }} sets to unlock your discount
           </p>
-          {%- if section.settings.discount_note != blank -%}
-            <p class="mini-bundle__note">{{ section.settings.discount_note }}</p>
-          {%- endif -%}
         </div>
 
         <button
@@ -49,7 +51,7 @@
           data-bundle-submit
           disabled
         >
-          <span data-bundle-cta-label>{{ section.settings.button_text | default: 'Add bundle to cart' }}</span>
+          <span data-bundle-cta-label>{{ section.settings.button_text | default: 'View cart' }}</span>
           <div class="icon arrow-right"></div>
         </button>
       </div>
@@ -110,7 +112,7 @@
                   class="mini-bundle__add"
                   data-bundle-add
                 >
-                  + Add to bundle
+                  + Add to cart
                 </button>
                 <div class="mini-bundle__stepper" data-bundle-stepper hidden>
                   <button type="button" class="mini-bundle__step-btn" data-bundle-dec aria-label="Remove one {{ product.title | escape }}">−</button>
@@ -172,7 +174,7 @@
             <div class="mini-bundle__qv-meta" data-qv-meta hidden></div>
             <div class="mini-bundle__qv-desc prose" data-qv-desc></div>
             <div class="mini-bundle__qv-actions">
-              <button type="button" is="button" class="mini-bundle__qv-add" data-qv-add>Add to bundle</button>
+              <button type="button" is="button" class="mini-bundle__qv-add" data-qv-add>Add to cart</button>
               <a class="mini-bundle__qv-link" data-qv-link href="#">View full product page →</a>
             </div>
           </div>
@@ -225,7 +227,7 @@
       "type": "text",
       "id": "button_text",
       "label": "Button label",
-      "default": "Add bundle to cart"
+      "default": "View cart"
     },
     {
       "type": "text",

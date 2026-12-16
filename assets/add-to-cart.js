@@ -303,6 +303,13 @@ window.addEventListener('load', () => {
     document.body.style.overflow = '';
   }
 
+  window.addEventListener('cart:sync', (e) => {
+    const cart = e.detail;
+    if (!cart) { return; }
+    updateHeaderPrices(cart);
+    renderDrawer(cart);
+  });
+
   window.addEventListener('cart:open', async () => {
     try {
       const cartRes = await fetch(cartUrl, { headers: { Accept: 'application/json' } });
@@ -322,6 +329,7 @@ window.addEventListener('load', () => {
     const countEl = document.querySelector('#header-cart-item-count');
     if (totalEl) { totalEl.textContent = window.formatMoney(cart.total_price, format); }
     if (countEl) { countEl.textContent = cart.item_count; }
+    window.dispatchEvent(new CustomEvent('cart:updated', { detail: cart }));
 
     const nudgeEl = document.querySelector('.product-unlock-nudge');
     if (nudgeEl) {
