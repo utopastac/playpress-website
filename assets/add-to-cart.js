@@ -239,7 +239,7 @@ window.addEventListener('load', () => {
         (sum, item) => sum + (miniIdSet.has(item.product_id) ? item.quantity : 0),
         0,
       );
-      drawerBundleNudgeEl.hidden = !(miniQty > 0 && miniQty % 3 === 2);
+      drawerBundleNudgeEl.hidden = miniQty !== 2;
     }
 
     if (drawerItemsEl && drawerItemTemplate) {

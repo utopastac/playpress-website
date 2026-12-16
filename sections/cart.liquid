@@ -294,7 +294,6 @@
                 {%- endif -%}
               </div>
               {%- if settings.enable_mini_bundle_promo -%}
-                {%- assign mini_bundle_url = settings.mini_bundle_url | default: '/pages/buy-2-mini-sets-get-a-3rd-half-price' -%}
                 {%- assign mini_product_ids = collections['mini-sets'].products | map: 'id' -%}
                 {%- assign cart_mini_qty = 0 -%}
                 {%- for item in cart.items -%}
@@ -302,15 +301,14 @@
                     {%- assign cart_mini_qty = cart_mini_qty | plus: item.quantity -%}
                   {%- endif -%}
                 {%- endfor -%}
-                {%- assign cart_mini_mod = cart_mini_qty | modulo: 3 -%}
                 <div
                   class="cart-bundle-nudge"
                   id="cart-bundle-nudge"
                   data-mini-product-ids="{{ mini_product_ids | join: ',' }}"
-                  {% unless cart_mini_qty > 0 and cart_mini_mod == 2 %}hidden{% endunless %}
+                  {% unless cart_mini_qty == 2 %}hidden{% endunless %}
                 >
                   <p class="cart-bundle-nudge__text">Add 1 more Mini Set to get it <strong>half price</strong>!</p>
-                  <a href="{{ mini_bundle_url }}" class="cart-bundle-nudge__link">Pick one →</a>
+                  <a href="/collections/mini-sets" class="cart-bundle-nudge__link">Pick one →</a>
                 </div>
               {%- endif -%}
             </div>

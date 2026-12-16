@@ -562,7 +562,7 @@ window.addEventListener('load', () => {
       (sum, item) => sum + (miniIds.has(item.product_id) ? item.quantity : 0),
       0,
     );
-    nudgeEl.hidden = !(miniQty > 0 && miniQty % 3 === 2);
+    nudgeEl.hidden = miniQty !== 2;
   }
 
   function updatePostageUi(totalCents, format) {

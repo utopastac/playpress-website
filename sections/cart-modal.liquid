@@ -58,10 +58,9 @@
     </div>
 
     {%- if settings.enable_mini_bundle_promo -%}
-      {%- assign mini_bundle_url = settings.mini_bundle_url | default: '/pages/buy-2-mini-sets-get-a-3rd-half-price' -%}
       <div class="cart-drawer__bundle-nudge" id="cart-drawer-bundle-nudge" hidden>
         <p class="cart-drawer__bundle-nudge-text">Add 1 more Mini Set to get it <strong>half price</strong>!</p>
-        <a href="{{ mini_bundle_url }}" class="cart-drawer__bundle-nudge-link">Pick one →</a>
+        <a href="/collections/mini-sets" class="cart-drawer__bundle-nudge-link">Pick one →</a>
       </div>
     {%- endif -%}
 
