@@ -3,8 +3,11 @@
 
 {%- liquid
   assign party_bag_collection = section.settings.collection
-  assign config_tiers = blank
+  if party_bag_collection == blank
+    assign party_bag_collection = collections['mini-sets']
+  endif
 
+  assign config_tiers = blank
   if shop.metafields.party_bag.config != blank
     assign party_bag_config = shop.metafields.party_bag.config.value
     if party_bag_config.tiers == blank
@@ -52,44 +55,15 @@
 
 <section
   is="party-bag-builder"
-  style="
-    --party-bag-bg: {{ section.settings.background_color }};
-    --party-bag-text: {{ section.settings.text_color }};
-    --party-bag-price: {{ section.settings.price_color }};
-    --party-bag-discount: {{ section.settings.discount_color }};
-    --party-bag-card-bg: {{ section.settings.product_card_bg }};
-    --party-bag-card-border: {{ section.settings.product_card_border }};
-    --party-bag-banner-bg: {{ section.settings.discount_banner_bg }};
-    --party-bag-banner-text: {{ section.settings.discount_banner_text }};
-    --party-bag-summary-bg: {{ section.settings.summary_bg }};
-    --party-bag-summary-border: {{ section.settings.summary_border }};
-    --party-bag-btn-bg: {{ section.settings.button_bg_color }};
-    --party-bag-btn-text: {{ section.settings.button_text_color }};
-    --party-bag-btn-border: {{ section.settings.button_border_color }};
-    --party-bag-btn-hover-bg: {{ section.settings.button_hover_bg }};
-    --party-bag-btn-hover-text: {{ section.settings.button_hover_text }};
-    --party-bag-cta-bg: {{ section.settings.cta_bg_color }};
-    --party-bag-cta-text: {{ section.settings.cta_text_color }};
-    --party-bag-cta-hover-bg: {{ section.settings.cta_hover_bg }};
-    --party-bag-cta-hover-text: {{ section.settings.cta_hover_text }};
-    --party-bag-radius: {{ section.settings.border_radius }}px;
-    --party-bag-btn-radius: {{ section.settings.button_border_radius }}px;
-    --party-bag-title-size: {{ section.settings.title_size }}px;
-    --party-bag-description-size: {{ section.settings.description_size }}px;
-  "
   data-cart-url="{{ routes.cart_add_url }}.js"
-  data-button-text="{{ section.settings.button_text | escape }}"
+  data-button-text="{{ section.settings.button_text | default: 'Add to cart' | escape }}"
   data-discount-tiers='{{ discount_tiers }}'
+  data-spark="b2c-only"
 >
   <div class="party-bag-builder__container">
-    <div class="party-bag-builder__header">
-      {%- if section.settings.title != blank -%}
-        <h2 class="party-bag-builder__title">{{ section.settings.title }}</h2>
-      {%- endif -%}
-      {%- if section.settings.description != blank -%}
-        <p class="party-bag-builder__description">{{ section.settings.description }}</p>
-      {%- endif -%}
-    </div>
+    {%- if section.settings.title != blank -%}
+      {% render 'section-header', title: section.settings.title, text: section.settings.description, center: true %}
+    {%- endif -%}
 
     {%- if party_bag_collection != blank and party_bag_collection.products_count > 0 -%}
       <div class="party-bag-builder__layout">
@@ -104,19 +78,29 @@
             </thead>
             <tbody>
               {%- for product in party_bag_collection.products -%}
-                {%- if product.available -%}
-                  <tr class="party-bag-builder__product" data-product-card>
+                {%- if product.available and product.selected_or_first_available_variant != blank -%}
+                  {%- assign variant_id = product.selected_or_first_available_variant.id -%}
+                  <tr
+                    class="party-bag-builder__product"
+                    data-product-card
+                    data-variant-id="{{ variant_id }}"
+                    data-product-price="{{ product.price }}"
+                  >
                     <td>
-                      <div class="party-bag-builder__product-cell">
+                      <button
+                        type="button"
+                        class="party-bag-builder__product-cell"
+                        data-qv-open="{{ variant_id }}"
+                      >
                         <div class="party-bag-builder__product-image-wrapper">
                           {%- if product.featured_image -%}
                             <img
-                              src="{{ product.featured_image | image_url: width: 120 }}"
+                              src="{{ product.featured_image | image_url: width: 160 }}"
                               alt="{{ product.featured_image.alt | default: product.title | escape }}"
                               class="party-bag-builder__product-image"
                               loading="lazy"
-                              width="60"
-                              height="60"
+                              width="64"
+                              height="64"
                             >
                           {%- else -%}
                             <div class="party-bag-builder__product-image-placeholder">
@@ -125,7 +109,7 @@
                           {%- endif -%}
                         </div>
                         <span class="party-bag-builder__product-title">{{ product.title }}</span>
-                      </div>
+                      </button>
                     </td>
                     <td class="party-bag-builder__product-price">{{ product.price | money }}</td>
                     <td>
@@ -134,24 +118,20 @@
                           type="button"
                           class="party-bag-builder__quantity-button"
                           data-quantity-decrease
-                          data-product-id="{{ product.selected_or_first_available_variant.id }}"
+                          data-product-id="{{ variant_id }}"
                           data-product-price="{{ product.price }}"
-                          aria-label="Decrease quantity"
+                          aria-label="Decrease quantity of {{ product.title | escape }}"
                           disabled
-                        >
-                          −
-                        </button>
+                        >−</button>
                         <span class="party-bag-builder__quantity-display" data-quantity-display>0</span>
                         <button
                           type="button"
                           class="party-bag-builder__quantity-button"
                           data-quantity-increase
-                          data-product-id="{{ product.selected_or_first_available_variant.id }}"
+                          data-product-id="{{ variant_id }}"
                           data-product-price="{{ product.price }}"
-                          aria-label="Increase quantity"
-                        >
-                          +
-                        </button>
+                          aria-label="Increase quantity of {{ product.title | escape }}"
+                        >+</button>
                       </div>
                     </td>
                   </tr>
@@ -162,43 +142,55 @@
         </div>
 
         <aside class="party-bag-builder__sidebar">
-          <div class="party-bag-builder__checkout" data-spark="b2c-only">
-            <div class="party-bag-builder__info">
-              <div class="party-bag-builder__discount-status" data-discount-banner>
-                <p class="party-bag-builder__discount-current" data-current-tier>
-                  Select items to see your discount
+          <div class="party-bag-builder__card">
+            <div class="party-bag-builder__card-section party-bag-builder__progress" data-discount-banner>
+              <div class="party-bag-builder__progress-top">
+                <span class="icon check party-bag-builder__progress-check" aria-hidden="true"></span>
+                <p class="party-bag-builder__discount-current" data-current-tier role="status">
+                  Select items to build your party bag
                 </p>
-                <p class="party-bag-builder__discount-next" data-next-tier></p>
               </div>
-
-              <p is="product-price" data-total>{{ 0 | money }}</p>
+              <p class="party-bag-builder__discount-next" data-next-tier></p>
+              <div class="party-bag-builder__progress-bar" aria-hidden="true">
+                <div class="party-bag-builder__progress-fill" data-progress-fill style="width: 0%;"></div>
+              </div>
             </div>
 
-            <form class="party-bag-builder__form">
+            <div class="party-bag-builder__card-section">
+              <table class="party-bag-builder__totals">
+                <tbody>
+                  <tr>
+                    <th scope="row">Total items</th>
+                    <td data-total-quantity>0</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Subtotal</th>
+                    <td data-subtotal>{{ 0 | money }}</td>
+                  </tr>
+                  <tr class="is-discount" data-discount-row hidden>
+                    <th scope="row">Discount</th>
+                    <td data-discount-amount>−{{ 0 | money }}</td>
+                  </tr>
+                  <tr class="is-total">
+                    <th scope="row">Estimated total</th>
+                    <td data-total>{{ 0 | money }}</td>
+                  </tr>
+                </tbody>
+              </table>
+
               <button
                 type="button"
-                class="add-to-cart"
+                is="button"
+                class="party-bag-builder__cta"
                 data-add-to-cart
                 disabled
               >
-                {{ section.settings.button_text }}
+                <span>{{ section.settings.button_text | default: 'Add to cart' }}</span>
+                <div class="icon arrow-right"></div>
               </button>
-            </form>
 
-            <dl class="party-bag-builder__summary">
-              <div>
-                <dt>Total items</dt>
-                <dd data-total-quantity>0</dd>
-              </div>
-              <div>
-                <dt>Subtotal</dt>
-                <dd data-subtotal>{{ 0 | money }}</dd>
-              </div>
-              <div data-discount-row hidden>
-                <dt>Discount</dt>
-                <dd class="party-bag-builder__summary-discount" data-discount-amount>−{{ 0 | money }}</dd>
-              </div>
-            </dl>
+              <p class="party-bag-builder__message" data-message role="status" hidden></p>
+            </div>
 
             {%- assign has_tiers = false -%}
             {%- if config_tiers != blank -%}
@@ -220,50 +212,99 @@
             {%- endif -%}
 
             {%- if has_tiers -%}
-              <div is="delivery" id="party-bag-tiers">
-                <header>
-                  <span>Discount tiers</span>
-                  <div class="icon chevron-down" id="party-bag-tiers-icon"></div>
-                </header>
-                <div is="delivery-content">
-                  <table>
-                    {%- if config_tiers != blank -%}
-                      {%- for tier in config_tiers -%}
-                        {%- assign tier_min = tier.minQty | default: tier.min_qty | default: 0 -%}
-                        {%- assign tier_discount = tier.discount | default: 0 -%}
-                        {%- if tier_min > 0 -%}
-                          <tr>
-                            <td>{{ tier_min }}+ items</td>
-                            <td><strong>Save {{ tier_discount }}%</strong></td>
-                          </tr>
-                        {%- endif -%}
-                      {%- endfor -%}
-                    {%- else -%}
-                      {%- for i in (1..4) -%}
-                        {%- assign min_key = 'tier_' | append: i | append: '_min_qty' -%}
-                        {%- assign disc_key = 'tier_' | append: i | append: '_discount' -%}
-                        {%- assign min_qty = section.settings[min_key] -%}
-                        {%- assign discount = section.settings[disc_key] -%}
-                        {%- if min_qty > 0 -%}
-                          <tr>
-                            <td>{{ min_qty }}+ items</td>
-                            <td><strong>Save {{ discount }}%</strong></td>
-                          </tr>
-                        {%- endif -%}
-                      {%- endfor -%}
-                    {%- endif -%}
-                  </table>
-                </div>
+              <div class="party-bag-builder__card-section party-bag-builder__tiers">
+                <p class="party-bag-builder__tiers-heading">Bulk savings</p>
+                <ul class="party-bag-builder__tiers-list">
+                  {%- if config_tiers != blank -%}
+                    {%- for tier in config_tiers -%}
+                      {%- assign tier_min = tier.minQty | default: tier.min_qty | default: 0 -%}
+                      {%- assign tier_discount = tier.discount | default: 0 -%}
+                      {%- if tier_min > 0 -%}
+                        <li data-tier-item="{{ tier_min }}">
+                          <span>{{ tier_min }}+ items</span>
+                          <strong>Save {{ tier_discount }}%</strong>
+                        </li>
+                      {%- endif -%}
+                    {%- endfor -%}
+                  {%- else -%}
+                    {%- for i in (1..4) -%}
+                      {%- assign min_key = 'tier_' | append: i | append: '_min_qty' -%}
+                      {%- assign disc_key = 'tier_' | append: i | append: '_discount' -%}
+                      {%- assign min_qty = section.settings[min_key] -%}
+                      {%- assign discount = section.settings[disc_key] -%}
+                      {%- if min_qty > 0 -%}
+                        <li data-tier-item="{{ min_qty }}">
+                          <span>{{ min_qty }}+ items</span>
+                          <strong>Save {{ discount }}%</strong>
+                        </li>
+                      {%- endif -%}
+                    {%- endfor -%}
+                  {%- endif -%}
+                </ul>
               </div>
             {%- endif -%}
-
-            <div class="party-bag-builder__message" data-message hidden></div>
           </div>
         </aside>
       </div>
+
+      <script type="application/json" data-party-bag-products>
+        {
+          {%- assign first_json = true -%}
+          {%- for product in party_bag_collection.products -%}
+            {%- if product.available and product.selected_or_first_available_variant != blank -%}
+              {%- unless first_json -%},{%- endunless -%}
+              {%- assign first_json = false -%}
+              "{{ product.selected_or_first_available_variant.id }}": {
+                "variantId": {{ product.selected_or_first_available_variant.id }},
+                "title": {{ product.title | json }},
+                "url": {{ product.url | json }},
+                "price": {{ product.price }},
+                "ageRange": {{ product.metafields.product.age_range | strip | json }},
+                "pieces": {{ product.metafields.product.pieces | strip | json }},
+                "description": {{ product.description | json }},
+                "images": [
+                  {%- for media in product.media -%}
+                    {%- unless forloop.first -%},{%- endunless -%}
+                    {
+                      "src": {{ media | image_url: width: 900 | json }},
+                      "thumb": {{ media | image_url: width: 320 | json }},
+                      "alt": {{ media.alt | default: product.title | json }}
+                    }
+                  {%- endfor -%}
+                ]
+              }
+            {%- endif -%}
+          {%- endfor -%}
+        }
+      </script>
+
+      <div class="party-bag-builder__qv" data-qv-modal aria-hidden="true">
+        <div class="party-bag-builder__qv-backdrop" data-qv-close></div>
+        <div class="party-bag-builder__qv-panel" role="dialog" aria-modal="true" aria-labelledby="party-bag-qv-title">
+          <button type="button" class="party-bag-builder__qv-close" data-qv-close aria-label="Close preview">
+            <div class="icon close" aria-hidden="true"></div>
+          </button>
+          <div class="party-bag-builder__qv-gallery">
+            <div class="party-bag-builder__qv-main">
+              <img data-qv-main-img src="" alt="" width="900" height="600" />
+            </div>
+            <div class="party-bag-builder__qv-thumbs" data-qv-thumbs></div>
+          </div>
+          <div class="party-bag-builder__qv-body">
+            <h3 id="party-bag-qv-title" class="party-bag-builder__qv-title" data-qv-title></h3>
+            <p class="party-bag-builder__qv-price" data-qv-price></p>
+            <div class="party-bag-builder__qv-meta" data-qv-meta hidden></div>
+            <div class="party-bag-builder__qv-desc prose" data-qv-desc></div>
+            <div class="party-bag-builder__qv-actions">
+              <button type="button" is="button" class="party-bag-builder__qv-add" data-qv-add>Add 1 to party bag</button>
+              <a class="party-bag-builder__qv-link" data-qv-link href="#">View full product page →</a>
+            </div>
+          </div>
+        </div>
+      </div>
     {%- else -%}
-      <div class="party-bag-builder__empty-state">
-        <p>Select a party bag collection in the theme editor. Products are managed in that collection in Shopify admin.</p>
+      <div class="party-bag-builder__empty">
+        <p>Select a collection in the section settings to display products.</p>
       </div>
     {%- endif -%}
   </div>
@@ -272,55 +313,39 @@
 {% schema %}
 {
   "name": "Party bag builder",
-  "class": "party-bag-builder-section",
   "settings": [
-    {
-      "type": "header",
-      "content": "Content"
-    },
     {
       "type": "text",
       "id": "title",
-      "label": "Title",
+      "label": "Heading",
       "default": "Build Your Party Bag"
     },
     {
-      "type": "textarea",
+      "type": "text",
       "id": "description",
-      "label": "Description",
-      "default": "Select your favorite items and quantities. The more you add, the more you save!"
+      "label": "Subtitle",
+      "default": "Mix and match your favourite mini playsets — the more you add, the more you save."
     },
     {
       "type": "text",
       "id": "button_text",
       "label": "Button text",
-      "default": "Add to Cart"
-    },
-    {
-      "type": "header",
-      "content": "Products"
+      "default": "Add to cart"
     },
     {
       "type": "collection",
       "id": "collection",
-      "label": "Party bag collection"
-    },
-    {
-      "type": "paragraph",
-      "content": "Discount tiers are configured in the Party Bag Discount app. Theme tier settings below are only used as a fallback preview until the app is installed."
+      "label": "Collection (defaults to Mini Sets)"
     },
     {
       "type": "header",
-      "content": "Discount tiers (fallback preview)"
+      "content": "Discount tiers"
     },
     {
-      "type": "range",
+      "type": "number",
       "id": "tier_1_min_qty",
       "label": "Tier 1 minimum quantity",
-      "min": 0,
-      "max": 50,
-      "step": 1,
-      "default": 5
+      "default": 10
     },
     {
       "type": "range",
@@ -330,16 +355,13 @@
       "max": 50,
       "step": 1,
       "unit": "%",
-      "default": 5
+      "default": 15
     },
     {
-      "type": "range",
+      "type": "number",
       "id": "tier_2_min_qty",
       "label": "Tier 2 minimum quantity",
-      "min": 0,
-      "max": 50,
-      "step": 1,
-      "default": 10
+      "default": 20
     },
     {
       "type": "range",
@@ -349,16 +371,13 @@
       "max": 50,
       "step": 1,
       "unit": "%",
-      "default": 10
+      "default": 30
     },
     {
-      "type": "range",
+      "type": "number",
       "id": "tier_3_min_qty",
-      "label": "Tier 3 minimum quantity",
-      "min": 0,
-      "max": 50,
-      "step": 1,
-      "default": 15
+      "label": "Tier 3 minimum quantity (0 to disable)",
+      "default": 0
     },
     {
       "type": "range",
@@ -368,16 +387,13 @@
       "max": 50,
       "step": 1,
       "unit": "%",
-      "default": 15
+      "default": 0
     },
     {
-      "type": "range",
+      "type": "number",
       "id": "tier_4_min_qty",
-      "label": "Tier 4 minimum quantity",
-      "min": 0,
-      "max": 50,
-      "step": 1,
-      "default": 20
+      "label": "Tier 4 minimum quantity (0 to disable)",
+      "default": 0
     },
     {
       "type": "range",
@@ -387,183 +403,12 @@
       "max": 50,
       "step": 1,
       "unit": "%",
-      "default": 20
-    },
-    {
-      "type": "header",
-      "content": "Typography"
-    },
-    {
-      "type": "range",
-      "id": "title_size",
-      "label": "Title size",
-      "min": 20,
-      "max": 50,
-      "step": 2,
-      "unit": "px",
-      "default": 32
-    },
-    {
-      "type": "range",
-      "id": "description_size",
-      "label": "Description size",
-      "min": 12,
-      "max": 24,
-      "step": 1,
-      "unit": "px",
-      "default": 16
-    },
-    {
-      "type": "header",
-      "content": "Colors"
-    },
-    {
-      "type": "color",
-      "id": "background_color",
-      "label": "Background",
-      "default": "#ffffff"
-    },
-    {
-      "type": "color",
-      "id": "text_color",
-      "label": "Text",
-      "default": "#000000"
-    },
-    {
-      "type": "color",
-      "id": "price_color",
-      "label": "Price",
-      "default": "#2b68a0"
-    },
-    {
-      "type": "color",
-      "id": "discount_color",
-      "label": "Discount",
-      "default": "#c4275b"
-    },
-    {
-      "type": "color",
-      "id": "product_card_bg",
-      "label": "Product card background",
-      "default": "#ffffff"
-    },
-    {
-      "type": "color",
-      "id": "product_card_border",
-      "label": "Product card border",
-      "default": "#e0e0e0"
-    },
-    {
-      "type": "color",
-      "id": "discount_banner_bg",
-      "label": "Discount banner background",
-      "default": "#f9b42b"
-    },
-    {
-      "type": "color",
-      "id": "discount_banner_text",
-      "label": "Discount banner text",
-      "default": "#000000"
-    },
-    {
-      "type": "color",
-      "id": "summary_bg",
-      "label": "Summary background",
-      "default": "#f9f9f9"
-    },
-    {
-      "type": "color",
-      "id": "summary_border",
-      "label": "Summary border",
-      "default": "#e0e0e0"
-    },
-    {
-      "type": "header",
-      "content": "Buttons"
-    },
-    {
-      "type": "color",
-      "id": "button_bg_color",
-      "label": "Quantity button background",
-      "default": "#ffffff"
-    },
-    {
-      "type": "color",
-      "id": "button_text_color",
-      "label": "Quantity button text",
-      "default": "#000000"
-    },
-    {
-      "type": "color",
-      "id": "button_border_color",
-      "label": "Quantity button border",
-      "default": "#cccccc"
-    },
-    {
-      "type": "color",
-      "id": "button_hover_bg",
-      "label": "Quantity button hover background",
-      "default": "#2b68a0"
-    },
-    {
-      "type": "color",
-      "id": "button_hover_text",
-      "label": "Quantity button hover text",
-      "default": "#ffffff"
-    },
-    {
-      "type": "color",
-      "id": "cta_bg_color",
-      "label": "Add to cart background",
-      "default": "#f9b42b"
-    },
-    {
-      "type": "color",
-      "id": "cta_text_color",
-      "label": "Add to cart text",
-      "default": "#000000"
-    },
-    {
-      "type": "color",
-      "id": "cta_hover_bg",
-      "label": "Add to cart hover background",
-      "default": "#2b68a0"
-    },
-    {
-      "type": "color",
-      "id": "cta_hover_text",
-      "label": "Add to cart hover text",
-      "default": "#ffffff"
-    },
-    {
-      "type": "range",
-      "id": "button_border_radius",
-      "label": "Button border radius",
-      "min": 0,
-      "max": 30,
-      "step": 2,
-      "unit": "px",
-      "default": 4
-    },
-    {
-      "type": "header",
-      "content": "Layout"
-    },
-    {
-      "type": "range",
-      "id": "border_radius",
-      "label": "Border radius",
-      "min": 0,
-      "max": 30,
-      "step": 2,
-      "unit": "px",
-      "default": 8
+      "default": 0
     }
   ],
   "presets": [
     {
-      "name": "Party bag builder",
-      "category": "Product"
+      "name": "Party bag builder"
     }
   ]
 }
