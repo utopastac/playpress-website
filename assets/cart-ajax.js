@@ -489,6 +489,7 @@ window.addEventListener('load', () => {
 
     resetPrices(formatMoney(isEmpty ? 0 : totalWithShipping, format), cart.item_count);
     updatePostageUi(cart.total_price, format);
+    updateBundleNudge(cart);
 
     const title = document.querySelector('#main-title');
     const table = document.querySelector('#cart-table');
@@ -499,6 +500,22 @@ window.addEventListener('load', () => {
     if (table) { table.hidden = isEmpty; }
     if (checkoutBtn) { checkoutBtn.disabled = isEmpty; }
     if (expressCheckout) { expressCheckout.hidden = isEmpty; }
+  }
+
+  function updateBundleNudge(cart) {
+    const nudgeEl = document.querySelector('#cart-bundle-nudge');
+    if (!nudgeEl) { return; }
+    const miniIds = new Set(
+      (nudgeEl.dataset.miniProductIds ?? '')
+        .split(',')
+        .map((id) => Number(id.trim()))
+        .filter(Boolean),
+    );
+    const miniQty = (cart.items ?? []).reduce(
+      (sum, item) => sum + (miniIds.has(item.product_id) ? item.quantity : 0),
+      0,
+    );
+    nudgeEl.hidden = !(miniQty > 0 && miniQty % 3 === 2);
   }
 
   function updatePostageUi(totalCents, format) {

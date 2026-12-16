@@ -86,6 +86,15 @@
               <span class="icon delivery" aria-hidden="true"></span>
               <span data-dispatch-countdown>Order before 4pm for same-day Royal Mail 1st Class Tracked dispatch</span>
             </p>
+            {%- assign product_collection_handles = product.collections | map: 'handle' -%}
+            {%- if settings.enable_mini_bundle_promo and product_collection_handles contains 'mini-sets' -%}
+              {%- assign mini_bundle_url = settings.mini_bundle_url | default: '/pages/bundle-builder' -%}
+              <a class="product-bundle-callout" href="{{ mini_bundle_url }}">
+                <span class="product-bundle-callout__badge">Offer</span>
+                <span class="product-bundle-callout__text">Buy 2 Mini Sets, get a 3rd half price</span>
+                <span class="product-bundle-callout__cta">Build a bundle →</span>
+              </a>
+            {%- endif -%}
             {%- assign free_delivery_threshold = settings.free_uk_delivery_threshold | default: 10 -%}
             {%- assign free_delivery_threshold_cents = free_delivery_threshold | times: 100 -%}
             {%- if cart.item_count > 0 and cart.total_price < free_delivery_threshold_cents -%}

@@ -298,6 +298,42 @@ body.christmas-mode .cart-drawer__postage.is-met .cart-drawer__postage-fill {
   }
 }
 
+.cart-drawer__bundle-nudge {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-1);
+  padding: var(--space-1) var(--space-2-5);
+  background: color-mix(in srgb, var(--color-yolk-1000) 18%, var(--color-white));
+  border-bottom: 1px solid color-mix(in srgb, var(--color-yolk-1000) 40%, transparent);
+  flex-shrink: 0;
+
+  &[hidden] {
+    display: none;
+  }
+}
+
+.cart-drawer__bundle-nudge-text {
+  margin: 0;
+  font-size: var(--text-body-4);
+  line-height: var(--leading-snug);
+  color: var(--color-blue-1000);
+}
+
+.cart-drawer__bundle-nudge-link {
+  flex-shrink: 0;
+  font-family: var(--font-heading);
+  font-size: var(--text-body-4);
+  font-weight: var(--weight-bold);
+  color: var(--color-blue-1000);
+  text-decoration: none;
+  white-space: nowrap;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
 .cart-drawer__body {
   flex: 0 1 auto;
   min-height: 0;

@@ -390,6 +390,53 @@ div[is="product"] {
     }
   }
 
+  & .product-bundle-callout {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem var(--space-1);
+    margin: 0 0 var(--space-2);
+    padding: var(--space-1) var(--space-1-5);
+    background: var(--color-blue-50);
+    border: 1px solid color-mix(in srgb, var(--color-blue-1000) 20%, transparent);
+    border-radius: var(--radius-xs);
+    text-decoration: none;
+    color: var(--color-text);
+    transition: background-color 0.15s var(--ease-standard);
+
+    &:hover {
+      background: var(--color-blue-100);
+    }
+
+    & .product-bundle-callout__badge {
+      padding: 0.15rem 0.7rem;
+      border-radius: 999px;
+      background: var(--color-yolk-1000);
+      color: var(--color-blue-1000);
+      font-family: var(--font-heading);
+      font-size: var(--text-body-4);
+      font-weight: var(--weight-bold);
+      line-height: var(--leading-snug);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    & .product-bundle-callout__text {
+      flex: 1 1 auto;
+      font-size: var(--text-body-3);
+      font-weight: var(--weight-medium);
+      line-height: var(--leading-snug);
+    }
+
+    & .product-bundle-callout__cta {
+      font-family: var(--font-heading);
+      font-size: var(--text-body-3);
+      font-weight: var(--weight-bold);
+      color: var(--color-blue-1000);
+      white-space: nowrap;
+    }
+  }
+
   & .product-unlock-nudge {
     display: flex;
     align-items: stretch;

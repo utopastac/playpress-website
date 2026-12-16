@@ -129,5 +129,23 @@
         "info": "Overrides the delivery bar text when Christmas mode is enabled."
       }
     ]
+  },
+  {
+    "name": "Mini Sets bundle offer",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "enable_mini_bundle_promo",
+        "label": "Show Mini Sets bundle prompts",
+        "default": true,
+        "info": "Shows the 'Buy 2 Mini Sets, get a 3rd half price' callout on Mini Set product pages and the 1-away nudge in the cart."
+      },
+      {
+        "type": "url",
+        "id": "mini_bundle_url",
+        "label": "Bundle builder page URL",
+        "info": "Defaults to /pages/bundle-builder if left blank."
+      }
+    ]
   }
 ]

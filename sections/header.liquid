@@ -20,6 +20,16 @@
         </a>
         <div class="dropdown">
           <ul>
+            {%- if linklists.offers.links.size > 0 -%}
+              {% for link in linklists.offers.links %}
+                <li>
+                  <a is="collection-link" href="{{ link.url }}">
+                    <p>{{ link.title }}</p>
+                  </a>
+                </li>
+              {% endfor %}
+              <div class="divider"></div>
+            {%- endif -%}
             {% for link in linklists.dropdown-merchandising.links %}
               <li>
                 <a is="collection-link" href="{{ link.url }}">
