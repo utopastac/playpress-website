@@ -398,6 +398,7 @@ button {
   white-space: nowrap;
   outline: none;
   border: none;
+  touch-action: manipulation;
 }
 
 a[is="outline-button"],

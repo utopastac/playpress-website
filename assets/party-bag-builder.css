@@ -209,8 +209,8 @@ section[is="party-bag-builder"] {
   }
 
   & .party-bag-builder__quantity-button {
-    width: 3.2rem;
-    height: 3.2rem;
+    width: 3.6rem;
+    height: 3.6rem;
     padding: 0;
     border: none;
     background: transparent;
@@ -221,6 +221,8 @@ section[is="party-bag-builder"] {
     line-height: 1;
     cursor: pointer;
     box-shadow: none;
+    touch-action: manipulation;
+    user-select: none;
     display: inline-flex;
     align-items: center;
     justify-content: center;
