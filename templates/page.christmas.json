@@ -35,6 +35,19 @@
         "layout": "right"
       }
     },
+    "mini_bundle_builder_7WtN97": {
+      "type": "mini-bundle-builder",
+      "name": "Mini Bundle Builder",
+      "settings": {
+        "title": "Pick any 3 Mini Sets for £15",
+        "subtitle": "Mix and match your favourites — save £3 and unlock free UK delivery.",
+        "collection": "under-11",
+        "bundle_size": 3,
+        "bundle_price": 15,
+        "button_text": "Add bundle to cart",
+        "discount_note": "Discount applies automatically at checkout"
+      }
+    },
     "gap_zPk7iy": {
       "type": "gap",
       "name": "Gap",
@@ -113,8 +126,9 @@
         "text": "",
         "text_color": "#ffffff",
         "bg_color_1": "#b7993a",
-        "bg_color_2": "#A0801D",
-        "collection": "under-10"
+        "bg_color_2": "#a0801d",
+        "collection": "under-10",
+        "size": "default"
       }
     },
     "gap_3LVjbE": {
@@ -189,6 +203,7 @@
   "order": [
     "intro",
     "big_banner_PTdMXF",
+    "mini_bundle_builder_7WtN97",
     "gap_zPk7iy",
     "product_promos_pDQmcN",
     "gap_Lq7DzT",
