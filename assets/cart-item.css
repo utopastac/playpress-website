@@ -95,6 +95,23 @@
     text-align: start;
     flex: 1;
     padding: var(--space-1);
+    display: inline-flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    white-space: nowrap;
+
+    & .price-original {
+      text-decoration: line-through;
+      color: var(--color-text-subtle);
+      font-weight: var(--weight-regular);
+      font-size: var(--text-body-3);
+    }
+
+    & .price-discounted {
+      color: var(--color-green-1000);
+      font-weight: var(--weight-bold);
+    }
 
     @media (width >= 770px) {
       padding: var(--space-2);

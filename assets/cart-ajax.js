@@ -167,7 +167,7 @@ window.addEventListener('load', () => {
           input.id = `updates_${item.id}`;
         }
         const priceEl = el.querySelector('.price');
-        if (priceEl) { priceEl.textContent = formatMoney(item.final_line_price, format); }
+        renderLinePrice(priceEl, item, format);
         return;
       }
 
@@ -209,9 +209,20 @@ window.addEventListener('load', () => {
       input.value = item.quantity;
       input.id = `updates_${item.id}`;
     }
-    if (priceEl) { priceEl.textContent = formatMoney(item.final_line_price, format); }
+    renderLinePrice(priceEl, item, format);
 
     return el;
+  }
+
+  function renderLinePrice(priceEl, item, format) {
+    if (!priceEl) { return; }
+    const finalPrice = item.final_line_price ?? item.line_price ?? 0;
+    const originalPrice = item.original_line_price ?? finalPrice;
+    if (originalPrice > finalPrice) {
+      priceEl.innerHTML = `<span class="price-original">${formatMoney(originalPrice, format)}</span><span class="price-discounted">${formatMoney(finalPrice, format)}</span>`;
+    } else {
+      priceEl.textContent = formatMoney(finalPrice, format);
+    }
   }
 
   function setCartItemLoading(item, loading) {
@@ -427,7 +438,7 @@ window.addEventListener('load', () => {
 
     cart.items.forEach(item => {
       const priceEl = document.querySelector(`[data-key="${CSS.escape(item.key)}"] .price`);
-      if (priceEl) { priceEl.textContent = formatMoney(item.final_line_price, format); }
+      renderLinePrice(priceEl, item, format);
       const input = document.querySelector(`[data-key="${CSS.escape(item.key)}"] .quantity input`);
       if (input) { input.value = item.quantity; }
     });
