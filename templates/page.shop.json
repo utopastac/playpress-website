@@ -147,10 +147,10 @@
       "settings": {
         "preset": "minis",
         "heading": "",
-        "text": "",
+        "text": "Buy 2 mini sets, get a 3rd half price!",
         "subtext": "",
         "link_text": "",
-        "link_url": "",
+        "link_url": "shopify://pages/buy-2-mini-sets-get-a-3rd-half-price",
         "bg_color": "",
         "text_color": "",
         "layout": "preset"
