@@ -338,7 +338,8 @@ section[is="mini-bundle-builder"] {
     border: none;
     background: transparent;
     color: var(--color-white);
-    font-size: 1.8rem;
+    font-family: var(--font-heading);
+    font-size: var(--text-body-2);
     font-weight: var(--weight-bold);
     line-height: 1;
     cursor: pointer;
@@ -519,10 +520,6 @@ section[is="mini-bundle-builder"] {
 
   & .mini-bundle__qv-title {
     margin: 0 0 var(--space-0-5);
-    font-family: var(--font-heading);
-    font-size: var(--text-heading-3);
-    font-weight: var(--weight-bold);
-    line-height: var(--leading-tight);
     color: var(--color-blue-1000);
   }
 
