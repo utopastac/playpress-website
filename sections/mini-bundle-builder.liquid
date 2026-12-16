@@ -122,6 +122,62 @@
           {%- endif -%}
         {%- endfor -%}
       </div>
+
+      <script type="application/json" data-bundle-products>
+        {
+          {%- assign first_json = true -%}
+          {%- for product in bundle_collection.products -%}
+            {%- if product.available and product.variants.first != blank -%}
+              {%- unless first_json -%},{%- endunless -%}
+              {%- assign first_json = false -%}
+              "{{ product.variants.first.id }}": {
+                "variantId": {{ product.variants.first.id }},
+                "title": {{ product.title | json }},
+                "url": {{ product.url | json }},
+                "price": {{ product.price }},
+                "ageRange": {{ product.metafields.product.age_range | strip | json }},
+                "pieces": {{ product.metafields.product.pieces | strip | json }},
+                "description": {{ product.description | json }},
+                "images": [
+                  {%- for media in product.media -%}
+                    {%- unless forloop.first -%},{%- endunless -%}
+                    {
+                      "src": {{ media | image_url: width: 900 | json }},
+                      "thumb": {{ media | image_url: width: 200 | json }},
+                      "alt": {{ media.alt | default: product.title | json }}
+                    }
+                  {%- endfor -%}
+                ]
+              }
+            {%- endif -%}
+          {%- endfor -%}
+        }
+      </script>
+
+      <div class="mini-bundle__qv" data-qv-modal aria-hidden="true">
+        <div class="mini-bundle__qv-backdrop" data-qv-close></div>
+        <div class="mini-bundle__qv-panel" role="dialog" aria-modal="true" aria-labelledby="mini-bundle-qv-title">
+          <button type="button" class="mini-bundle__qv-close" data-qv-close aria-label="Close preview">
+            <div class="icon close" aria-hidden="true"></div>
+          </button>
+          <div class="mini-bundle__qv-gallery">
+            <div class="mini-bundle__qv-main">
+              <img data-qv-main-img src="" alt="" width="900" height="600" />
+            </div>
+            <div class="mini-bundle__qv-thumbs" data-qv-thumbs></div>
+          </div>
+          <div class="mini-bundle__qv-body">
+            <h3 id="mini-bundle-qv-title" class="mini-bundle__qv-title" data-qv-title></h3>
+            <p class="mini-bundle__qv-price" data-qv-price></p>
+            <div class="mini-bundle__qv-meta" data-qv-meta hidden></div>
+            <div class="mini-bundle__qv-desc prose" data-qv-desc></div>
+            <div class="mini-bundle__qv-actions">
+              <button type="button" is="button" class="mini-bundle__qv-add" data-qv-add>Add to bundle</button>
+              <a class="mini-bundle__qv-link" data-qv-link href="#">View full product page →</a>
+            </div>
+          </div>
+        </div>
+      </div>
     {%- endif -%}
   </div>
 </section>

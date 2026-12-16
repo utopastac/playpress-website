@@ -28,6 +28,25 @@ function initMiniBundleBuilder(root) {
   const submitBtn = root.querySelector('[data-bundle-submit]');
   const cards = Array.from(root.querySelectorAll('[data-bundle-card]'));
 
+  let productDataMap = {};
+  try {
+    const rawProducts = root.querySelector('[data-bundle-products]')?.textContent;
+    if (rawProducts) productDataMap = JSON.parse(rawProducts);
+  } catch {
+    productDataMap = {};
+  }
+
+  const qvModal = root.querySelector('[data-qv-modal]');
+  const qvMainImg = root.querySelector('[data-qv-main-img]');
+  const qvThumbs = root.querySelector('[data-qv-thumbs]');
+  const qvTitle = root.querySelector('[data-qv-title]');
+  const qvPrice = root.querySelector('[data-qv-price]');
+  const qvMeta = root.querySelector('[data-qv-meta]');
+  const qvDesc = root.querySelector('[data-qv-desc]');
+  const qvAddBtn = root.querySelector('[data-qv-add]');
+  const qvLink = root.querySelector('[data-qv-link]');
+  let activeQvCard = null;
+
   // Ordered array of selected items (length <= bundleSize)
   const selected = [];
 
@@ -157,6 +176,100 @@ function initMiniBundleBuilder(root) {
         img2.addEventListener('load', markLoaded, { once: true });
       }
     }
+
+    card.querySelector('.mini-bundle__card-link')?.addEventListener('click', (e) => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || !qvModal) return;
+      const data = productDataMap[String(variantId)];
+      if (!data) return;
+      e.preventDefault();
+      openQuickView(card, data);
+    });
+  });
+
+  function openQuickView(card, data) {
+    activeQvCard = card;
+    const isFull = selected.length >= bundleSize;
+
+    if (qvTitle) qvTitle.textContent = data.title || '';
+    if (qvPrice) qvPrice.textContent = formatMoney(data.price || 0);
+    if (qvLink) qvLink.href = data.url || '#';
+    if (qvDesc) qvDesc.innerHTML = data.description || '';
+
+    if (qvMeta) {
+      const badges = [];
+      if (data.ageRange) badges.push(`<span>Ages ${data.ageRange}</span>`);
+      if (data.pieces) badges.push(`<span>${data.pieces} pieces</span>`);
+      qvMeta.innerHTML = badges.join('');
+      qvMeta.hidden = badges.length === 0;
+    }
+
+    const images = data.images || [];
+    if (qvMainImg && images[0]) {
+      qvMainImg.src = images[0].src;
+      qvMainImg.alt = images[0].alt || data.title || '';
+    }
+    if (qvThumbs) {
+      if (images.length > 1) {
+        qvThumbs.innerHTML = images
+          .map(
+            (img, idx) => `
+              <button type="button" class="mini-bundle__qv-thumb${idx === 0 ? ' is-active' : ''}" data-qv-thumb="${idx}" aria-label="View photo ${idx + 1}">
+                <img src="${img.thumb}" alt="" width="120" height="80" loading="lazy" />
+              </button>
+            `,
+          )
+          .join('');
+      } else {
+        qvThumbs.innerHTML = '';
+      }
+    }
+
+    if (qvAddBtn) {
+      qvAddBtn.disabled = isFull;
+      qvAddBtn.textContent = isFull
+        ? `Bundle full (${bundleSize}/${bundleSize})`
+        : 'Add to bundle';
+    }
+
+    qvModal.classList.add('is-open');
+    qvModal.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeQuickView() {
+    if (!qvModal || !qvModal.classList.contains('is-open')) return;
+    qvModal.classList.remove('is-open');
+    qvModal.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+    activeQvCard = null;
+  }
+
+  qvModal?.querySelectorAll('[data-qv-close]').forEach((el) => {
+    el.addEventListener('click', closeQuickView);
+  });
+
+  qvThumbs?.addEventListener('click', (e) => {
+    const thumbBtn = e.target.closest('[data-qv-thumb]');
+    if (!thumbBtn || !activeQvCard) return;
+    const data = productDataMap[String(activeQvCard.dataset.variantId)];
+    const idx = Number(thumbBtn.dataset.qvThumb);
+    const img = data?.images?.[idx];
+    if (!img || !qvMainImg) return;
+    qvMainImg.src = img.src;
+    qvMainImg.alt = img.alt || data.title || '';
+    qvThumbs.querySelectorAll('.mini-bundle__qv-thumb').forEach((b, i) => {
+      b.classList.toggle('is-active', i === idx);
+    });
+  });
+
+  qvAddBtn?.addEventListener('click', () => {
+    if (!activeQvCard || selected.length >= bundleSize) return;
+    addItem(activeQvCard);
+    closeQuickView();
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeQuickView();
   });
 
   slotsContainer?.addEventListener('click', (e) => {
