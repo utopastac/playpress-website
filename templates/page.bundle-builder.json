@@ -19,11 +19,10 @@
       "type": "mini-bundle-builder",
       "name": "Mini Bundle Builder",
       "settings": {
-        "title": "Pick any 3 Mini Sets for £15",
-        "subtitle": "Mix and match your favourites — save £3 and unlock free UK delivery.",
+        "title": "Buy 2 Mini Sets, get a 3rd half price",
+        "subtitle": "Mix and match your favourites! Save money and unlock free UK delivery.",
         "collection": "under-11",
         "bundle_size": 3,
-        "bundle_price": 15,
         "button_text": "Add bundle to cart",
         "discount_note": "Discount applies automatically at checkout"
       }
