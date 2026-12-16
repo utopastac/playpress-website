@@ -7,15 +7,14 @@
     assign bundle_collection = collections['mini-sets']
   endif
   assign bundle_size = section.settings.bundle_size | default: 3
-  assign bundle_price_pounds = section.settings.bundle_price | default: 15
-  assign bundle_price_cents = bundle_price_pounds | times: 100
+  assign discount_percent = section.settings.discount_percent | default: 50
 -%}
 
 <section
   is="mini-bundle-builder"
   class="mini-bundle"
   data-bundle-size="{{ bundle_size }}"
-  data-bundle-price="{{ bundle_price_cents }}"
+  data-discount-percent="{{ discount_percent }}"
   data-cart-add-url="{{ routes.cart_add_url }}.js"
   data-spark="b2c-only"
 >
@@ -36,7 +35,7 @@
 
         <div class="mini-bundle__status">
           <p class="mini-bundle__message" data-bundle-message role="status">
-            Pick {{ bundle_size }} sets for {{ bundle_price_cents | money }}
+            Pick {{ bundle_size }} sets to unlock your discount
           </p>
           {%- if section.settings.discount_note != blank -%}
             <p class="mini-bundle__note">{{ section.settings.discount_note }}</p>
@@ -117,13 +116,13 @@
       "type": "text",
       "id": "title",
       "label": "Heading",
-      "default": "Pick any 3 Mini Sets for £15"
+      "default": "Buy 2 Mini Sets, get a 3rd half price"
     },
     {
       "type": "text",
       "id": "subtitle",
       "label": "Subtitle",
-      "default": "Mix and match your favourites — save £3 and unlock free UK delivery."
+      "default": "Mix and match any 3 mini sets — your cheapest set is automatically 50% off, plus free UK delivery."
     },
     {
       "type": "collection",
@@ -140,10 +139,13 @@
       "default": 3
     },
     {
-      "type": "number",
-      "id": "bundle_price",
-      "label": "Bundle price (£)",
-      "default": 15
+      "type": "range",
+      "id": "discount_percent",
+      "label": "Discount on cheapest item (%)",
+      "min": 10,
+      "max": 100,
+      "step": 5,
+      "default": 50
     },
     {
       "type": "text",

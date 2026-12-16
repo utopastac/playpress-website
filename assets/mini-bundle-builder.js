@@ -5,9 +5,22 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 function initMiniBundleBuilder(root) {
-  const bundleSize = Math.max(1, Number(root.dataset.bundleSize) || 3);
-  const bundlePriceCents = Number(root.dataset.bundlePrice) || 1500;
+  const bundleSize = Math.max(2, Number(root.dataset.bundleSize) || 3);
+  const discountPercent = Math.min(100, Math.max(0, Number(root.dataset.discountPercent) || 50));
   const cartAddUrl = root.dataset.cartAddUrl || '/cart/add.js';
+
+  function ordinal(n) {
+    const mod100 = n % 100;
+    if (mod100 >= 11 && mod100 <= 13) return `${n}th`;
+    const suffixes = { 1: 'st', 2: 'nd', 3: 'rd' };
+    return `${n}${suffixes[n % 10] || 'th'}`;
+  }
+
+  const discountLabel = discountPercent === 50
+    ? 'half price'
+    : discountPercent === 100
+      ? 'free'
+      : `${discountPercent}% off`;
 
   const barEl = root.querySelector('.mini-bundle__bar');
   const slotsContainer = root.querySelector('[data-bundle-slots]');
@@ -60,7 +73,11 @@ function initMiniBundleBuilder(root) {
     const isFull = selected.length >= bundleSize;
     const remaining = bundleSize - selected.length;
     const regularTotal = selected.reduce((sum, item) => sum + item.price, 0);
-    const savings = Math.max(0, regularTotal - bundlePriceCents);
+    const cheapestPrice = selected.length > 0
+      ? Math.min(...selected.map((item) => item.price))
+      : 0;
+    const savings = isFull ? Math.round(cheapestPrice * (discountPercent / 100)) : 0;
+    const bundleTotal = regularTotal - savings;
 
     barEl?.classList.toggle('is-ready', isFull);
     if (submitBtn) {
@@ -70,12 +87,12 @@ function initMiniBundleBuilder(root) {
     if (messageEl) {
       if (isFull) {
         messageEl.textContent = savings > 0
-          ? `Bundle ready! ${formatMoney(bundlePriceCents)} (save ${formatMoney(savings)})`
-          : `Bundle ready! ${formatMoney(bundlePriceCents)}`;
+          ? `Bundle ready! ${formatMoney(bundleTotal)} (save ${formatMoney(savings)})`
+          : `Bundle ready! ${formatMoney(bundleTotal)}`;
       } else if (selected.length === 0) {
-        messageEl.textContent = `Pick ${bundleSize} sets for ${formatMoney(bundlePriceCents)}`;
+        messageEl.textContent = `Pick ${bundleSize} sets — get the ${ordinal(bundleSize)} ${discountLabel}`;
       } else {
-        messageEl.textContent = `Pick ${remaining} more to unlock ${formatMoney(bundlePriceCents)} bundle`;
+        messageEl.textContent = `Pick ${remaining} more to get your ${ordinal(bundleSize)} ${discountLabel}`;
       }
     }
 
