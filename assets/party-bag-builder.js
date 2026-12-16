@@ -216,6 +216,7 @@ class PartyBagBuilder {
     const nextTier = this.getNextTier(quantity);
 
     bannerEl?.classList.toggle('is-saving', discountPercent > 0);
+    bannerEl?.classList.toggle('is-max', discountPercent > 0 && !nextTier);
 
     if (currentTierEl) {
       if (quantity === 0) {
