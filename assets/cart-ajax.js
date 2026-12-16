@@ -10,6 +10,13 @@ window.addEventListener('load', () => {
   const ukShippingCents = Number(cartRoot?.dataset.ukShippingCents) || 0;
   const ukShippingLabel = cartRoot?.dataset.ukShippingLabel || 'Charged at checkout';
   let appliedDiscountCode = '';
+  let cartMutationQueue = Promise.resolve();
+
+  function enqueueCartMutation(task) {
+    const next = cartMutationQueue.then(task, task);
+    cartMutationQueue = next.catch(() => {});
+    return next;
+  }
 
   // Capture phase so cart page adds skip the global cart-modal handler
   cartRoot?.addEventListener('click', (e) => {
@@ -117,7 +124,6 @@ window.addEventListener('load', () => {
       if (!cartRes.ok) { throw new Error('Cart fetch failed'); }
       const cart = await cartRes.json();
 
-      syncCartItems(cart);
       updateCartSummary(cart);
 
       const removedVariantId = productItem?.getAttribute('data-variant-id')
@@ -142,21 +148,48 @@ window.addEventListener('load', () => {
     }
   }
 
-  function syncCartItems(cart) {
+  function syncCartItems(cart, animatingOutEl = null) {
     const list = document.querySelector('#cart-table ul');
     if (!list) { return; }
 
     const format = getMoneyFormat();
-    const existingKeys = new Set();
+    const liveRows = Array.from(list.querySelectorAll('.cart-item')).filter(
+      (el) => el !== animatingOutEl && !el.classList.contains('is-removing'),
+    );
+    const claimedRows = new Set();
+    const matchedByItem = new Map();
 
-    cart.items.forEach(item => {
-      existingKeys.add(item.key);
-      let el = list.querySelector(`[data-key="${CSS.escape(item.key)}"]`);
-
-      if (!el) {
-        el = list.querySelector(`[data-variant-id="${CSS.escape(String(item.variant_id))}"]`);
+    // Pass 1: exact data-key match
+    cart.items.forEach((item, idx) => {
+      const match = liveRows.find(
+        (el) => !claimedRows.has(el) && el.getAttribute('data-key') === item.key,
+      );
+      if (match) {
+        claimedRows.add(match);
+        matchedByItem.set(idx, match);
       }
+    });
 
+    // Pass 2: fallback to unclaimed row with same variant_id (handles Shopify key changes on Buy X get Y)
+    cart.items.forEach((item, idx) => {
+      if (matchedByItem.has(idx)) { return; }
+      const match = liveRows.find(
+        (el) => !claimedRows.has(el) && el.getAttribute('data-variant-id') === String(item.variant_id),
+      );
+      if (match) {
+        claimedRows.add(match);
+        matchedByItem.set(idx, match);
+      }
+    });
+
+    // Remove unclaimed stale rows (e.g. merged split lines or deleted items)
+    liveRows.forEach((el) => {
+      if (!claimedRows.has(el)) { el.remove(); }
+    });
+
+    // Update matched rows and append newly split/added rows
+    cart.items.forEach((item, idx) => {
+      const el = matchedByItem.get(idx);
       if (el) {
         el.setAttribute('data-key', item.key);
         el.setAttribute('data-variant-id', String(item.variant_id));
@@ -173,11 +206,6 @@ window.addEventListener('load', () => {
 
       const created = createCartItemElement(item, format);
       if (created) { list.appendChild(created); }
-    });
-
-    list.querySelectorAll('.cart-item').forEach(el => {
-      const key = el.getAttribute('data-key');
-      if (key && !existingKeys.has(key)) { el.remove(); }
     });
   }
 
@@ -250,37 +278,61 @@ window.addEventListener('load', () => {
     setTimeout(finish, 360);
   }
 
-  function removeCartItem(item, key) {
-    if (item?.classList.contains('is-loading') || item?.classList.contains('is-removing')) { return; }
+  function removeCartItem(item, fallbackKey) {
+    if (!item || item.classList.contains('is-loading') || item.classList.contains('is-removing')) { return; }
     setCartItemLoading(item, true);
 
-    fetch(cartChangeUrl, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-      body: JSON.stringify({ id: key, quantity: 0 }),
-    })
-      .then(res => { if (!res.ok) { throw new Error('Cart update failed'); } return res.json(); })
-      .then(data => {
-        updateCartSummary(data);
+    enqueueCartMutation(async () => {
+      if (!item.isConnected) { return; }
+      const currentKey = item.getAttribute('data-key') || fallbackKey;
+      try {
+        const res = await fetch(cartChangeUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({ id: currentKey, quantity: 0 }),
+        });
+        if (!res.ok) { throw new Error('Cart update failed'); }
+        const data = await res.json();
+        updateCartSummary(data, item);
         animateAndRemoveCartItem(item);
-      })
-      .catch(err => {
+      } catch (err) {
         console.error('Remove item failed:', err);
+        // Re-sync with live cart in case Shopify changed line keys
+        try {
+          const fresh = await fetch(cartJsUrl, { headers: { Accept: 'application/json' } }).then(r => r.json());
+          updateCartSummary(fresh);
+        } catch {}
         setCartItemLoading(item, false);
-      });
+      }
+    });
   }
 
-  function changeItemQuantity(key, quantity, item) {
+  function changeItemQuantity(fallbackKey, quantity, item) {
+    if (!item || item.classList.contains('is-loading') || item.classList.contains('is-removing')) { return; }
     setCartItemLoading(item, true);
-    fetch(cartChangeUrl, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-      body: JSON.stringify({ id: key, quantity: Number(quantity) }),
-    })
-      .then(res => { if (!res.ok) { throw new Error('Cart update failed'); } return res.json(); })
-      .then(data => { updateCartSummary(data); })
-      .catch(err => console.error('Quantity update failed:', err))
-      .finally(() => setCartItemLoading(item, false));
+
+    enqueueCartMutation(async () => {
+      if (!item.isConnected) { return; }
+      const currentKey = item.getAttribute('data-key') || fallbackKey;
+      try {
+        const res = await fetch(cartChangeUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({ id: currentKey, quantity: Number(quantity) }),
+        });
+        if (!res.ok) { throw new Error('Cart update failed'); }
+        const data = await res.json();
+        updateCartSummary(data);
+      } catch (err) {
+        console.error('Quantity update failed:', err);
+        try {
+          const fresh = await fetch(cartJsUrl, { headers: { Accept: 'application/json' } }).then(r => r.json());
+          updateCartSummary(fresh);
+        } catch {}
+      } finally {
+        setCartItemLoading(item, false);
+      }
+    });
   }
 
   async function applyDiscount(code) {
@@ -429,19 +481,14 @@ window.addEventListener('load', () => {
     );
   }
 
-  function updateCartSummary(cart) {
+  function updateCartSummary(cart, animatingOutEl = null) {
     const format = getMoneyFormat();
     const hasDiscount = cart.total_discount > 0 || cart.cart_level_discount_applications?.length > 0;
     const met = cart.total_price >= postageThresholdCents;
     const shippingCents = met ? 0 : ukShippingCents;
     const totalWithShipping = cart.total_price + shippingCents;
 
-    cart.items.forEach(item => {
-      const priceEl = document.querySelector(`[data-key="${CSS.escape(item.key)}"] .price`);
-      renderLinePrice(priceEl, item, format);
-      const input = document.querySelector(`[data-key="${CSS.escape(item.key)}"] .quantity input`);
-      if (input) { input.value = item.quantity; }
-    });
+    syncCartItems(cart, animatingOutEl);
 
     const discountRow = document.querySelector('#cart-discount-row');
     const subtotalEl = document.querySelector('.subtotal-price');

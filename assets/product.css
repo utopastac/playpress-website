@@ -392,9 +392,8 @@ div[is="product"] {
 
   & .product-bundle-callout {
     display: flex;
-    flex-wrap: wrap;
     align-items: center;
-    gap: 0.6rem var(--space-1);
+    gap: var(--space-1);
     margin: 0 0 var(--space-2);
     padding: var(--space-1) var(--space-1-5);
     background: var(--color-blue-50);
@@ -406,9 +405,14 @@ div[is="product"] {
 
     &:hover {
       background: var(--color-blue-100);
+
+      & .product-bundle-callout__arrow {
+        transform: translateX(0.3rem);
+      }
     }
 
     & .product-bundle-callout__badge {
+      flex-shrink: 0;
       padding: 0.15rem 0.7rem;
       border-radius: 999px;
       background: var(--color-yolk-1000);
@@ -423,17 +427,18 @@ div[is="product"] {
 
     & .product-bundle-callout__text {
       flex: 1 1 auto;
+      min-width: 0;
       font-size: var(--text-body-3);
       font-weight: var(--weight-medium);
       line-height: var(--leading-snug);
     }
 
-    & .product-bundle-callout__cta {
-      font-family: var(--font-heading);
-      font-size: var(--text-body-3);
-      font-weight: var(--weight-bold);
-      color: var(--color-blue-1000);
-      white-space: nowrap;
+    & .product-bundle-callout__arrow {
+      flex-shrink: 0;
+      width: var(--space-2-5);
+      height: var(--space-2-5);
+      background-color: var(--color-blue-1000);
+      transition: transform 0.15s var(--ease-standard);
     }
   }
 
