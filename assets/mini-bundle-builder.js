@@ -123,7 +123,7 @@ function initMiniBundleBuilder(root) {
         if (item) {
           slotEl.innerHTML = `
             <img src="${item.image}" alt="${item.title.replace(/"/g, '&quot;')}" width="80" height="80" />
-            <button type="button" class="mini-bundle__slot-remove" data-remove-slot="${i}" aria-label="Remove ${item.title.replace(/"/g, '&quot;')}">×</button>
+            <button type="button" class="mini-bundle__slot-remove" data-remove-slot="${i}" aria-label="Remove ${item.title.replace(/"/g, '&quot;')}"><span class="icon close" aria-hidden="true"></span></button>
           `;
         } else {
           slotEl.innerHTML = `<span class="mini-bundle__slot-empty" aria-hidden="true">${i + 1}</span>`;
