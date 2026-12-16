@@ -294,7 +294,7 @@
                 {%- endif -%}
               </div>
               {%- if settings.enable_mini_bundle_promo -%}
-                {%- assign mini_bundle_url = settings.mini_bundle_url | default: '/collections/mini-sets' -%}
+                {%- assign mini_bundle_url = settings.mini_bundle_url | default: '/pages/buy-2-mini-sets-get-a-3rd-half-price' -%}
                 {%- assign mini_product_ids = collections['mini-sets'].products | map: 'id' -%}
                 {%- assign cart_mini_qty = 0 -%}
                 {%- for item in cart.items -%}

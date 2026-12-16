@@ -144,7 +144,7 @@
         "type": "url",
         "id": "mini_bundle_url",
         "label": "Bundle builder page URL",
-        "info": "Pick your bundle builder page here. Defaults to /collections/mini-sets if left blank."
+        "info": "Pick your bundle builder page here. Defaults to /pages/buy-2-mini-sets-get-a-3rd-half-price if left blank."
       }
     ]
   }
