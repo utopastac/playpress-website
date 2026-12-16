@@ -74,10 +74,28 @@
                     srcset="{{ product.featured_media | image_url: width: 300 }} 300w, {{ product.featured_media | image_url: width: 450 }} 450w, {{ product.featured_media | image_url: width: 600 }} 600w"
                     sizes="(max-width: 769px) 48vw, 25vw"
                     alt="{{ product.featured_media.alt | default: product.title | escape }}"
+                    class="image-1"
                     width="600"
                     height="400"
                     loading="lazy"
                   />
+                  {%- for media in product.media offset:1 limit:1 -%}
+                    <img
+                      src="{{ media | image_url: width: 600 }}"
+                      srcset="{{ media | image_url: width: 300 }} 300w, {{ media | image_url: width: 450 }} 450w, {{ media | image_url: width: 600 }} 600w"
+                      sizes="(max-width: 769px) 48vw, 25vw"
+                      alt="{{ media.alt | default: product.title | escape }}"
+                      class="image-2"
+                      width="600"
+                      height="400"
+                      loading="lazy"
+                    />
+                  {%- endfor -%}
+                  {%- if product.metafields.product.age_range != blank -%}
+                    <div class="age-watermark" aria-label="Ages {{ product.metafields.product.age_range | strip }}">
+                      {{ product.metafields.product.age_range | strip }}
+                    </div>
+                  {%- endif -%}
                   <span class="mini-bundle__badge" data-card-badge hidden>×0</span>
                 </div>
                 <div class="mini-bundle__info">

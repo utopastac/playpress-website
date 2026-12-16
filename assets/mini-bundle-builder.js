@@ -147,6 +147,16 @@ function initMiniBundleBuilder(root) {
     card.querySelector('[data-bundle-add]')?.addEventListener('click', () => addItem(card));
     card.querySelector('[data-bundle-inc]')?.addEventListener('click', () => addItem(card));
     card.querySelector('[data-bundle-dec]')?.addEventListener('click', () => removeOneVariant(variantId));
+
+    const img2 = card.querySelector('img.image-2');
+    if (img2) {
+      const markLoaded = () => img2.classList.add('is-loaded');
+      if (img2.complete && img2.naturalWidth > 0) {
+        markLoaded();
+      } else {
+        img2.addEventListener('load', markLoaded, { once: true });
+      }
+    }
   });
 
   slotsContainer?.addEventListener('click', (e) => {
