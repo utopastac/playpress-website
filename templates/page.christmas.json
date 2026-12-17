@@ -35,19 +35,6 @@
         "layout": "right"
       }
     },
-    "mini_bundle_builder_7WtN97": {
-      "type": "mini-bundle-builder",
-      "name": "Mini Bundle Builder",
-      "settings": {
-        "title": "Pick any 3 Mini Sets for £15",
-        "subtitle": "Mix and match your favourites — save £3 and unlock free UK delivery.",
-        "collection": "under-11",
-        "bundle_size": 3,
-        "bundle_price": 15,
-        "button_text": "View cart",
-        "discount_note": "Discount applies automatically at checkout"
-      }
-    },
     "gap_zPk7iy": {
       "type": "gap",
       "name": "Gap",
@@ -203,7 +190,6 @@
   "order": [
     "intro",
     "big_banner_PTdMXF",
-    "mini_bundle_builder_7WtN97",
     "gap_zPk7iy",
     "product_promos_pDQmcN",
     "gap_Lq7DzT",
