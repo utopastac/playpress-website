@@ -18,34 +18,137 @@
         <a href="/pages/shop">
           Shop
         </a>
-        <div class="dropdown">
-          <ul>
-            {% for link in linklists.dropdown-merchandising.links %}
-              <li>
-                <a is="collection-link" href="{{ link.url }}">
-                  <p>{{ link.title }}</p>
-                </a>
-              </li>
-            {% endfor %}
-            {%- if linklists.offers.links.size > 0 -%}
-              <div class="divider"></div>
-              {% for link in linklists.offers.links %}
+        <div class="dropdown dropdown--shop">
+          <div class="dropdown__cols">
+            <ul class="dropdown__links">
+              {% for link in linklists.dropdown-merchandising.links %}
                 <li>
                   <a is="collection-link" href="{{ link.url }}">
                     <p>{{ link.title }}</p>
                   </a>
                 </li>
               {% endfor %}
-            {%- endif -%}
-            <div class="divider"></div>
-            {% for link in linklists.collections.links %}
-              <li>
-                <a is="collection-link" href="{{ link.url }}">
-                  <p>{{ link.title }}</p>
+              {%- if linklists.offers.links.size > 0 -%}
+                <div class="divider"></div>
+                {% for link in linklists.offers.links %}
+                  <li>
+                    <a is="collection-link" href="{{ link.url }}">
+                      <p>{{ link.title }}</p>
+                    </a>
+                  </li>
+                {% endfor %}
+              {%- endif -%}
+              <div class="divider"></div>
+              {% for link in linklists.collections.links %}
+                <li>
+                  <a is="collection-link" href="{{ link.url }}">
+                    <p>{{ link.title }}</p>
+                  </a>
+                </li>
+              {% endfor %}
+            </ul>
+
+            <div class="dropdown__visuals">
+              {%- if section.settings.shop_promo_enable and section.settings.shop_promo_title != blank -%}
+                <a
+                  href="{{ section.settings.shop_promo_url | default: '/pages/buy-2-mini-sets-get-a-3rd-half-price' }}"
+                  class="dropdown__promo{% if section.settings.shop_promo_image != blank %} has-image{% endif %}"
+                >
+                  {%- if section.settings.shop_promo_image != blank -%}
+                    <div class="dropdown__promo-media">
+                      <img
+                        src="{{ section.settings.shop_promo_image | image_url: width: 320 }}"
+                        alt="{{ section.settings.shop_promo_image.alt | default: section.settings.shop_promo_title | escape }}"
+                        width="160"
+                        height="112"
+                        loading="lazy"
+                      />
+                    </div>
+                  {%- endif -%}
+                  <div class="dropdown__promo-body">
+                    {%- if section.settings.shop_promo_badge != blank -%}
+                      <span class="dropdown__promo-badge">{{ section.settings.shop_promo_badge | escape }}</span>
+                    {%- endif -%}
+                    <span class="dropdown__promo-title">{{ section.settings.shop_promo_title | escape }}</span>
+                    {%- if section.settings.shop_promo_subtitle != blank -%}
+                      <span class="dropdown__promo-subtitle">{{ section.settings.shop_promo_subtitle | escape }}</span>
+                    {%- endif -%}
+                  </div>
+                  <span class="dropdown__promo-arrow" aria-hidden="true">→</span>
                 </a>
-              </li>
-            {% endfor %}
-          </ul>
+              {%- endif -%}
+
+              <div class="dropdown__tile-group">
+                <h4 is="label">Shop by age</h4>
+                <div class="dropdown__tiles">
+                  <a href="/collections/3" class="dropdown__tile">
+                    <span class="dropdown__tile-badge">Ages 3+</span>
+                    <span class="dropdown__tile-title">Tiny Builders</span>
+                  </a>
+                  <a href="/collections/4-5" class="dropdown__tile">
+                    <span class="dropdown__tile-badge">Ages 4+</span>
+                    <span class="dropdown__tile-title">Story Builders</span>
+                  </a>
+                  <a href="/collections/ages-6-8" class="dropdown__tile">
+                    <span class="dropdown__tile-badge">Ages 6+</span>
+                    <span class="dropdown__tile-title">World Builders</span>
+                  </a>
+                  <a href="/collections/8" class="dropdown__tile">
+                    <span class="dropdown__tile-badge">Ages 8+</span>
+                    <span class="dropdown__tile-title">Master Builders</span>
+                  </a>
+                </div>
+              </div>
+
+              <div class="dropdown__tile-group">
+                <h4 is="label">Shop by price</h4>
+                <div class="dropdown__tiles">
+                  <a href="/collections/under-11" class="dropdown__tile">
+                    <span class="dropdown__tile-badge">£6–£8</span>
+                    <span class="dropdown__tile-title">Stocking Fillers</span>
+                  </a>
+                  <a href="/collections/under-10" class="dropdown__tile">
+                    <span class="dropdown__tile-badge">Under £10</span>
+                    <span class="dropdown__tile-title">Little Adventures</span>
+                  </a>
+                  <a href="/collections/price-10-15" class="dropdown__tile">
+                    <span class="dropdown__tile-badge">£10–£15</span>
+                    <span class="dropdown__tile-title">Classic Builds</span>
+                  </a>
+                  <a href="/collections/price-15" class="dropdown__tile">
+                    <span class="dropdown__tile-badge">£15+</span>
+                    <span class="dropdown__tile-title">Showstopper Sets</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+            {%- assign nav_bestsellers_col = section.settings.shop_bestsellers_collection | default: collections['best-sellers'] -%}
+            {%- if nav_bestsellers_col != blank and nav_bestsellers_col.products_count > 0 -%}
+              <div class="dropdown__bestsellers">
+                <h4 is="label">{{ section.settings.shop_bestsellers_heading | default: 'Best sellers' | escape }}</h4>
+                <ul class="dropdown__products">
+                  {%- for product in nav_bestsellers_col.products limit: 5 -%}
+                    <li>
+                      <a href="{{ product.url }}" class="dropdown__product">
+                        <img
+                          src="{{ product.featured_media | image_url: width: 200 }}"
+                          alt="{{ product.featured_image.alt | default: product.title | escape }}"
+                          width="72"
+                          height="54"
+                          loading="lazy"
+                        />
+                        <div class="dropdown__product-info">
+                          <span class="dropdown__product-title">{{ product.title }}</span>
+                          <span class="dropdown__product-price">{{ product.price | money }}</span>
+                        </div>
+                      </a>
+                    </li>
+                  {%- endfor -%}
+                </ul>
+                <a href="{{ nav_bestsellers_col.url }}" class="dropdown__bestsellers-all">View all best sellers →</a>
+              </div>
+            {%- endif -%}
+          </div>
         </div>
       </li>
       <li>
@@ -127,6 +230,60 @@
       "id": "search_placeholder",
       "label": "Search placeholder",
       "default": "Search products…"
+    },
+    {
+      "type": "header",
+      "content": "Shop dropdown featured promo"
+    },
+    {
+      "type": "checkbox",
+      "id": "shop_promo_enable",
+      "label": "Show featured promo card",
+      "default": true
+    },
+    {
+      "type": "image_picker",
+      "id": "shop_promo_image",
+      "label": "Promo image (optional)"
+    },
+    {
+      "type": "text",
+      "id": "shop_promo_badge",
+      "label": "Badge",
+      "default": "Offer"
+    },
+    {
+      "type": "text",
+      "id": "shop_promo_title",
+      "label": "Headline",
+      "default": "Buy 2 Mini Sets, get a 3rd half price"
+    },
+    {
+      "type": "text",
+      "id": "shop_promo_subtitle",
+      "label": "Subtitle (optional)",
+      "default": "Mix & match your favourites"
+    },
+    {
+      "type": "url",
+      "id": "shop_promo_url",
+      "label": "Link URL"
+    },
+    {
+      "type": "header",
+      "content": "Shop dropdown best sellers"
+    },
+    {
+      "type": "text",
+      "id": "shop_bestsellers_heading",
+      "label": "Column heading",
+      "default": "Best sellers"
+    },
+    {
+      "type": "collection",
+      "id": "shop_bestsellers_collection",
+      "label": "Best sellers collection",
+      "info": "Defaults to best-sellers. Set the collection's Sort to 'Best selling' in Shopify Admin for live top sellers."
     }
   ],
   "blocks": [

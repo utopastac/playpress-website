@@ -61,9 +61,66 @@
   data-spark="b2c-only"
 >
   <div class="party-bag-builder__container">
-    {%- if section.settings.title != blank -%}
-      {% render 'section-header', title: section.settings.title, text: section.settings.description, center: true %}
+    {%- assign has_tiers = false -%}
+    {%- if config_tiers != blank -%}
+      {%- for tier in config_tiers -%}
+        {%- assign tier_min = tier.minQty | default: tier.min_qty | default: 0 -%}
+        {%- if tier_min > 0 -%}
+          {%- assign has_tiers = true -%}
+          {%- break -%}
+        {%- endif -%}
+      {%- endfor -%}
+    {%- else -%}
+      {%- for i in (1..4) -%}
+        {%- assign min_key = 'tier_' | append: i | append: '_min_qty' -%}
+        {%- if section.settings[min_key] > 0 -%}
+          {%- assign has_tiers = true -%}
+          {%- break -%}
+        {%- endif -%}
+      {%- endfor -%}
     {%- endif -%}
+
+    <div class="party-bag-builder__intro">
+      {%- if section.settings.title != blank -%}
+        {% render 'section-header', title: section.settings.title, text: section.settings.description, center: true %}
+      {%- endif -%}
+
+      {%- if has_tiers -%}
+        <div class="party-bag-builder__hero-tiers" aria-label="Available bulk discounts">
+          {%- if config_tiers != blank -%}
+            {%- for tier in config_tiers -%}
+              {%- assign tier_min = tier.minQty | default: tier.min_qty | default: 0 -%}
+              {%- assign tier_discount = tier.discount | default: 0 -%}
+              {%- if tier_min > 0 -%}
+                <div class="party-bag-builder__hero-tier" data-tier-item="{{ tier_min }}">
+                  <span class="party-bag-builder__hero-tier-top">
+                    <span class="party-bag-builder__hero-tier-qty">Buy {{ tier_min }}+ sets</span>
+                    <span class="party-bag-builder__hero-tier-check" aria-hidden="true"><span class="icon check"></span></span>
+                  </span>
+                  <strong class="party-bag-builder__hero-tier-save">Save {{ tier_discount }}%</strong>
+                </div>
+              {%- endif -%}
+            {%- endfor -%}
+          {%- else -%}
+            {%- for i in (1..4) -%}
+              {%- assign min_key = 'tier_' | append: i | append: '_min_qty' -%}
+              {%- assign disc_key = 'tier_' | append: i | append: '_discount' -%}
+              {%- assign min_qty = section.settings[min_key] -%}
+              {%- assign discount = section.settings[disc_key] -%}
+              {%- if min_qty > 0 -%}
+                <div class="party-bag-builder__hero-tier" data-tier-item="{{ min_qty }}">
+                  <span class="party-bag-builder__hero-tier-top">
+                    <span class="party-bag-builder__hero-tier-qty">Buy {{ min_qty }}+ sets</span>
+                    <span class="party-bag-builder__hero-tier-check" aria-hidden="true"><span class="icon check"></span></span>
+                  </span>
+                  <strong class="party-bag-builder__hero-tier-save">Save {{ discount }}%</strong>
+                </div>
+              {%- endif -%}
+            {%- endfor -%}
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+    </div>
 
     {%- if party_bag_collection != blank and party_bag_collection.products_count > 0 -%}
       <div class="party-bag-builder__layout">
