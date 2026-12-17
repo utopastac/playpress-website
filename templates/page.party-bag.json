@@ -28,7 +28,7 @@
         "title": "Build Your Party Bag",
         "description": "Build your own mini playset bundle! Mix and match any 5 to save 10%, any 10 to save 15%, or any 20 to save 30%",
         "button_text": "Add to cart",
-        "collection": "under-11",
+        "collection": "bundle-eligible",
         "tier_1_min_qty": 5,
         "tier_1_discount": 10,
         "tier_2_min_qty": 10,
