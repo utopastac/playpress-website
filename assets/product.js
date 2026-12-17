@@ -78,4 +78,18 @@ window.addEventListener("load", function(){
     document.body.style.top = '';
     window.scrollTo(0, parseInt(scrollY || '0') * -1);
   }
+
+  // Record this product for the Recently Viewed section
+  const recentEl = document.querySelector('[data-recent-product]');
+  if (recentEl) {
+    try {
+      const item = JSON.parse(recentEl.dataset.recentProduct);
+      if (item && item.handle) {
+        const key = 'playpress_recently_viewed';
+        const existing = JSON.parse(window.localStorage.getItem(key) || '[]');
+        const next = [item, ...existing.filter((p) => p && p.handle !== item.handle)].slice(0, 8);
+        window.localStorage.setItem(key, JSON.stringify(next));
+      }
+    } catch { /* ignore storage errors */ }
+  }
 });

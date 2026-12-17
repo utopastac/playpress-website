@@ -1,0 +1,47 @@
+{{ 'bundle-product-card.css' | asset_url | stylesheet_tag }}
+{{ 'recently-viewed.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'recently-viewed.js' | asset_url }}" defer></script>
+
+<section
+  is="recently-viewed"
+  class="recently-viewed"
+  data-current-handle="{{ product.handle | default: '' | escape }}"
+  data-max-items="{{ section.settings.max_items | default: 4 }}"
+  aria-labelledby="recently-viewed-title-{{ section.id }}"
+  hidden
+>
+  <div class="recently-viewed__inner">
+    <h2 id="recently-viewed-title-{{ section.id }}" class="heading-s">
+      {{ section.settings.title | default: 'Recently viewed' | escape }}
+    </h2>
+    <div class="recently-viewed__grid" data-recent-grid></div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Recently viewed",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "default": "Recently viewed"
+    },
+    {
+      "type": "range",
+      "id": "max_items",
+      "label": "Maximum sets shown",
+      "min": 2,
+      "max": 8,
+      "step": 1,
+      "default": 4
+    }
+  ],
+  "presets": [
+    {
+      "name": "Recently viewed"
+    }
+  ]
+}
+{% endschema %}

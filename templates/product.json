@@ -17,6 +17,13 @@
       "type": "product-recommendations",
       "settings": {}
     },
+    "recently_viewed": {
+      "type": "recently-viewed",
+      "settings": {
+        "title": "Recently viewed",
+        "max_items": 4
+      }
+    },
     "5c2acd23-9ab2-4c7c-a39d-3ea2357647fc": {
       "type": "gap",
       "settings": {
@@ -113,6 +120,7 @@
   "order": [
     "main",
     "recommendations",
+    "recently_viewed",
     "5c2acd23-9ab2-4c7c-a39d-3ea2357647fc",
     "93963ba8-9584-466d-a651-b88c93601f03",
     "92f62ae7-0038-4918-996d-3f5f645a44a2",

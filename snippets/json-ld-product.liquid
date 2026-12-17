@@ -19,6 +19,8 @@
   else
     assign shipping_rate = uk_charge_pounds
   endif
+  assign price_valid_until = 'now' | date: '%s' | plus: 31536000 | date: '%Y-%m-%d'
+  assign first_barcode = product.variants.first.barcode | strip
 -%}
 <script type="application/ld+json">
 {
@@ -40,6 +42,9 @@
   },
   {%- if product.variants.first.sku != blank %}
   "sku": {{ product.variants.first.sku | json }},
+  {%- endif %}
+  {%- if first_barcode != blank %}
+  "gtin": {{ first_barcode | json }},
   {%- endif %}
   {%- if review_count > 0 %}
   "aggregateRating": {
@@ -78,6 +83,8 @@
     "url": {{ shop.url | append: product.url | json }},
     "priceCurrency": {{ cart.currency.iso_code | json }},
     "price": {{ product.price | money_without_currency | strip_html | json }},
+    "priceValidUntil": {{ price_valid_until | json }},
+    "itemCondition": "https://schema.org/NewCondition",
     "availability": "https://schema.org/{% if product.available %}InStock{% else %}OutOfStock{% endif %}",
     "shippingDetails": {
       "@type": "OfferShippingDetails",
@@ -89,7 +96,30 @@
       "shippingDestination": {
         "@type": "DefinedRegion",
         "addressCountry": "GB"
+      },
+      "deliveryTime": {
+        "@type": "ShippingDeliveryTime",
+        "handlingTime": {
+          "@type": "QuantitativeValue",
+          "minValue": 0,
+          "maxValue": 1,
+          "unitCode": "DAY"
+        },
+        "transitTime": {
+          "@type": "QuantitativeValue",
+          "minValue": 1,
+          "maxValue": 2,
+          "unitCode": "DAY"
+        }
       }
+    },
+    "hasMerchantReturnPolicy": {
+      "@type": "MerchantReturnPolicy",
+      "applicableCountry": "GB",
+      "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+      "merchantReturnDays": 30,
+      "returnMethod": "https://schema.org/ReturnByMail",
+      "returnFees": "https://schema.org/ReturnShippingFees"
     },
     "seller": {
       "@type": "Organization",

@@ -1,0 +1,42 @@
+section[is="recently-viewed"] {
+  max-width: var(--container-wide);
+  margin: var(--space-4) auto;
+  padding-inline: var(--space-1-5);
+
+  @media (width >= 770px) {
+    padding-inline: var(--space-3);
+  }
+
+  &[hidden] {
+    display: none;
+  }
+
+  & h2 {
+    margin: 0 0 var(--space-2);
+    color: var(--color-blue-1000);
+  }
+
+  & .recently-viewed__grid {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(19rem, 62vw);
+    gap: var(--space-1-5);
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scroll-snap-type: x proximity;
+    padding-bottom: var(--space-0-5);
+
+    & > .bundle-card {
+      scroll-snap-align: start;
+    }
+
+    @media (width >= 770px) {
+      grid-auto-flow: row;
+      grid-auto-columns: auto;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-2);
+      overflow-x: visible;
+      padding-bottom: 0;
+    }
+  }
+}

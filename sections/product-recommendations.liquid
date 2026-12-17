@@ -45,6 +45,14 @@
 
         if (recommendations && recommendations.innerHTML.trim().length) {
           productRecommendationsSection.innerHTML = recommendations.innerHTML;
+          productRecommendationsSection.querySelectorAll('img.image-2').forEach((img2) => {
+            const markLoaded = () => img2.classList.add('is-loaded');
+            if (img2.complete && img2.naturalWidth > 0) {
+              markLoaded();
+            } else {
+              img2.addEventListener('load', markLoaded, { once: true });
+            }
+          });
         }
       })
       .catch(e => {

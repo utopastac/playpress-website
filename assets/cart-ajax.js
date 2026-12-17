@@ -643,6 +643,11 @@ window.addEventListener('load', () => {
     postage?.classList.toggle('cart-postage--met', met);
     postage?.classList.toggle('cart-postage--under', !met);
 
+    const postagePicker = document.querySelector('#cart-postage-picker');
+    if (postagePicker) {
+      postagePicker.hidden = met;
+    }
+
     if (message) {
       message.textContent = met
         ? "You've unlocked free UK delivery"

@@ -40,7 +40,10 @@
     <form method="post" action="/cart/add">
       <input type="hidden" name="id" value="{{ product.variants.first.id }}" />
       <input type="hidden" min="1" type="number" id="quantity" name="quantity" value="1"/>
-      <button type="submit" value="Add" class="add-to-cart">Add</button>
+      <button type="submit" value="Add" class="add-to-cart" aria-label="Add {{ product.title | escape }} to cart">
+        <span class="add-to-cart__label">Add</span>
+        <span class="add-to-cart__plus" aria-hidden="true">+</span>
+      </button>
     </form>
   </div>
   

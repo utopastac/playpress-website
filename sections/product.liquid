@@ -3,7 +3,21 @@
 {{ 'product.css' | asset_url | stylesheet_tag }}
 {{ 'gallery.css' | asset_url | stylesheet_tag }}
 
-<div is="product">
+<div
+  is="product"
+  data-recent-product='{
+    "id": {{ product.id }},
+    "variantId": {{ product.variants.first.id | default: 0 }},
+    "handle": {{ product.handle | json }},
+    "title": {{ product.title | json }},
+    "url": {{ product.url | json }},
+    "price": {{ product.price }},
+    "available": {{ product.available | json }},
+    "ageRange": {{ product.metafields.product.age_range | strip | json }},
+    "image": {{ product.featured_media | image_url: width: 600 | json }},
+    "image2": {% if product.media[1] %}{{ product.media[1] | image_url: width: 600 | json }}{% else %}""{% endif %}
+  }'
+>
   
   <div class="product-item" data-id="{{ product.variants.first.id }}" data-main-product="true">
     <section>
@@ -87,6 +101,12 @@
               <span data-dispatch-countdown>Order before 4pm for same-day Royal Mail 1st Class Tracked dispatch</span>
             </p>
             {%- assign product_collection_handles = product.collections | map: 'handle' -%}
+            {%- if product.tags contains 'mini' or product_collection_handles contains 'mini-sets' -%}
+              <p class="product-letterbox-note">
+                <span class="icon check" aria-hidden="true"></span>
+                <span>Fits through a letterbox</span>
+              </p>
+            {%- endif -%}
             {%- assign bundle_col = settings.mini_bundle_collection | default: collections['bundle-eligible'] -%}
             {%- assign bundle_page_live = true -%}
             {%- if settings.mini_bundle_url == blank and pages['buy-2-mini-sets-get-a-3rd-half-price'] == blank -%}
@@ -100,50 +120,6 @@
                 <span class="product-bundle-callout__text">{{ mini_bundle_offer_text }}</span>
                 <span class="icon arrow-right product-bundle-callout__arrow" aria-hidden="true"></span>
               </a>
-            {%- endif -%}
-            {%- assign free_delivery_threshold = settings.free_uk_delivery_threshold | default: 10 -%}
-            {%- assign free_delivery_threshold_cents = free_delivery_threshold | times: 100 -%}
-            {%- if cart.item_count > 0 and cart.total_price < free_delivery_threshold_cents -%}
-              {%- assign remaining_for_free = free_delivery_threshold_cents | minus: cart.total_price -%}
-              {%- assign cart_product_ids = cart.items | map: 'product_id' -%}
-              {%- assign nudge_product = blank -%}
-              {%- assign nudge_fit_price = blank -%}
-              {%- assign mini_sets = collections['mini-sets'] -%}
-              {%- if mini_sets != blank -%}
-                {%- for candidate in mini_sets.products -%}
-                  {%- unless cart_product_ids contains candidate.id -%}
-                    {%- if candidate.available and candidate.id != product.id and candidate.price >= remaining_for_free -%}
-                      {%- if nudge_fit_price == blank or candidate.price < nudge_fit_price -%}
-                        {%- assign nudge_product = candidate -%}
-                        {%- assign nudge_fit_price = candidate.price -%}
-                      {%- endif -%}
-                    {%- endif -%}
-                  {%- endunless -%}
-                {%- endfor -%}
-              {%- endif -%}
-              {%- if nudge_product != blank -%}
-                <div
-                  class="product-unlock-nudge product-item"
-                  data-id="{{ nudge_product.variants.first.id }}"
-                  data-nudge-price="{{ nudge_product.price }}"
-                  data-free-threshold="{{ free_delivery_threshold_cents }}"
-                >
-                  <a class="product-unlock-nudge__image" href="{{ nudge_product.url }}">
-                    <img
-                      src="{{ nudge_product.featured_image | default: nudge_product.featured_media | image_url: width: 180 }}"
-                      alt="{{ nudge_product.featured_media.alt | default: nudge_product.title | escape }}"
-                      width="180"
-                      height="120"
-                      loading="lazy"
-                    />
-                  </a>
-                  <div class="product-unlock-nudge__info">
-                    <a class="product-unlock-nudge__title" href="{{ nudge_product.url }}">{{ nudge_product.title }}</a>
-                    <p class="product-unlock-nudge__meta">{{ nudge_product.price | money }} <span>· Unlocks free UK delivery</span></p>
-                  </div>
-                  <button type="button" class="add-to-cart product-unlock-nudge__add">Add</button>
-                </div>
-              {%- endif -%}
             {%- endif -%}
           {%- endif -%}
           </div>

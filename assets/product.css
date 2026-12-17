@@ -390,6 +390,23 @@ div[is="product"] {
     }
   }
 
+  & .product-letterbox-note {
+    display: flex;
+    align-items: center;
+    gap: var(--space-1);
+    font-size: var(--text-body-4);
+    line-height: var(--leading-snug);
+    color: var(--color-text-muted);
+    margin: -1.2rem 0 var(--space-2);
+
+    & .icon {
+      flex-shrink: 0;
+      width: var(--space-2-5);
+      height: var(--space-2-5);
+      background: var(--color-green-1000);
+    }
+  }
+
   & .product-bundle-callout {
     display: flex;
     align-items: center;

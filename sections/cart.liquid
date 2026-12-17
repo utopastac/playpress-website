@@ -268,43 +268,26 @@
                   </div>
                 </div>
 
-                {%- if suggest_product != blank -%}
-                  {%- assign suggest_unlocks = false -%}
-                  {%- if suggest_product.price >= postage_remaining -%}
-                    {%- assign suggest_unlocks = true -%}
-                  {%- endif -%}
-                  <div
-                    class="cart-suggest"
-                    id="cart-suggest"
-                    data-product-id="{{ suggest_product.id }}"
-                    data-variant-id="{{ suggest_product.variants.first.id }}"
-                  >
-                    <a class="cart-suggest__image" href="{{ suggest_product.url }}">
-                      <img
-                        src="{{ suggest_product.featured_media | image_url: width: 180 }}"
-                        alt="{{ suggest_product.featured_media.alt | default: suggest_product.title | escape }}"
-                        width="{{ suggest_product.featured_media.width }}"
-                        height="{{ suggest_product.featured_media.height }}"
-                        loading="lazy"
-                      />
-                    </a>
-                    <div class="cart-suggest__info">
-                      <a class="cart-suggest__title" href="{{ suggest_product.url }}">{{ suggest_product.title }}</a>
-                      <p class="cart-suggest__meta">
-                        {{ suggest_product.price | money }}
-                        {%- if suggest_unlocks -%}
-                          <span>· Unlocks free delivery</span>
-                        {%- endif -%}
-                      </p>
-                    </div>
-                    <button
-                      type="button"
-                      class="add-to-cart cart-suggest__add"
-                      data-id="{{ suggest_product.variants.first.id }}"
-                    >
-                      Add
-                    </button>
-                  </div>
+                {%- assign cart_topup_col = settings.cart_easy_add_collection | default: collections['under-10'] | default: collections['under-11'] | default: collections['mini-sets'] -%}
+                {%- if cart_topup_col != blank and cart_topup_col.products_count > 0 -%}
+                  <button type="button" class="cart-topup-card" id="cart-postage-picker" data-open-topup-picker{% if postage_met %} hidden{% endif %}>
+                    <span class="cart-topup-card__thumbs" aria-hidden="true">
+                      {%- for p in cart_topup_col.products limit: 3 -%}
+                        <img
+                          src="{{ p.featured_media | image_url: width: 160 }}"
+                          alt=""
+                          width="80"
+                          height="54"
+                          loading="lazy"
+                        />
+                      {%- endfor -%}
+                    </span>
+                    <span class="cart-topup-card__info">
+                      <span class="cart-topup-card__title">Pick a gift under £10</span>
+                      <span class="cart-topup-card__meta">Sets from £6</span>
+                    </span>
+                    <span class="cart-topup-card__cta">Browse →</span>
+                  </button>
                 {%- endif -%}
               </div>
               {%- assign bundle_eligible_col = settings.mini_bundle_collection | default: collections['bundle-eligible'] -%}

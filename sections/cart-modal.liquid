@@ -1,5 +1,6 @@
 {{ 'cart-item.css' | asset_url | stylesheet_tag }}
 {{ 'cart-modal.css' | asset_url | stylesheet_tag }}
+{{ 'bundle-product-card.css' | asset_url | stylesheet_tag }}
 
 {%- assign free_delivery_threshold = settings.free_uk_delivery_threshold | default: 10 -%}
 {%- assign free_delivery_threshold_cents = free_delivery_threshold | times: 100 -%}
@@ -34,6 +35,7 @@
       </button>
     </header>
 
+    {%- assign topup_col = settings.cart_easy_add_collection | default: collections['under-10'] | default: collections['under-11'] | default: collections['mini-sets'] -%}
     <div class="cart-drawer__postage" id="cart-drawer-postage">
       <div class="cart-drawer__postage-status">
         <div class="icon check cart-drawer__postage-check" aria-hidden="true"></div>
@@ -42,19 +44,26 @@
           <span class="cart-drawer__postage-fill" id="cart-drawer-postage-fill" style="width: 0%;"></span>
         </div>
       </div>
-      <div class="cart-drawer__suggest" id="cart-drawer-suggest" hidden>
-        <a class="cart-drawer__suggest-image" id="cart-drawer-suggest-link" href="#">
-          <img id="cart-drawer-suggest-img" src="" alt="" width="120" height="120" loading="lazy" />
-        </a>
-        <div class="cart-drawer__suggest-info">
-          <a class="cart-drawer__suggest-title" id="cart-drawer-suggest-title" href="#"></a>
-          <p class="cart-drawer__suggest-meta" id="cart-drawer-suggest-meta"></p>
-        </div>
-        <button type="button" class="cart-drawer__suggest-add" id="cart-drawer-suggest-add">Add</button>
-      </div>
-      <a href="/collections/under-10" class="cart-drawer__under-ten-link" id="cart-drawer-under-ten" hidden>
-        Or browse all gifts under £10 →
-      </a>
+      {%- if topup_col != blank and topup_col.products_count > 0 -%}
+        <button type="button" class="cart-topup-card" id="cart-drawer-under-ten" data-open-topup-picker hidden>
+          <span class="cart-topup-card__thumbs" aria-hidden="true">
+            {%- for p in topup_col.products limit: 3 -%}
+              <img
+                src="{{ p.featured_media | image_url: width: 160 }}"
+                alt=""
+                width="80"
+                height="54"
+                loading="lazy"
+              />
+            {%- endfor -%}
+          </span>
+          <span class="cart-topup-card__info">
+            <span class="cart-topup-card__title">Pick a gift under £10</span>
+            <span class="cart-topup-card__meta">Sets from £6</span>
+          </span>
+          <span class="cart-topup-card__cta">Browse →</span>
+        </button>
+      {%- endif -%}
     </div>
 
     {%- assign bundle_eligible_col = settings.mini_bundle_collection | default: collections['bundle-eligible'] -%}
@@ -169,7 +178,6 @@
 </div>
 
 {%- if settings.enable_mini_bundle_promo and bundle_page_live and bundle_eligible_col != blank and bundle_eligible_col.products_count > 0 -%}
-  {{ 'bundle-product-card.css' | asset_url | stylesheet_tag }}
   <div class="bundle-picker" id="bundle-picker-modal" aria-hidden="true">
     <div class="bundle-picker__backdrop" data-picker-close></div>
     <div class="bundle-picker__panel" role="dialog" aria-modal="true" aria-labelledby="bundle-picker-title">
@@ -181,6 +189,27 @@
       </header>
       <div class="bundle-picker__grid">
         {%- for p in bundle_eligible_col.products -%}
+          {%- if p.available and p.variants.first != blank -%}
+            {%- render 'bundle-product-card', product: p, mode: 'picker' -%}
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+    </div>
+  </div>
+{%- endif -%}
+
+{%- if topup_col != blank and topup_col.products_count > 0 -%}
+  <div class="bundle-picker" id="topup-picker-modal" aria-hidden="true">
+    <div class="bundle-picker__backdrop" data-picker-close></div>
+    <div class="bundle-picker__panel" role="dialog" aria-modal="true" aria-labelledby="topup-picker-title">
+      <header class="bundle-picker__header">
+        <h2 id="topup-picker-title" class="heading-s">Pick a gift to unlock free delivery</h2>
+        <button type="button" class="bundle-picker__close" data-picker-close aria-label="Close">
+          <div class="icon close" aria-hidden="true"></div>
+        </button>
+      </header>
+      <div class="bundle-picker__grid">
+        {%- for p in topup_col.products limit: 24 -%}
           {%- if p.available and p.variants.first != blank -%}
             {%- render 'bundle-product-card', product: p, mode: 'picker' -%}
           {%- endif -%}
