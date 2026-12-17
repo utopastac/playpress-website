@@ -1,0 +1,85 @@
+{%- comment -%}
+  Shared product card used by mini-bundle-builder and the cart bundle picker modal.
+  Parameters:
+    - product: Shopify product object (required)
+    - mode: 'builder' (default, includes quantity badge + stepper) or 'picker' (1-tap + Add to cart)
+{%- endcomment -%}
+{%- liquid
+  assign card_mode = mode | default: 'builder'
+  assign variant_id = product.variants.first.id
+  assign thumb_url = product.featured_media | image_url: width: 300
+-%}
+<article
+  class="bundle-card"
+  {%- if card_mode == 'builder' %}
+    data-bundle-card
+    data-variant-id="{{ variant_id }}"
+    data-title="{{ product.title | escape }}"
+    data-price="{{ product.price }}"
+    data-image="{{ thumb_url }}"
+  {%- endif %}
+>
+  <a class="bundle-card__link" href="{{ product.url }}"{% if card_mode == 'builder' %} data-bundle-card-link{% endif %}>
+    <div class="bundle-card__image">
+      <img
+        src="{{ product.featured_media | image_url: width: 600 }}"
+        srcset="{{ product.featured_media | image_url: width: 300 }} 300w, {{ product.featured_media | image_url: width: 450 }} 450w, {{ product.featured_media | image_url: width: 600 }} 600w"
+        sizes="(max-width: 769px) 48vw, 25vw"
+        alt="{{ product.featured_media.alt | default: product.title | escape }}"
+        class="image-1"
+        width="600"
+        height="400"
+        loading="lazy"
+      />
+      {%- for media in product.media offset:1 limit:1 -%}
+        <img
+          src="{{ media | image_url: width: 600 }}"
+          srcset="{{ media | image_url: width: 300 }} 300w, {{ media | image_url: width: 450 }} 450w, {{ media | image_url: width: 600 }} 600w"
+          sizes="(max-width: 769px) 48vw, 25vw"
+          alt="{{ media.alt | default: product.title | escape }}"
+          class="image-2"
+          width="600"
+          height="400"
+          loading="lazy"
+        />
+      {%- endfor -%}
+      {%- if product.metafields.product.age_range != blank -%}
+        <div class="age-watermark" aria-label="Ages {{ product.metafields.product.age_range | strip }}">
+          {{ product.metafields.product.age_range | strip }}
+        </div>
+      {%- endif -%}
+      {%- if card_mode == 'builder' -%}
+        <span class="bundle-card__badge" data-card-badge hidden>×0</span>
+      {%- endif -%}
+    </div>
+    <div class="bundle-card__info">
+      <h3>{{ product.title }}</h3>
+      <p class="bundle-card__price">{{ product.price | money }}</p>
+    </div>
+  </a>
+
+  <div class="bundle-card__controls">
+    {%- if card_mode == 'picker' -%}
+      <button
+        type="button"
+        class="bundle-card__add"
+        data-picker-add="{{ variant_id }}"
+      >
+        + Add to cart
+      </button>
+    {%- else -%}
+      <button
+        type="button"
+        class="bundle-card__add"
+        data-bundle-add
+      >
+        + Add to cart
+      </button>
+      <div class="bundle-card__stepper" data-bundle-stepper hidden>
+        <button type="button" class="bundle-card__step-btn" data-bundle-dec aria-label="Remove one {{ product.title | escape }}">−</button>
+        <span class="bundle-card__step-qty" data-card-qty>0</span>
+        <button type="button" class="bundle-card__step-btn" data-bundle-inc aria-label="Add one more {{ product.title | escape }}">+</button>
+      </div>
+    {%- endif -%}
+  </div>
+</article>

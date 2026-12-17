@@ -72,7 +72,7 @@
         hidden
       >
         <p class="cart-drawer__bundle-nudge-text">{{ settings.mini_bundle_cart_nudge_text | default: 'Add 1 more Mini Set to get it half price!' }}</p>
-        <a href="{{ mini_bundle_url }}" class="cart-drawer__bundle-nudge-link">Pick one →</a>
+        <button type="button" class="cart-drawer__bundle-nudge-link" data-open-bundle-picker>Pick one →</button>
       </div>
     {%- endif -%}
 
@@ -167,3 +167,25 @@
     </footer>
   </aside>
 </div>
+
+{%- if settings.enable_mini_bundle_promo and bundle_page_live and bundle_eligible_col != blank and bundle_eligible_col.products_count > 0 -%}
+  {{ 'bundle-product-card.css' | asset_url | stylesheet_tag }}
+  <div class="bundle-picker" id="bundle-picker-modal" aria-hidden="true">
+    <div class="bundle-picker__backdrop" data-picker-close></div>
+    <div class="bundle-picker__panel" role="dialog" aria-modal="true" aria-labelledby="bundle-picker-title">
+      <header class="bundle-picker__header">
+        <h2 id="bundle-picker-title" class="heading-s">Pick your third set</h2>
+        <button type="button" class="bundle-picker__close" data-picker-close aria-label="Close">
+          <div class="icon close" aria-hidden="true"></div>
+        </button>
+      </header>
+      <div class="bundle-picker__grid">
+        {%- for p in bundle_eligible_col.products -%}
+          {%- if p.available and p.variants.first != blank -%}
+            {%- render 'bundle-product-card', product: p, mode: 'picker' -%}
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+    </div>
+  </div>
+{%- endif -%}

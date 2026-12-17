@@ -328,7 +328,7 @@
                   {% unless cart_mini_qty == 2 and cart.total_discount == 0 %}hidden{% endunless %}
                 >
                   <p class="cart-bundle-nudge__text">{{ settings.mini_bundle_cart_nudge_text | default: 'Add 1 more Mini Set to get it half price!' }}</p>
-                  <a href="{{ mini_bundle_url }}" class="cart-bundle-nudge__link">Pick one →</a>
+                  <button type="button" class="cart-bundle-nudge__link" data-open-bundle-picker>Pick one →</button>
                 </div>
               {%- endif -%}
             </div>

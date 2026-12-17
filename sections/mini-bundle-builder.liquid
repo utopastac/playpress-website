@@ -1,3 +1,4 @@
+{{ 'bundle-product-card.css' | asset_url | stylesheet_tag }}
 {{ 'mini-bundle-builder.css' | asset_url | stylesheet_tag }}
 <script src="{{ 'mini-bundle-builder.js' | asset_url }}" defer></script>
 
@@ -59,68 +60,7 @@
       <div class="mini-bundle__grid">
         {%- for product in bundle_collection.products -%}
           {%- if product.available and product.variants.first != blank -%}
-            {%- assign variant_id = product.variants.first.id -%}
-            {%- assign thumb_url = product.featured_media | image_url: width: 300 -%}
-            <article
-              class="mini-bundle__card"
-              data-bundle-card
-              data-variant-id="{{ variant_id }}"
-              data-title="{{ product.title | escape }}"
-              data-price="{{ product.price }}"
-              data-image="{{ thumb_url }}"
-            >
-              <a class="mini-bundle__card-link" href="{{ product.url }}">
-                <div class="mini-bundle__image">
-                  <img
-                    src="{{ product.featured_media | image_url: width: 600 }}"
-                    srcset="{{ product.featured_media | image_url: width: 300 }} 300w, {{ product.featured_media | image_url: width: 450 }} 450w, {{ product.featured_media | image_url: width: 600 }} 600w"
-                    sizes="(max-width: 769px) 48vw, 25vw"
-                    alt="{{ product.featured_media.alt | default: product.title | escape }}"
-                    class="image-1"
-                    width="600"
-                    height="400"
-                    loading="lazy"
-                  />
-                  {%- for media in product.media offset:1 limit:1 -%}
-                    <img
-                      src="{{ media | image_url: width: 600 }}"
-                      srcset="{{ media | image_url: width: 300 }} 300w, {{ media | image_url: width: 450 }} 450w, {{ media | image_url: width: 600 }} 600w"
-                      sizes="(max-width: 769px) 48vw, 25vw"
-                      alt="{{ media.alt | default: product.title | escape }}"
-                      class="image-2"
-                      width="600"
-                      height="400"
-                      loading="lazy"
-                    />
-                  {%- endfor -%}
-                  {%- if product.metafields.product.age_range != blank -%}
-                    <div class="age-watermark" aria-label="Ages {{ product.metafields.product.age_range | strip }}">
-                      {{ product.metafields.product.age_range | strip }}
-                    </div>
-                  {%- endif -%}
-                  <span class="mini-bundle__badge" data-card-badge hidden>×0</span>
-                </div>
-                <div class="mini-bundle__info">
-                  <h3>{{ product.title }}</h3>
-                  <p class="mini-bundle__price">{{ product.price | money }}</p>
-                </div>
-              </a>
-
-              <div class="mini-bundle__controls">
-                <button
-                  type="button"
-                  class="mini-bundle__add"
-                  data-bundle-add
-                >
-                  + Add to cart
-                </button>
-                <div class="mini-bundle__stepper" data-bundle-stepper hidden>
-                  <button type="button" class="mini-bundle__step-btn" data-bundle-dec aria-label="Remove one {{ product.title | escape }}">−</button>
-                  <span class="mini-bundle__step-qty" data-card-qty>0</span>
-                  <button type="button" class="mini-bundle__step-btn" data-bundle-inc aria-label="Add one more {{ product.title | escape }}">+</button>
-                </div>
-              </div>
-            </article>
+            {%- render 'bundle-product-card', product: product, mode: 'builder' -%}
           {%- endif -%}
         {%- endfor -%}
       </div>

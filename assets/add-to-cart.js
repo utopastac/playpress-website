@@ -25,6 +25,7 @@ window.addEventListener('load', () => {
   const drawerSuggestAddBtn = document.querySelector('#cart-drawer-suggest-add');
   const drawerUnderTenEl = document.querySelector('#cart-drawer-under-ten');
   const drawerBundleNudgeEl = document.querySelector('#cart-drawer-bundle-nudge');
+  const bundlePickerEl = document.querySelector('#bundle-picker-modal');
 
   let miniProducts = [];
   try {
@@ -46,8 +47,81 @@ window.addEventListener('load', () => {
   cartBackdrop?.addEventListener('click', hideModal);
 
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && cartModal?.classList.contains('is-visible')) {
-      hideModal();
+    if (e.key === 'Escape') {
+      if (bundlePickerEl?.classList.contains('is-open')) {
+        closeBundlePicker();
+        return;
+      }
+      if (cartModal?.classList.contains('is-visible')) {
+        hideModal();
+      }
+    }
+  });
+
+  function openBundlePicker() {
+    if (!bundlePickerEl) { return; }
+    bundlePickerEl.querySelectorAll('img.image-2:not(.is-loaded)').forEach((img2) => {
+      const markLoaded = () => img2.classList.add('is-loaded');
+      if (img2.complete && img2.naturalWidth > 0) {
+        markLoaded();
+      } else {
+        img2.addEventListener('load', markLoaded, { once: true });
+      }
+    });
+    bundlePickerEl.classList.add('is-open');
+    bundlePickerEl.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeBundlePicker() {
+    if (!bundlePickerEl || !bundlePickerEl.classList.contains('is-open')) { return; }
+    bundlePickerEl.classList.remove('is-open');
+    bundlePickerEl.setAttribute('aria-hidden', 'true');
+    if (!cartModal?.classList.contains('is-visible')) {
+      document.body.style.overflow = '';
+    }
+  }
+
+  document.addEventListener('click', async (e) => {
+    if (e.target.closest('[data-open-bundle-picker]')) {
+      e.preventDefault();
+      openBundlePicker();
+      return;
+    }
+
+    if (e.target.closest('#bundle-picker-modal [data-picker-close]')) {
+      closeBundlePicker();
+      return;
+    }
+
+    const pickerAddBtn = e.target.closest('[data-picker-add]');
+    if (!pickerAddBtn || pickerAddBtn.disabled) { return; }
+
+    const variantId = pickerAddBtn.dataset.pickerAdd;
+    if (!variantId) { return; }
+
+    pickerAddBtn.classList.add('button-loading');
+    pickerAddBtn.disabled = true;
+
+    try {
+      const addRes = await fetch(cartAddUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({ items: [{ id: Number(variantId), quantity: 1 }] }),
+      });
+      if (!addRes.ok) { throw new Error('Picker add failed'); }
+      const cartRes = await fetch(cartUrl, { headers: { Accept: 'application/json' } });
+      if (!cartRes.ok) { throw new Error('Cart fetch failed'); }
+      const cart = await cartRes.json();
+
+      closeBundlePicker();
+      updateHeaderPrices(cart);
+      renderDrawer(cart);
+    } catch (err) {
+      console.error(err);
+    } finally {
+      pickerAddBtn.classList.remove('button-loading');
+      pickerAddBtn.disabled = false;
     }
   });
 

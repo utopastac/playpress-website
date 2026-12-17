@@ -314,7 +314,7 @@ function initMiniBundleBuilder(root) {
       }
     }
 
-    card.querySelector('.mini-bundle__card-link')?.addEventListener('click', (e) => {
+    card.querySelector('[data-bundle-card-link]')?.addEventListener('click', (e) => {
       if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || !qvModal) return;
       const data = productDataMap[String(variantId)];
       if (!data) return;

@@ -102,6 +102,12 @@ window.addEventListener('load', () => {
     goToCheckout();
   });
 
+  window.addEventListener('cart:updated', (e) => {
+    if (e.detail) {
+      updateCartSummary(e.detail);
+    }
+  });
+
   fetch(cartJsUrl, { headers: { Accept: 'application/json' } })
     .then(res => { if (!res.ok) { throw new Error('Cart fetch failed'); } return res.json(); })
     .then(cart => {
