@@ -74,12 +74,12 @@ nav[is="menu"] {
 
           & .dropdown__cols {
             display: grid;
-            grid-template-columns: 19rem 35rem;
+            grid-template-columns: 19rem 32.6rem;
             gap: var(--space-3);
             align-items: stretch;
 
             @media (width >= 1080px) {
-              grid-template-columns: 18rem 35rem 25rem;
+              grid-template-columns: 18rem 32.6rem 25rem;
             }
           }
 
