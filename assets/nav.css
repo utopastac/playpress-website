@@ -76,7 +76,7 @@ nav[is="menu"] {
             display: grid;
             grid-template-columns: 19rem 35rem;
             gap: var(--space-3);
-            align-items: start;
+            align-items: stretch;
 
             @media (width >= 1080px) {
               grid-template-columns: 18rem 35rem 25rem;
@@ -98,7 +98,7 @@ nav[is="menu"] {
             border-inline-start: 1px solid var(--color-border);
             display: flex;
             flex-direction: column;
-            gap: var(--space-2);
+            gap: var(--space-3);
           }
 
           & .dropdown__promo {
@@ -112,6 +112,14 @@ nav[is="menu"] {
             color: var(--color-white);
             text-decoration: none;
             transition: transform 0.16s var(--ease-standard), box-shadow 0.16s var(--ease-standard);
+
+            &.dropdown__promo--red {
+              background: #a81e37;
+            }
+
+            &.dropdown__promo--green {
+              background: #1d5e4d;
+            }
 
             &.has-image {
               padding: 0;

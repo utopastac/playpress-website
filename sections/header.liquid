@@ -52,7 +52,7 @@
               {%- if section.settings.shop_promo_enable and section.settings.shop_promo_title != blank -%}
                 <a
                   href="{{ section.settings.shop_promo_url | default: '/pages/buy-2-mini-sets-get-a-3rd-half-price' }}"
-                  class="dropdown__promo{% if section.settings.shop_promo_image != blank %} has-image{% endif %}"
+                  class="dropdown__promo dropdown__promo--{{ section.settings.shop_promo_theme | default: 'navy' }}{% if section.settings.shop_promo_image != blank %} has-image{% endif %}"
                 >
                   {%- if section.settings.shop_promo_image != blank -%}
                     <div class="dropdown__promo-media">
@@ -78,45 +78,64 @@
               <div class="dropdown__tile-group">
                 <h4 is="label">Shop by age</h4>
                 <div class="dropdown__tiles">
-                  <a href="/collections/3" class="dropdown__tile">
-                    <span class="dropdown__tile-title">Ages 3+</span>
-                  </a>
-                  <a href="/collections/4-5" class="dropdown__tile">
-                    <span class="dropdown__tile-title">Ages 4+</span>
-                  </a>
-                  <a href="/collections/ages-6-8" class="dropdown__tile">
-                    <span class="dropdown__tile-title">Ages 6+</span>
-                  </a>
-                  <a href="/collections/8" class="dropdown__tile">
-                    <span class="dropdown__tile-title">Ages 8+</span>
-                  </a>
+                  {%- assign age_menu = linklists[section.settings.shop_age_menu] -%}
+                  {%- if age_menu != blank and age_menu.links.size > 0 -%}
+                    {%- for link in age_menu.links -%}
+                      <a href="{{ link.url }}" class="dropdown__tile">
+                        <span class="dropdown__tile-title">{{ link.title }}</span>
+                      </a>
+                    {%- endfor -%}
+                  {%- else -%}
+                    <a href="/collections/3" class="dropdown__tile">
+                      <span class="dropdown__tile-title">Ages 3+</span>
+                    </a>
+                    <a href="/collections/4-5" class="dropdown__tile">
+                      <span class="dropdown__tile-title">Ages 4+</span>
+                    </a>
+                    <a href="/collections/ages-6-8" class="dropdown__tile">
+                      <span class="dropdown__tile-title">Ages 6+</span>
+                    </a>
+                    <a href="/collections/8" class="dropdown__tile">
+                      <span class="dropdown__tile-title">Ages 8+</span>
+                    </a>
+                  {%- endif -%}
                 </div>
               </div>
 
               <div class="dropdown__tile-group">
                 <h4 is="label">Shop by price</h4>
                 <div class="dropdown__tiles">
-                  <a href="/collections/under-11" class="dropdown__tile">
-                    <span class="dropdown__tile-title">£6–£8</span>
-                  </a>
-                  <a href="/collections/under-10" class="dropdown__tile">
-                    <span class="dropdown__tile-title">Under £10</span>
-                  </a>
-                  <a href="/collections/price-10-15" class="dropdown__tile">
-                    <span class="dropdown__tile-title">£10–£15</span>
-                  </a>
-                  <a href="/collections/price-15" class="dropdown__tile">
-                    <span class="dropdown__tile-title">£15+</span>
-                  </a>
+                  {%- assign price_menu = linklists[section.settings.shop_price_menu] -%}
+                  {%- if price_menu != blank and price_menu.links.size > 0 -%}
+                    {%- for link in price_menu.links -%}
+                      <a href="{{ link.url }}" class="dropdown__tile">
+                        <span class="dropdown__tile-title">{{ link.title }}</span>
+                      </a>
+                    {%- endfor -%}
+                  {%- else -%}
+                    <a href="/collections/under-11" class="dropdown__tile">
+                      <span class="dropdown__tile-title">£6–£8</span>
+                    </a>
+                    <a href="/collections/under-10" class="dropdown__tile">
+                      <span class="dropdown__tile-title">Under £10</span>
+                    </a>
+                    <a href="/collections/price-10-15" class="dropdown__tile">
+                      <span class="dropdown__tile-title">£10–£15</span>
+                    </a>
+                    <a href="/collections/price-15" class="dropdown__tile">
+                      <span class="dropdown__tile-title">£15+</span>
+                    </a>
+                  {%- endif -%}
                 </div>
               </div>
             </div>
             {%- assign nav_bestsellers_col = section.settings.shop_bestsellers_collection | default: collections['best-sellers'] -%}
+            {%- assign nav_bestsellers_limit = section.settings.shop_bestsellers_limit | default: 5 -%}
             {%- if nav_bestsellers_col != blank and nav_bestsellers_col.products_count > 0 -%}
               <div class="dropdown__bestsellers">
                 <h4 is="label">{{ section.settings.shop_bestsellers_heading | default: 'Best sellers' | escape }}</h4>
                 <ul class="dropdown__products">
-                  {%- for product in nav_bestsellers_col.products limit: 5 -%}
+                  {%- for product in nav_bestsellers_col.products limit: nav_bestsellers_limit -%}
                     <li>
                       <a href="{{ product.url }}" class="dropdown__product">
                         <img
@@ -248,9 +267,36 @@
       "default": "Mix & match your favourites"
     },
     {
+      "type": "select",
+      "id": "shop_promo_theme",
+      "label": "Promo card colour",
+      "default": "navy",
+      "options": [
+        { "value": "navy", "label": "Playpress Navy" },
+        { "value": "red", "label": "Festive Red" },
+        { "value": "green", "label": "Forest Green" }
+      ]
+    },
+    {
       "type": "url",
       "id": "shop_promo_url",
       "label": "Link URL"
+    },
+    {
+      "type": "header",
+      "content": "Shop dropdown age & price tiles"
+    },
+    {
+      "type": "link_list",
+      "id": "shop_age_menu",
+      "label": "Shop by age menu (optional)",
+      "info": "Leave blank to use the default Ages 3+, 4+, 6+, 8+ tiles."
+    },
+    {
+      "type": "link_list",
+      "id": "shop_price_menu",
+      "label": "Shop by price menu (optional)",
+      "info": "Leave blank to use the default £6–£8, Under £10, £10–£15, £15+ tiles."
     },
     {
       "type": "header",
@@ -267,6 +313,15 @@
       "id": "shop_bestsellers_collection",
       "label": "Best sellers collection",
       "info": "Defaults to best-sellers. Set the collection's Sort to 'Best selling' in Shopify Admin for live top sellers."
+    },
+    {
+      "type": "range",
+      "id": "shop_bestsellers_limit",
+      "label": "Number of products",
+      "min": 3,
+      "max": 7,
+      "step": 1,
+      "default": 5
     }
   ],
   "blocks": [
