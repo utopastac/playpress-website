@@ -54,7 +54,21 @@
           <section id="cart-table"{% if cart.item_count == 0 %} hidden{% endif %}>
             <ul>
               {%- if cart.item_count > 0 -%}
+                {%- assign seen_variant_ids = ',' -%}
                 {%- for item in cart.items -%}
+                  {%- assign variant_token = ',' | append: item.variant_id | append: ',' -%}
+                  {%- if seen_variant_ids contains variant_token -%}{%- continue -%}{%- endif -%}
+                  {%- assign seen_variant_ids = seen_variant_ids | append: item.variant_id | append: ',' -%}
+                  {%- assign grouped_qty = 0 -%}
+                  {%- assign grouped_original = 0 -%}
+                  {%- assign grouped_final = 0 -%}
+                  {%- for sibling in cart.items -%}
+                    {%- if sibling.variant_id == item.variant_id -%}
+                      {%- assign grouped_qty = grouped_qty | plus: sibling.quantity -%}
+                      {%- assign grouped_original = grouped_original | plus: sibling.original_line_price -%}
+                      {%- assign grouped_final = grouped_final | plus: sibling.final_line_price -%}
+                    {%- endif -%}
+                  {%- endfor -%}
                   <li class="cart-item" data-key="{{ item.key }}" data-variant-id="{{ item.variant_id }}" data-product-id="{{ item.product_id }}">
                     <div class="image">
                       <a href="{{ item.url | within: collections.all }}">
@@ -73,13 +87,13 @@
                         <a href="{{ item.url | within: collections.all }}">{{ item.product.title }}</a>
                       </div>
                       <div class="meta">
-                        {% render 'cart-quantity-control', id: item.id, value: item.quantity %}
+                        {% render 'cart-quantity-control', id: item.id, value: grouped_qty %}
                         <div class="price">
-                          {%- if item.original_line_price > item.final_line_price -%}
-                            <span class="price-original">{{ item.original_line_price | money }}</span>
-                            <span class="price-discounted">{{ item.final_line_price | money }}</span>
+                          {%- if grouped_original > grouped_final -%}
+                            <span class="price-original">{{ grouped_original | money }}</span>
+                            <span class="price-discounted">{{ grouped_final | money }}</span>
                           {%- else -%}
-                            {{ item.final_line_price | money }}
+                            {{ grouped_final | money }}
                           {%- endif -%}
                         </div>
                         <div class="actions">
@@ -294,7 +308,8 @@
                 {%- endif -%}
               </div>
               {%- if settings.enable_mini_bundle_promo -%}
-                {%- assign mini_product_ids = collections['mini-sets'].products | map: 'id' -%}
+                {%- assign bundle_eligible_col = collections['bundle-eligible'] | default: collections['mini-sets'] -%}
+                {%- assign mini_product_ids = bundle_eligible_col.products | map: 'id' -%}
                 {%- assign cart_mini_qty = 0 -%}
                 {%- for item in cart.items -%}
                   {%- if mini_product_ids contains item.product_id -%}
@@ -305,10 +320,10 @@
                   class="cart-bundle-nudge"
                   id="cart-bundle-nudge"
                   data-mini-product-ids="{{ mini_product_ids | join: ',' }}"
-                  {% unless cart_mini_qty == 2 %}hidden{% endunless %}
+                  {% unless cart_mini_qty == 2 and cart.total_discount == 0 %}hidden{% endunless %}
                 >
                   <p class="cart-bundle-nudge__text">Add 1 more Mini Set to get it <strong>half price</strong>!</p>
-                  <a href="/collections/mini-sets" class="cart-bundle-nudge__link">Pick one →</a>
+                  <a href="{{ bundle_eligible_col.url | default: '/collections/mini-sets' }}" class="cart-bundle-nudge__link">Pick one →</a>
                 </div>
               {%- endif -%}
             </div>

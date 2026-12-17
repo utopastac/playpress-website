@@ -87,7 +87,11 @@
               <span data-dispatch-countdown>Order before 4pm for same-day Royal Mail 1st Class Tracked dispatch</span>
             </p>
             {%- assign product_collection_handles = product.collections | map: 'handle' -%}
-            {%- if settings.enable_mini_bundle_promo and product_collection_handles contains 'mini-sets' -%}
+            {%- assign bundle_handle = 'bundle-eligible' -%}
+            {%- if collections['bundle-eligible'] == blank -%}
+              {%- assign bundle_handle = 'mini-sets' -%}
+            {%- endif -%}
+            {%- if settings.enable_mini_bundle_promo and product_collection_handles contains bundle_handle -%}
               {%- assign mini_bundle_url = settings.mini_bundle_url | default: '/pages/buy-2-mini-sets-get-a-3rd-half-price' -%}
               <a class="product-bundle-callout" href="{{ mini_bundle_url }}">
                 <span class="product-bundle-callout__badge">Offer</span>

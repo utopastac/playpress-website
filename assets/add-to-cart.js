@@ -33,7 +33,10 @@ window.addEventListener('load', () => {
   } catch { /* ignore invalid JSON */ }
 
   const cartUrl = cartModal?.dataset.cartUrl ?? '/cart.js';
+  const cartAddUrl = '/cart/add.js';
+  const cartUpdateUrl = '/cart/update.js';
   const cartChangeUrl = cartModal?.dataset.cartChangeUrl ?? '/cart/change.js';
+  let drawerGroups = new Map();
   const postageThresholdCents = Number(cartModal?.dataset.postageThreshold) || 1000;
   const postageThresholdLabel = cartModal?.dataset.postageThresholdLabel || '£10';
   const ukShippingCents = Number(cartModal?.dataset.ukShippingCents) || 0;
@@ -94,19 +97,21 @@ window.addEventListener('load', () => {
 
   drawerItemsEl?.addEventListener('click', (e) => {
     const row = e.target.closest('.cart-item');
-    const key = row?.dataset.key;
-    if (!row || !key || row.classList.contains('is-loading')) { return; }
+    const variantId = row?.dataset.variantId;
+    if (!row || !variantId || row.classList.contains('is-loading')) { return; }
 
     if (e.target.closest('.remove-item')) {
-      updateDrawerItem(row, key, 0);
+      removeDrawerVariant(row, variantId);
       return;
     }
 
     const qtyBtn = e.target.closest('.quantity button');
     if (qtyBtn) {
-      const currentQty = Number(row.dataset.qty) || 1;
-      const nextQty = qtyBtn.classList.contains('plus') ? currentQty + 1 : Math.max(0, currentQty - 1);
-      updateDrawerItem(row, key, nextQty);
+      if (qtyBtn.classList.contains('plus')) {
+        incrementDrawerVariant(row, variantId);
+      } else {
+        decrementDrawerVariant(row, variantId);
+      }
     }
   });
 
@@ -138,13 +143,86 @@ window.addEventListener('load', () => {
     }
   }
 
-  async function updateDrawerItem(row, key, quantity) {
+  function groupCartItems(items) {
+    const byVariant = new Map();
+    (items ?? []).forEach((item) => {
+      const variantKey = String(item.variant_id);
+      const finalPrice = item.final_line_price ?? item.line_price ?? 0;
+      const originalPrice = item.original_line_price ?? finalPrice;
+      const existing = byVariant.get(variantKey);
+      if (existing) {
+        existing.quantity += item.quantity;
+        existing.final_line_price += finalPrice;
+        existing.original_line_price += originalPrice;
+        existing.lines.push({ key: item.key, quantity: item.quantity });
+      } else {
+        byVariant.set(variantKey, {
+          ...item,
+          final_line_price: finalPrice,
+          original_line_price: originalPrice,
+          lines: [{ key: item.key, quantity: item.quantity }],
+        });
+      }
+    });
+    return Array.from(byVariant.values());
+  }
+
+  async function removeDrawerVariant(row, variantId) {
+    const group = drawerGroups.get(String(variantId));
+    if (!group) { return; }
     row.classList.add('is-loading');
     try {
+      const updates = {};
+      group.lines.forEach((l) => { updates[l.key] = 0; });
+      const res = await fetch(cartUpdateUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({ updates }),
+      });
+      if (!res.ok) { throw new Error('Cart update failed'); }
+      const cart = await res.json();
+      updateHeaderPrices(cart);
+      renderDrawer(cart);
+    } catch (err) {
+      console.error(err);
+      row.classList.remove('is-loading');
+    }
+  }
+
+  async function incrementDrawerVariant(row, variantId) {
+    row.classList.add('is-loading');
+    try {
+      const addRes = await fetch(cartAddUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({ items: [{ id: Number(variantId), quantity: 1 }] }),
+      });
+      if (!addRes.ok) { throw new Error('Cart add failed'); }
+      const cartRes = await fetch(cartUrl, { headers: { Accept: 'application/json' } });
+      if (!cartRes.ok) { throw new Error('Cart fetch failed'); }
+      const cart = await cartRes.json();
+      updateHeaderPrices(cart);
+      renderDrawer(cart);
+    } catch (err) {
+      console.error(err);
+      row.classList.remove('is-loading');
+    }
+  }
+
+  async function decrementDrawerVariant(row, variantId) {
+    const group = drawerGroups.get(String(variantId));
+    if (!group) { return; }
+    if (group.quantity <= 1) {
+      removeDrawerVariant(row, variantId);
+      return;
+    }
+    row.classList.add('is-loading');
+    try {
+      const target = group.lines[group.lines.length - 1];
       const res = await fetch(cartChangeUrl, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({ id: key, quantity }),
+        body: JSON.stringify({ id: target.key, quantity: Math.max(0, target.quantity - 1) }),
       });
       if (!res.ok) { throw new Error('Cart update failed'); }
       const cart = await res.json();
@@ -234,19 +312,28 @@ window.addEventListener('load', () => {
     }
 
     if (drawerBundleNudgeEl) {
-      const miniIdSet = new Set(miniProducts.map(p => p.id));
+      const configuredIds = (drawerBundleNudgeEl.dataset.miniProductIds ?? '')
+        .split(',')
+        .map((id) => Number(id.trim()))
+        .filter(Boolean);
+      const miniIdSet = new Set(
+        configuredIds.length > 0 ? configuredIds : miniProducts.map(p => p.id),
+      );
       const miniQty = (cart.items ?? []).reduce(
         (sum, item) => sum + (miniIdSet.has(item.product_id) ? item.quantity : 0),
         0,
       );
-      drawerBundleNudgeEl.hidden = miniQty !== 2;
+      drawerBundleNudgeEl.hidden = miniQty !== 2 || (cart.total_discount ?? 0) > 0;
     }
 
     if (drawerItemsEl && drawerItemTemplate) {
+      const grouped = groupCartItems(cart.items);
+      drawerGroups = new Map(grouped.map((g) => [String(g.variant_id), g]));
       drawerItemsEl.innerHTML = '';
-      (cart.items ?? []).forEach(item => {
+      grouped.forEach(item => {
         const li = drawerItemTemplate.content.firstElementChild.cloneNode(true);
         li.dataset.key = item.key;
+        li.dataset.variantId = String(item.variant_id);
         li.dataset.qty = String(item.quantity);
 
         const imgLink = li.querySelector('.image a');

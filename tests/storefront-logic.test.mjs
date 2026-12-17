@@ -115,6 +115,49 @@ test('reconcileCartRows splits a single variant into two rows without colliding'
   assert.equal(removed.length, 0);
 });
 
+function groupCartItems(items) {
+  const byVariant = new Map();
+  (items ?? []).forEach((item) => {
+    const variantKey = String(item.variant_id);
+    const finalPrice = item.final_line_price ?? item.line_price ?? 0;
+    const originalPrice = item.original_line_price ?? finalPrice;
+    const existing = byVariant.get(variantKey);
+    if (existing) {
+      existing.quantity += item.quantity;
+      existing.final_line_price += finalPrice;
+      existing.original_line_price += originalPrice;
+      existing.lines.push({ key: item.key, quantity: item.quantity });
+    } else {
+      byVariant.set(variantKey, {
+        ...item,
+        final_line_price: finalPrice,
+        original_line_price: originalPrice,
+        lines: [{ key: item.key, quantity: item.quantity }],
+      });
+    }
+  });
+  return Array.from(byVariant.values());
+}
+
+test('groupCartItems merges Buy X get Y split lines into one row with combined totals and keys', () => {
+  const items = [
+    { key: '111:full', variant_id: 111, quantity: 2, original_line_price: 1200, final_line_price: 1200 },
+    { key: '111:half', variant_id: 111, quantity: 1, original_line_price: 600, final_line_price: 300 },
+    { key: '222:full', variant_id: 222, quantity: 1, original_line_price: 800, final_line_price: 800 },
+  ];
+
+  const grouped = groupCartItems(items);
+  assert.equal(grouped.length, 2);
+  assert.equal(grouped[0].quantity, 3);
+  assert.equal(grouped[0].original_line_price, 1800);
+  assert.equal(grouped[0].final_line_price, 1500);
+  assert.deepEqual(grouped[0].lines, [
+    { key: '111:full', quantity: 2 },
+    { key: '111:half', quantity: 1 },
+  ]);
+  assert.equal(grouped[1].quantity, 1);
+});
+
 // ─── 2. Mini Bundle Builder rollover & savings math ────────────────────
 
 function computeMiniBundleState(expandedItems, bundleSize = 3, discountPercent = 50, cartDiscount = 0) {

@@ -58,9 +58,16 @@
     </div>
 
     {%- if settings.enable_mini_bundle_promo -%}
-      <div class="cart-drawer__bundle-nudge" id="cart-drawer-bundle-nudge" hidden>
+      {%- assign bundle_eligible_col = collections['bundle-eligible'] | default: collections['mini-sets'] -%}
+      {%- assign drawer_bundle_ids = bundle_eligible_col.products | map: 'id' -%}
+      <div
+        class="cart-drawer__bundle-nudge"
+        id="cart-drawer-bundle-nudge"
+        data-mini-product-ids="{{ drawer_bundle_ids | join: ',' }}"
+        hidden
+      >
         <p class="cart-drawer__bundle-nudge-text">Add 1 more Mini Set to get it <strong>half price</strong>!</p>
-        <a href="/collections/mini-sets" class="cart-drawer__bundle-nudge-link">Pick one →</a>
+        <a href="{{ bundle_eligible_col.url | default: '/collections/mini-sets' }}" class="cart-drawer__bundle-nudge-link">Pick one →</a>
       </div>
     {%- endif -%}
 

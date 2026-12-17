@@ -4,7 +4,7 @@
 {%- liquid
   assign party_bag_collection = section.settings.collection
   if party_bag_collection == blank
-    assign party_bag_collection = collections['mini-sets']
+    assign party_bag_collection = collections['bundle-eligible'] | default: collections['mini-sets']
   endif
 
   assign config_tiers = blank
@@ -371,7 +371,7 @@
     {
       "type": "collection",
       "id": "collection",
-      "label": "Collection (defaults to Mini Sets)"
+      "label": "Collection (defaults to Bundle Eligible)"
     },
     {
       "type": "header",

@@ -4,7 +4,7 @@
 {%- liquid
   assign bundle_collection = section.settings.collection
   if bundle_collection == blank
-    assign bundle_collection = collections['mini-sets']
+    assign bundle_collection = collections['bundle-eligible'] | default: collections['mini-sets']
   endif
   assign bundle_size = section.settings.bundle_size | default: 3
   assign discount_percent = section.settings.discount_percent | default: 50
@@ -203,7 +203,7 @@
     {
       "type": "collection",
       "id": "collection",
-      "label": "Collection (defaults to Mini Sets)"
+      "label": "Collection (defaults to Bundle Eligible)"
     },
     {
       "type": "range",

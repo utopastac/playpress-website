@@ -10,6 +10,7 @@ window.addEventListener('load', () => {
   const ukShippingCents = Number(cartRoot?.dataset.ukShippingCents) || 0;
   const ukShippingLabel = cartRoot?.dataset.ukShippingLabel || 'Charged at checkout';
   let appliedDiscountCode = '';
+  let cartGroups = new Map();
   let cartMutationQueue = Promise.resolve();
 
   function enqueueCartMutation(task) {
@@ -53,14 +54,17 @@ window.addEventListener('load', () => {
       if (!input) { return; }
       const value = Number(input.value);
       const item = quantityBtn.closest('.cart-item');
-      const key = item?.getAttribute('data-key');
-      if (!key) { return; }
+      const variantId = item?.getAttribute('data-variant-id');
+      if (!item || !variantId) { return; }
       if (!plus && value <= 1) {
-        removeCartItem(item, key);
+        removeCartItem(item, variantId);
         return;
       }
-      input.value = plus ? value + 1 : value - 1;
-      changeItemQuantity(key, input.value, item);
+      if (plus) {
+        incrementCartItem(variantId, item);
+      } else {
+        decrementCartItem(variantId, item);
+      }
       return;
     }
 
@@ -68,9 +72,9 @@ window.addEventListener('load', () => {
     if (removeBtn) {
       e.preventDefault();
       const item = removeBtn.closest('.cart-item');
-      const key = item?.getAttribute('data-key');
-      if (!key) { return; }
-      removeCartItem(item, key);
+      const variantId = item?.getAttribute('data-variant-id');
+      if (!item || !variantId) { return; }
+      removeCartItem(item, variantId);
     }
   });
 
@@ -148,63 +152,77 @@ window.addEventListener('load', () => {
     }
   }
 
+  function groupCartItems(items) {
+    const byVariant = new Map();
+    (items ?? []).forEach((item) => {
+      const variantKey = String(item.variant_id);
+      const finalPrice = item.final_line_price ?? item.line_price ?? 0;
+      const originalPrice = item.original_line_price ?? finalPrice;
+      const existing = byVariant.get(variantKey);
+      if (existing) {
+        existing.quantity += item.quantity;
+        existing.final_line_price += finalPrice;
+        existing.original_line_price += originalPrice;
+        existing.lines.push({ key: item.key, quantity: item.quantity });
+      } else {
+        byVariant.set(variantKey, {
+          ...item,
+          final_line_price: finalPrice,
+          original_line_price: originalPrice,
+          lines: [{ key: item.key, quantity: item.quantity }],
+        });
+      }
+    });
+    return Array.from(byVariant.values());
+  }
+
   function syncCartItems(cart, animatingOutEl = null) {
     const list = document.querySelector('#cart-table ul');
     if (!list) { return; }
 
     const format = getMoneyFormat();
+    const grouped = groupCartItems(cart.items);
+    cartGroups = new Map(grouped.map((g) => [String(g.variant_id), g]));
+
     const liveRows = Array.from(list.querySelectorAll('.cart-item')).filter(
       (el) => el !== animatingOutEl && !el.classList.contains('is-removing'),
     );
     const claimedRows = new Set();
-    const matchedByItem = new Map();
+    const matchedByGroup = new Map();
 
-    // Pass 1: exact data-key match
-    cart.items.forEach((item, idx) => {
+    grouped.forEach((group, idx) => {
       const match = liveRows.find(
-        (el) => !claimedRows.has(el) && el.getAttribute('data-key') === item.key,
+        (el) => !claimedRows.has(el) && el.getAttribute('data-variant-id') === String(group.variant_id),
       );
       if (match) {
         claimedRows.add(match);
-        matchedByItem.set(idx, match);
+        matchedByGroup.set(idx, match);
       }
     });
 
-    // Pass 2: fallback to unclaimed row with same variant_id (handles Shopify key changes on Buy X get Y)
-    cart.items.forEach((item, idx) => {
-      if (matchedByItem.has(idx)) { return; }
-      const match = liveRows.find(
-        (el) => !claimedRows.has(el) && el.getAttribute('data-variant-id') === String(item.variant_id),
-      );
-      if (match) {
-        claimedRows.add(match);
-        matchedByItem.set(idx, match);
-      }
-    });
-
-    // Remove unclaimed stale rows (e.g. merged split lines or deleted items)
+    // Remove unclaimed stale rows (deleted or merged duplicate split lines)
     liveRows.forEach((el) => {
       if (!claimedRows.has(el)) { el.remove(); }
     });
 
-    // Update matched rows and append newly split/added rows
-    cart.items.forEach((item, idx) => {
-      const el = matchedByItem.get(idx);
+    // Update matched rows and append newly added variants
+    grouped.forEach((group, idx) => {
+      const el = matchedByGroup.get(idx);
       if (el) {
-        el.setAttribute('data-key', item.key);
-        el.setAttribute('data-variant-id', String(item.variant_id));
-        el.setAttribute('data-product-id', String(item.product_id));
+        el.setAttribute('data-key', group.key);
+        el.setAttribute('data-variant-id', String(group.variant_id));
+        el.setAttribute('data-product-id', String(group.product_id));
         const input = el.querySelector('.quantity input');
         if (input) {
-          input.value = item.quantity;
-          input.id = `updates_${item.id}`;
+          input.value = group.quantity;
+          input.id = `updates_${group.id}`;
         }
         const priceEl = el.querySelector('.price');
-        renderLinePrice(priceEl, item, format);
+        renderLinePrice(priceEl, group, format);
         return;
       }
 
-      const created = createCartItemElement(item, format);
+      const created = createCartItemElement(group, format);
       if (created) { list.appendChild(created); }
     });
   }
@@ -278,18 +296,25 @@ window.addEventListener('load', () => {
     setTimeout(finish, 360);
   }
 
-  function removeCartItem(item, fallbackKey) {
+  function removeCartItem(item, variantId) {
     if (!item || item.classList.contains('is-loading') || item.classList.contains('is-removing')) { return; }
     setCartItemLoading(item, true);
 
     enqueueCartMutation(async () => {
       if (!item.isConnected) { return; }
-      const currentKey = item.getAttribute('data-key') || fallbackKey;
       try {
-        const res = await fetch(cartChangeUrl, {
+        const group = cartGroups.get(String(variantId));
+        const updates = {};
+        if (group?.lines?.length) {
+          group.lines.forEach((l) => { updates[l.key] = 0; });
+        } else {
+          const key = item.getAttribute('data-key');
+          if (key) { updates[key] = 0; }
+        }
+        const res = await fetch(cartUpdateUrl, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-          body: JSON.stringify({ id: currentKey, quantity: 0 }),
+          body: JSON.stringify({ updates }),
         });
         if (!res.ok) { throw new Error('Cart update failed'); }
         const data = await res.json();
@@ -297,7 +322,6 @@ window.addEventListener('load', () => {
         animateAndRemoveCartItem(item);
       } catch (err) {
         console.error('Remove item failed:', err);
-        // Re-sync with live cart in case Shopify changed line keys
         try {
           const fresh = await fetch(cartJsUrl, { headers: { Accept: 'application/json' } }).then(r => r.json());
           updateCartSummary(fresh);
@@ -309,24 +333,52 @@ window.addEventListener('load', () => {
     });
   }
 
-  function changeItemQuantity(fallbackKey, quantity, item) {
+  function incrementCartItem(variantId, item) {
     if (!item || item.classList.contains('is-loading') || item.classList.contains('is-removing')) { return; }
     setCartItemLoading(item, true);
 
     enqueueCartMutation(async () => {
       if (!item.isConnected) { return; }
-      const currentKey = item.getAttribute('data-key') || fallbackKey;
       try {
+        const addRes = await fetch(cartAddUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({ items: [{ id: Number(variantId), quantity: 1 }] }),
+        });
+        if (!addRes.ok) { throw new Error('Cart add failed'); }
+        const cartRes = await fetch(cartJsUrl, { headers: { Accept: 'application/json' } });
+        if (!cartRes.ok) { throw new Error('Cart fetch failed'); }
+        const data = await cartRes.json();
+        updateCartSummary(data);
+      } catch (err) {
+        console.error('Quantity increment failed:', err);
+      } finally {
+        setCartItemLoading(item, false);
+      }
+    });
+  }
+
+  function decrementCartItem(variantId, item) {
+    if (!item || item.classList.contains('is-loading') || item.classList.contains('is-removing')) { return; }
+    setCartItemLoading(item, true);
+
+    enqueueCartMutation(async () => {
+      if (!item.isConnected) { return; }
+      try {
+        const group = cartGroups.get(String(variantId));
+        const target = group?.lines?.[group.lines.length - 1];
+        const key = target?.key || item.getAttribute('data-key');
+        const nextQty = target ? Math.max(0, target.quantity - 1) : 0;
         const res = await fetch(cartChangeUrl, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-          body: JSON.stringify({ id: currentKey, quantity: Number(quantity) }),
+          body: JSON.stringify({ id: key, quantity: nextQty }),
         });
         if (!res.ok) { throw new Error('Cart update failed'); }
         const data = await res.json();
         updateCartSummary(data);
       } catch (err) {
-        console.error('Quantity update failed:', err);
+        console.error('Quantity decrement failed:', err);
         try {
           const fresh = await fetch(cartJsUrl, { headers: { Accept: 'application/json' } }).then(r => r.json());
           updateCartSummary(fresh);
@@ -566,7 +618,7 @@ window.addEventListener('load', () => {
       (sum, item) => sum + (miniIds.has(item.product_id) ? item.quantity : 0),
       0,
     );
-    nudgeEl.hidden = miniQty !== 2;
+    nudgeEl.hidden = miniQty !== 2 || (cart.total_discount ?? 0) > 0;
   }
 
   function updatePostageUi(totalCents, format) {
