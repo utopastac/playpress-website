@@ -1,5 +1,6 @@
 {{ 'header.css' | asset_url | stylesheet_tag }}
 {{ 'nav.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'nav.js' | asset_url }}" defer></script>
 
 <header is="header" role="banner"{% if settings.enable_christmas_mode %} class="christmas"{% endif %}>
   {%- if settings.enable_christmas_mode -%}<span class="christmas-snow" aria-hidden="true"></span>{%- endif -%}
@@ -15,11 +16,28 @@
   <nav is="menu" aria-label="Main">
     <ul>
       <li>
-        <a href="/pages/shop">
-          Shop
-        </a>
-        <div class="dropdown dropdown--shop">
-          <div class="dropdown__cols">
+        {%- if section.settings.enable_mobile_shop_menu -%}
+          <a href="/pages/shop" data-mobile-shop-toggle aria-expanded="false" aria-controls="mobile-shop-menu">
+            Shop<span class="nav__chevron" aria-hidden="true"></span>
+          </a>
+        {%- else -%}
+          <a href="/pages/shop">
+            Shop
+          </a>
+        {%- endif -%}
+        <div class="dropdown dropdown--shop" id="mobile-shop-menu">
+          <div class="dropdown__backdrop" data-mobile-shop-close></div>
+          <div class="dropdown__panel">
+            <div class="dropdown__mobile-header">
+              <a is="button" href="/pages/shop" class="dropdown__mobile-shop-link">
+                All toys
+                <div class="icon arrow-right" aria-hidden="true"></div>
+              </a>
+              <button type="button" class="dropdown__mobile-close" data-mobile-shop-close aria-label="Close shop menu">
+                <div class="icon close" aria-hidden="true"></div>
+              </button>
+            </div>
+            <div class="dropdown__cols">
             <ul class="dropdown__links">
               {% for link in linklists.dropdown-merchandising.links %}
                 <li>
@@ -169,6 +187,7 @@
                 <a href="{{ nav_bestsellers_col.url }}" class="dropdown__bestsellers-all">View all best sellers →</a>
               </div>
             {%- endif -%}
+            </div>
           </div>
         </div>
       </li>
@@ -251,6 +270,13 @@
       "id": "search_placeholder",
       "label": "Search placeholder",
       "default": "Search products…"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_mobile_shop_menu",
+      "label": "Show Shop dropdown sheet on mobile",
+      "default": true,
+      "info": "When unchecked, tapping Shop on mobile goes straight to the Shop page."
     },
     {
       "type": "header",

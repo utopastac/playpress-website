@@ -7,6 +7,10 @@ header[is="header"] {
   position: relative;
   z-index: var(--z-base);
 
+  &.is-shop-open {
+    z-index: var(--z-modal);
+  }
+
   & > a {
     background-color: var(--color-accent);
     padding: var(--space-0-5);
