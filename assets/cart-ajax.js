@@ -301,7 +301,9 @@ window.addEventListener('load', () => {
         try {
           const fresh = await fetch(cartJsUrl, { headers: { Accept: 'application/json' } }).then(r => r.json());
           updateCartSummary(fresh);
-        } catch {}
+        } catch (syncErr) {
+          console.error('Cart re-sync failed:', syncErr);
+        }
         setCartItemLoading(item, false);
       }
     });
@@ -328,7 +330,9 @@ window.addEventListener('load', () => {
         try {
           const fresh = await fetch(cartJsUrl, { headers: { Accept: 'application/json' } }).then(r => r.json());
           updateCartSummary(fresh);
-        } catch {}
+        } catch (syncErr) {
+          console.error('Cart re-sync failed:', syncErr);
+        }
       } finally {
         setCartItemLoading(item, false);
       }

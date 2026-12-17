@@ -5,7 +5,10 @@
   "scripts": {
     "theme:check": "shopify theme check",
     "lint:js": "eslint assets/**/*.js",
-    "test": "npm run theme:check"
+    "validate:theme": "node scripts/validate-theme.mjs",
+    "test:unit": "node --test tests/**/*.test.mjs",
+    "check": "npm run lint:js && npm run validate:theme && npm run test:unit",
+    "test": "npm run check"
   },
   "repository": {
     "type": "git",
