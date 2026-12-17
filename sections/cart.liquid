@@ -130,7 +130,7 @@
             </template>
         </div>
 
-        {%- assign under_10 = collections['under-11'] -%}
+        {%- assign under_10 = settings.cart_easy_add_collection | default: collections['under-11'] -%}
           {%- if under_10 != blank and under_10.products_count > 0 -%}
             {%- capture easy_add_items -%}
               {%- assign easy_add_shown = 0 -%}
@@ -153,7 +153,7 @@
             {%- endcapture -%}
             {%- if easy_add_shown > 0 -%}
               <section class="cart-easy-add" aria-labelledby="cart-easy-add-title">
-                <h2 id="cart-easy-add-title">Also available for under £10</h2>
+                <h2 id="cart-easy-add-title">{{ settings.cart_easy_add_heading | default: 'Also available for under £10' }}</h2>
                 <div is="product-promos">
                   <div>
                     {{ easy_add_items }}
@@ -307,8 +307,13 @@
                   </div>
                 {%- endif -%}
               </div>
-              {%- if settings.enable_mini_bundle_promo -%}
-                {%- assign bundle_eligible_col = collections['bundle-eligible'] | default: collections['mini-sets'] -%}
+              {%- assign bundle_eligible_col = settings.mini_bundle_collection | default: collections['bundle-eligible'] -%}
+              {%- assign bundle_page_live = true -%}
+              {%- if settings.mini_bundle_url == blank and pages['buy-2-mini-sets-get-a-3rd-half-price'] == blank -%}
+                {%- assign bundle_page_live = false -%}
+              {%- endif -%}
+              {%- if settings.enable_mini_bundle_promo and bundle_page_live and bundle_eligible_col != blank and bundle_eligible_col.products_count > 0 -%}
+                {%- assign mini_bundle_url = settings.mini_bundle_url | default: '/pages/buy-2-mini-sets-get-a-3rd-half-price' -%}
                 {%- assign mini_product_ids = bundle_eligible_col.products | map: 'id' -%}
                 {%- assign cart_mini_qty = 0 -%}
                 {%- for item in cart.items -%}
@@ -322,8 +327,8 @@
                   data-mini-product-ids="{{ mini_product_ids | join: ',' }}"
                   {% unless cart_mini_qty == 2 and cart.total_discount == 0 %}hidden{% endunless %}
                 >
-                  <p class="cart-bundle-nudge__text">Add 1 more Mini Set to get it <strong>half price</strong>!</p>
-                  <a href="{{ bundle_eligible_col.url | default: '/collections/mini-sets' }}" class="cart-bundle-nudge__link">Pick one →</a>
+                  <p class="cart-bundle-nudge__text">{{ settings.mini_bundle_cart_nudge_text | default: 'Add 1 more Mini Set to get it half price!' }}</p>
+                  <a href="{{ mini_bundle_url }}" class="cart-bundle-nudge__link">Pick one →</a>
                 </div>
               {%- endif -%}
             </div>
@@ -363,7 +368,10 @@
                     {%- endfor -%}
                   </ul>
                 {%- endif -%}
-                <p class="cart-trust__note">UK made · Plastic-free · Tracked Royal Mail</p>
+                {%- assign cart_trust_note = settings.cart_trust_note | default: 'UK made · Plastic-free · Tracked Royal Mail' -%}
+                {%- if cart_trust_note != blank -%}
+                  <p class="cart-trust__note">{{ cart_trust_note }}</p>
+                {%- endif -%}
               </div>
             </div>
           </div>

@@ -57,8 +57,13 @@
       </a>
     </div>
 
-    {%- if settings.enable_mini_bundle_promo -%}
-      {%- assign bundle_eligible_col = collections['bundle-eligible'] | default: collections['mini-sets'] -%}
+    {%- assign bundle_eligible_col = settings.mini_bundle_collection | default: collections['bundle-eligible'] -%}
+    {%- assign bundle_page_live = true -%}
+    {%- if settings.mini_bundle_url == blank and pages['buy-2-mini-sets-get-a-3rd-half-price'] == blank -%}
+      {%- assign bundle_page_live = false -%}
+    {%- endif -%}
+    {%- if settings.enable_mini_bundle_promo and bundle_page_live and bundle_eligible_col != blank and bundle_eligible_col.products_count > 0 -%}
+      {%- assign mini_bundle_url = settings.mini_bundle_url | default: '/pages/buy-2-mini-sets-get-a-3rd-half-price' -%}
       {%- assign drawer_bundle_ids = bundle_eligible_col.products | map: 'id' -%}
       <div
         class="cart-drawer__bundle-nudge"
@@ -66,8 +71,8 @@
         data-mini-product-ids="{{ drawer_bundle_ids | join: ',' }}"
         hidden
       >
-        <p class="cart-drawer__bundle-nudge-text">Add 1 more Mini Set to get it <strong>half price</strong>!</p>
-        <a href="{{ bundle_eligible_col.url | default: '/collections/mini-sets' }}" class="cart-drawer__bundle-nudge-link">Pick one →</a>
+        <p class="cart-drawer__bundle-nudge-text">{{ settings.mini_bundle_cart_nudge_text | default: 'Add 1 more Mini Set to get it half price!' }}</p>
+        <a href="{{ mini_bundle_url }}" class="cart-drawer__bundle-nudge-link">Pick one →</a>
       </div>
     {%- endif -%}
 
@@ -154,7 +159,10 @@
             {%- endfor -%}
           </ul>
         {%- endif -%}
-        <p class="cart-drawer__trust-note">UK made · Plastic-free · Tracked Royal Mail</p>
+        {%- assign cart_trust_note = settings.cart_trust_note | default: 'UK made · Plastic-free · Tracked Royal Mail' -%}
+        {%- if cart_trust_note != blank -%}
+          <p class="cart-drawer__trust-note">{{ cart_trust_note }}</p>
+        {%- endif -%}
       </div>
     </footer>
   </aside>

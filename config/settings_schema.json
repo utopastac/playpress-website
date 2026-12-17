@@ -138,13 +138,54 @@
         "id": "enable_mini_bundle_promo",
         "label": "Show Mini Sets bundle prompts",
         "default": true,
-        "info": "Shows the 'Buy 2 Mini Sets, get a 3rd half price' callout on Mini Set product pages and the 1-away nudge in the cart."
+        "info": "Shows the offer callout on eligible product pages and the 1-away nudge in the cart. Also hides automatically if the offer page or collection is unpublished."
+      },
+      {
+        "type": "collection",
+        "id": "mini_bundle_collection",
+        "label": "Bundle-eligible collection",
+        "info": "Defaults to bundle-eligible if left blank."
       },
       {
         "type": "url",
         "id": "mini_bundle_url",
         "label": "Bundle builder page URL",
-        "info": "Pick your bundle builder page here. Defaults to /pages/buy-2-mini-sets-get-a-3rd-half-price if left blank."
+        "info": "Defaults to /pages/buy-2-mini-sets-get-a-3rd-half-price if left blank."
+      },
+      {
+        "type": "text",
+        "id": "mini_bundle_offer_text",
+        "label": "Product page offer text",
+        "default": "Buy 2 Mini Sets, get a 3rd half price"
+      },
+      {
+        "type": "text",
+        "id": "mini_bundle_cart_nudge_text",
+        "label": "Cart 1-away nudge text",
+        "default": "Add 1 more Mini Set to get it half price!"
+      }
+    ]
+  },
+  {
+    "name": "Cart & checkout",
+    "settings": [
+      {
+        "type": "text",
+        "id": "cart_trust_note",
+        "label": "Trust strip text under Checkout",
+        "default": "UK made · Plastic-free · Tracked Royal Mail"
+      },
+      {
+        "type": "text",
+        "id": "cart_easy_add_heading",
+        "label": "Cart upsell grid heading",
+        "default": "Also available for under £10"
+      },
+      {
+        "type": "collection",
+        "id": "cart_easy_add_collection",
+        "label": "Cart upsell grid collection",
+        "info": "Defaults to under-11 if left blank."
       }
     ]
   }
