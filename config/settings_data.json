@@ -26,6 +26,8 @@
     "enable_christmas_mode": true,
     "christmas_delivery_bar_primary_text": "Order by 4pm, 22 Dec for UK Christmas delivery",
     "mini_bundle_url": "shopify://pages/buy-2-mini-sets-get-a-3rd-half-price",
+    "cart_trust_note": "UK made · Plastic-free · Recyclable",
+    "cart_easy_add_collection": "under-11",
     "checkout_logo_image": "shopify://shop_images/PP_Logo_1.3R_HR-01_512.png",
     "checkout_logo_size": "large",
     "checkout_sidebar_background_color": "#e9e9f2",
