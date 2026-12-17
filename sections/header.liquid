@@ -66,9 +66,6 @@
                     </div>
                   {%- endif -%}
                   <div class="dropdown__promo-body">
-                    {%- if section.settings.shop_promo_badge != blank -%}
-                      <span class="dropdown__promo-badge">{{ section.settings.shop_promo_badge | escape }}</span>
-                    {%- endif -%}
                     <span class="dropdown__promo-title">{{ section.settings.shop_promo_title | escape }}</span>
                     {%- if section.settings.shop_promo_subtitle != blank -%}
                       <span class="dropdown__promo-subtitle">{{ section.settings.shop_promo_subtitle | escape }}</span>
@@ -82,20 +79,16 @@
                 <h4 is="label">Shop by age</h4>
                 <div class="dropdown__tiles">
                   <a href="/collections/3" class="dropdown__tile">
-                    <span class="dropdown__tile-badge">Ages 3+</span>
-                    <span class="dropdown__tile-title">Tiny Builders</span>
+                    <span class="dropdown__tile-title">Ages 3+</span>
                   </a>
                   <a href="/collections/4-5" class="dropdown__tile">
-                    <span class="dropdown__tile-badge">Ages 4+</span>
-                    <span class="dropdown__tile-title">Story Builders</span>
+                    <span class="dropdown__tile-title">Ages 4+</span>
                   </a>
                   <a href="/collections/ages-6-8" class="dropdown__tile">
-                    <span class="dropdown__tile-badge">Ages 6+</span>
-                    <span class="dropdown__tile-title">World Builders</span>
+                    <span class="dropdown__tile-title">Ages 6+</span>
                   </a>
                   <a href="/collections/8" class="dropdown__tile">
-                    <span class="dropdown__tile-badge">Ages 8+</span>
-                    <span class="dropdown__tile-title">Master Builders</span>
+                    <span class="dropdown__tile-title">Ages 8+</span>
                   </a>
                 </div>
               </div>
@@ -104,20 +97,16 @@
                 <h4 is="label">Shop by price</h4>
                 <div class="dropdown__tiles">
                   <a href="/collections/under-11" class="dropdown__tile">
-                    <span class="dropdown__tile-badge">£6–£8</span>
-                    <span class="dropdown__tile-title">Stocking Fillers</span>
+                    <span class="dropdown__tile-title">£6–£8</span>
                   </a>
                   <a href="/collections/under-10" class="dropdown__tile">
-                    <span class="dropdown__tile-badge">Under £10</span>
-                    <span class="dropdown__tile-title">Little Adventures</span>
+                    <span class="dropdown__tile-title">Under £10</span>
                   </a>
                   <a href="/collections/price-10-15" class="dropdown__tile">
-                    <span class="dropdown__tile-badge">£10–£15</span>
-                    <span class="dropdown__tile-title">Classic Builds</span>
+                    <span class="dropdown__tile-title">£10–£15</span>
                   </a>
                   <a href="/collections/price-15" class="dropdown__tile">
-                    <span class="dropdown__tile-badge">£15+</span>
-                    <span class="dropdown__tile-title">Showstopper Sets</span>
+                    <span class="dropdown__tile-title">£15+</span>
                   </a>
                 </div>
               </div>
@@ -245,12 +234,6 @@
       "type": "image_picker",
       "id": "shop_promo_image",
       "label": "Promo image (optional)"
-    },
-    {
-      "type": "text",
-      "id": "shop_promo_badge",
-      "label": "Badge",
-      "default": "Offer"
     },
     {
       "type": "text",
