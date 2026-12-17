@@ -82,7 +82,15 @@
         "settings": {
           "main_linklist": "main-menu",
           "enable_search": true,
-          "search_placeholder": "Search products…"
+          "search_placeholder": "Search products…",
+          "shop_promo_enable": true,
+          "shop_promo_image": "shopify://shop_images/museum.jpg",
+          "shop_promo_badge": "Offer",
+          "shop_promo_title": "Buy 2 Mini Sets, get a 3rd half price",
+          "shop_promo_subtitle": "Mix & match your favourites",
+          "shop_promo_url": "",
+          "shop_bestsellers_heading": "Best sellers",
+          "shop_bestsellers_collection": ""
         }
       },
       "footer": {
