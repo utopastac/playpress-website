@@ -148,17 +148,37 @@ function initMiniBundleBuilder(root) {
             `,
           )
           .join('');
+        const popoverRows = bundleItems
+          .map(
+            (item) => `
+              <li>
+                <img src="${item.image}" alt="" width="48" height="48" />
+                <span>${item.title.replace(/</g, '&lt;')}</span>
+                <button
+                  type="button"
+                  class="mini-bundle__popover-remove"
+                  data-remove-variant="${item.variantId}"
+                  aria-label="Remove one ${item.title.replace(/"/g, '&quot;')}"
+                ><span class="icon close" aria-hidden="true"></span></button>
+              </li>
+            `,
+          )
+          .join('');
         parts.push(`
-          <button
-            type="button"
-            class="mini-bundle__stack"
-            data-open-cart
-            aria-label="Completed bundle ${b + 1} of ${bundleSize} sets — view in cart"
-            title="View bundle in cart"
-          >
-            <span class="mini-bundle__stack-fan">${cardsHtml}</span>
-            <span class="mini-bundle__stack-check" aria-hidden="true"><span class="icon check"></span></span>
-          </button>
+          <div class="mini-bundle__stack-wrap">
+            <button
+              type="button"
+              class="mini-bundle__stack"
+              data-open-cart
+              aria-label="Completed bundle ${b + 1} of ${bundleSize} sets — view in cart"
+            >
+              <span class="mini-bundle__stack-fan">${cardsHtml}</span>
+              <span class="mini-bundle__stack-check" aria-hidden="true"><span class="icon check"></span></span>
+            </button>
+            <div class="mini-bundle__stack-popover">
+              <ul>${popoverRows}</ul>
+            </div>
+          </div>
         `);
       }
 

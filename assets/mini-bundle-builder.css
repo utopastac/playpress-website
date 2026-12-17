@@ -47,6 +47,12 @@ section[is="mini-bundle-builder"] {
     flex-shrink: 0;
   }
 
+  & .mini-bundle__stack-wrap {
+    position: relative;
+    display: inline-flex;
+    flex-shrink: 0;
+  }
+
   & .mini-bundle__stack {
     position: relative;
     display: inline-flex;
@@ -58,10 +64,6 @@ section[is="mini-bundle-builder"] {
     box-shadow: none;
     flex-shrink: 0;
     transition: transform 0.18s var(--ease-standard);
-
-    &:hover {
-      transform: translateY(-2px);
-    }
   }
 
   & .mini-bundle__stack-fan {
@@ -78,6 +80,7 @@ section[is="mini-bundle-builder"] {
     background: var(--color-white);
     box-shadow: 0 2px 8px rgb(10 18 42 / 0.18);
     display: block;
+    transition: transform 0.2s var(--ease-standard), margin 0.2s var(--ease-standard);
 
     &:not(:first-child) {
       margin-inline-start: -2.4rem;
@@ -95,6 +98,132 @@ section[is="mini-bundle-builder"] {
     &:nth-child(3) {
       transform: rotate(7deg) translateY(1px);
       z-index: 2;
+    }
+  }
+
+  & .mini-bundle__stack-popover {
+    display: none;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    & .mini-bundle__stack-wrap {
+      &:hover,
+      &:focus-within {
+        & .mini-bundle__stack {
+          transform: translateY(-2px);
+        }
+
+        & .mini-bundle__stack-card {
+          &:nth-child(1) {
+            transform: rotate(-11deg) translate(-2px, 1px);
+          }
+
+          &:nth-child(2) {
+            transform: rotate(0deg) translateY(-4px);
+          }
+
+          &:nth-child(3) {
+            transform: rotate(11deg) translate(2px, 1px);
+          }
+        }
+
+        & .mini-bundle__stack-popover {
+          opacity: 1;
+          visibility: visible;
+          pointer-events: auto;
+          transform: translateY(0);
+        }
+      }
+    }
+
+    & .mini-bundle__stack-popover {
+      display: block;
+      position: absolute;
+      top: calc(100% + 0.8rem);
+      left: 0;
+      z-index: var(--z-contextual, 3000);
+      width: 38rem;
+      padding: var(--space-2);
+      background: var(--color-white);
+      border: 1px solid var(--color-blue-100);
+      border-radius: var(--radius-s);
+      box-shadow: var(--shadow-dropdown);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: translateY(0.4rem);
+      transition: opacity 0.16s var(--ease-standard), transform 0.16s var(--ease-standard), visibility 0.16s var(--ease-standard);
+
+      /* Invisible hover bridge so moving mouse into popover stays open */
+      &::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 100%;
+        height: 1rem;
+      }
+
+      & ul {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 0.7rem;
+      }
+
+      & li {
+        display: flex;
+        align-items: center;
+        gap: var(--space-1);
+
+        & img {
+          width: 8.1rem;
+          height: 6rem;
+          object-fit: cover;
+          border-radius: 0.6rem;
+          background: var(--color-blue-50);
+          flex-shrink: 0;
+        }
+
+        & > span {
+          flex: 1;
+          min-width: 0;
+          font-size: var(--text-body-3);
+          line-height: var(--leading-snug);
+          color: var(--color-text);
+          overflow: hidden;
+          text-overflow: ellipsis;
+          white-space: nowrap;
+        }
+      }
+    }
+
+    & .mini-bundle__popover-remove {
+      width: 2.4rem;
+      height: 2.4rem;
+      padding: 0;
+      border: none;
+      border-radius: 50%;
+      background: var(--color-blue-50);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      cursor: pointer;
+      box-shadow: none;
+
+      & .icon.close {
+        width: 1.1rem;
+        height: 1.1rem;
+        margin: 0;
+        background-color: var(--color-blue-1000);
+      }
+
+      &:hover {
+        background: var(--color-blue-100);
+      }
     }
   }
 
