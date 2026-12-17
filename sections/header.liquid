@@ -49,32 +49,6 @@
             </ul>
 
             <div class="dropdown__visuals">
-              {%- if section.settings.shop_promo_enable and section.settings.shop_promo_title != blank -%}
-                <a
-                  href="{{ section.settings.shop_promo_url | default: '/pages/buy-2-mini-sets-get-a-3rd-half-price' }}"
-                  class="dropdown__promo dropdown__promo--{{ section.settings.shop_promo_theme | default: 'navy' }}{% if section.settings.shop_promo_image != blank %} has-image{% endif %}"
-                >
-                  {%- if section.settings.shop_promo_image != blank -%}
-                    <div class="dropdown__promo-media">
-                      <img
-                        src="{{ section.settings.shop_promo_image | image_url: width: 320 }}"
-                        alt="{{ section.settings.shop_promo_image.alt | default: section.settings.shop_promo_title | escape }}"
-                        width="160"
-                        height="112"
-                        loading="lazy"
-                      />
-                    </div>
-                  {%- endif -%}
-                  <div class="dropdown__promo-body">
-                    <span class="dropdown__promo-title">{{ section.settings.shop_promo_title | escape }}</span>
-                    {%- if section.settings.shop_promo_subtitle != blank -%}
-                      <span class="dropdown__promo-subtitle">{{ section.settings.shop_promo_subtitle | escape }}</span>
-                    {%- endif -%}
-                  </div>
-                  <span class="dropdown__promo-arrow" aria-hidden="true">→</span>
-                </a>
-              {%- endif -%}
-
               <div class="dropdown__tile-group">
                 <h4 is="label">Shop by age</h4>
                 <div class="dropdown__tiles">
@@ -128,6 +102,45 @@
                   {%- endif -%}
                 </div>
               </div>
+
+              {%- if section.settings.shop_promo_enable and section.settings.shop_promo_title != blank -%}
+                {%- assign promo_layout = section.settings.shop_promo_layout | default: 'horizontal' -%}
+                <a
+                  href="{{ section.settings.shop_promo_url | default: '/pages/buy-2-mini-sets-get-a-3rd-half-price' }}"
+                  class="dropdown__promo dropdown__promo--{{ section.settings.shop_promo_theme | default: 'navy' }}{% if promo_layout == 'stacked' %} dropdown__promo--stacked{% endif %}{% if section.settings.shop_promo_image != blank %} has-image{% endif %}"
+                >
+                  {%- if section.settings.shop_promo_image != blank -%}
+                    <div class="dropdown__promo-media">
+                      {%- if promo_layout == 'stacked' -%}
+                        <img
+                          src="{{ section.settings.shop_promo_image | image_url: width: 640 }}"
+                          alt="{{ section.settings.shop_promo_image.alt | default: section.settings.shop_promo_title | escape }}"
+                          width="320"
+                          height="160"
+                          loading="lazy"
+                        />
+                      {%- else -%}
+                        <img
+                          src="{{ section.settings.shop_promo_image | image_url: width: 320 }}"
+                          alt="{{ section.settings.shop_promo_image.alt | default: section.settings.shop_promo_title | escape }}"
+                          width="160"
+                          height="112"
+                          loading="lazy"
+                        />
+                      {%- endif -%}
+                    </div>
+                  {%- endif -%}
+                  <div class="dropdown__promo-content">
+                    <div class="dropdown__promo-body">
+                      <span class="dropdown__promo-title">{{ section.settings.shop_promo_title | escape }}</span>
+                      {%- if section.settings.shop_promo_subtitle != blank -%}
+                        <span class="dropdown__promo-subtitle">{{ section.settings.shop_promo_subtitle | escape }}</span>
+                      {%- endif -%}
+                    </div>
+                    <span class="dropdown__promo-arrow" aria-hidden="true">→</span>
+                  </div>
+                </a>
+              {%- endif -%}
             </div>
             {%- assign nav_bestsellers_col = section.settings.shop_bestsellers_collection | default: collections['best-sellers'] -%}
             {%- assign nav_bestsellers_limit = section.settings.shop_bestsellers_limit | default: 5 -%}
@@ -253,6 +266,16 @@
       "type": "image_picker",
       "id": "shop_promo_image",
       "label": "Promo image (optional)"
+    },
+    {
+      "type": "select",
+      "id": "shop_promo_layout",
+      "label": "Promo card layout",
+      "default": "horizontal",
+      "options": [
+        { "value": "horizontal", "label": "Image on left" },
+        { "value": "stacked", "label": "Image on top" }
+      ]
     },
     {
       "type": "text",

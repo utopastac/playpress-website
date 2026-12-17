@@ -125,14 +125,25 @@ nav[is="menu"] {
               padding: 0;
               align-items: stretch;
 
-              & .dropdown__promo-body {
-                padding: var(--space-1-5) 0;
-                justify-content: center;
+              & .dropdown__promo-content {
+                padding: var(--space-1-5) var(--space-1-5) var(--space-1-5) 0;
               }
+            }
 
-              & .dropdown__promo-arrow {
-                padding-inline-end: var(--space-1-5);
-                align-self: center;
+            &.dropdown__promo--stacked {
+              flex-direction: column;
+              align-items: stretch;
+              gap: 0;
+
+              &.has-image {
+                & .dropdown__promo-media {
+                  width: 100%;
+                  aspect-ratio: 2 / 1;
+                }
+
+                & .dropdown__promo-content {
+                  padding: var(--space-1-5);
+                }
               }
             }
 
@@ -159,6 +170,15 @@ nav[is="menu"] {
               object-fit: cover;
               display: block;
             }
+          }
+
+          & .dropdown__promo-content {
+            flex: 1;
+            min-width: 0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: var(--space-1-5);
           }
 
           & .dropdown__promo-body {
