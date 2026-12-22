@@ -151,7 +151,7 @@
         "subtitle": "New mini sets!",
         "text": "",
         "link_text": "Buy now",
-        "link_url": "shopify://collections/new-sets",
+        "link_url": "shopify://pages/dino-and-more",
         "image": "shopify://shop_images/mini-sets-new.png",
         "bg_color": "#ffd760",
         "is_text_color": true,
