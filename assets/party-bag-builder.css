@@ -82,7 +82,7 @@ section[is="party-bag-builder"] {
     }
 
     &.is-active {
-      border-color: var(--color-green-1000);
+      border-color: currentColor;
       box-shadow: var(--shadow-1);
       transform: translateY(-2px);
 
@@ -112,7 +112,7 @@ section[is="party-bag-builder"] {
     width: 2rem;
     height: 2rem;
     border-radius: 50%;
-    background: var(--color-green-1000);
+    background: currentColor;
     display: inline-flex;
     align-items: center;
     justify-content: center;
