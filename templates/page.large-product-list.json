@@ -13,7 +13,7 @@
       "type": "intro",
       "settings": {
         "heading": "{{ page.metafields.custom.heading.value }}",
-        "text": "",
+        "text": "{{ page.metafields.custom.intro.value }}",
         "link_text": "",
         "link_url": "",
         "show_delivery_info": false
