@@ -12,7 +12,7 @@
     "intro": {
       "type": "intro",
       "settings": {
-        "heading": "Fun sets!",
+        "heading": "{{ page.metafields.custom.heading.value }}",
         "text": "",
         "link_text": "",
         "link_url": "",
@@ -43,7 +43,7 @@
       "settings": {
         "title": "Product Promo",
         "text": "The playset includes everything your child needs to build their own mini vets surgery with a variety of animals and medical equipment.",
-        "product": "dino-dig-playset",
+        "product": "{{ page.metafields.custom.product_1.value }}",
         "layout": "left",
         "style": "standard",
         "bg_color": "#1d5e4d",
@@ -80,7 +80,7 @@
       "settings": {
         "title": "Product Promo",
         "text": "The play set includes everything your child needs to build their own mini Cafe with a variety of accessories, such as miniature food items, a coffee machine, and cash.",
-        "product": "hospital-playset",
+        "product": "{{ page.metafields.custom.product_2.value }}",
         "layout": "left",
         "style": "standard",
         "bg_color": "#1d5e4d",
@@ -117,7 +117,7 @@
       "settings": {
         "title": "Product Promo",
         "text": "The playset includes everything your child needs to build their own mini museum with exhibits from around the world, including ancient artefacts, cultural treasures, and natural wonders.",
-        "product": "book-shop-playset",
+        "product": "{{ page.metafields.custom.product_3.value }}",
         "layout": "left",
         "style": "standard",
         "bg_color": "#1d5e4d",
@@ -154,7 +154,7 @@
       "settings": {
         "title": "Add a title",
         "text": "Bring the world of Ancient Egypt to life with this playset. Inside you’ll find two archaeologists, tools, a sarcophagus and artefacts including poetry and a mummy.",
-        "product": "airplane",
+        "product": "{{ page.metafields.custom.product_4.value }}",
         "layout": "left",
         "style": "standard",
         "bg_color": "#1d5e4d",
