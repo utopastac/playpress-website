@@ -69,19 +69,11 @@
 
   & form {
     position: absolute;
-    top: 0;
-    left: 0;
+    bottom: var(--space-2);
     right: 0;
-    aspect-ratio: 3 / 2;
-    display: flex;
-    align-items: flex-end;
-    justify-content: flex-end;
-    padding: 0.7rem;
-    z-index: 3;
-    pointer-events: none;
+    z-index: 2;
 
     & button {
-      pointer-events: auto;
       display: inline-flex;
       flex-direction: row-reverse;
       align-items: center;
@@ -91,9 +83,9 @@
       padding: 0;
       border: none;
       border-radius: 50%;
-      background: var(--color-white);
+      background: var(--color-blue-100);
       color: var(--color-blue-1000);
-      box-shadow: 0 2px 8px rgb(11 26 70 / 0.18);
+      box-shadow: none;
       cursor: pointer;
       font-size: var(--text-body-4);
       font-weight: var(--weight-bold);
@@ -123,22 +115,13 @@
     }
 
     @media (width >= 1080px) {
-      top: auto;
-      left: auto;
       bottom: var(--space-3-5);
-      right: 0;
-      aspect-ratio: auto;
-      display: block;
-      padding: 0;
-      pointer-events: auto;
 
       & button {
         width: auto;
         height: var(--btn-height-micro);
         padding-inline: var(--space-1-5);
         border-radius: var(--radius-xs);
-        background: var(--color-blue-100);
-        box-shadow: none;
         line-height: var(--leading-snug);
 
         & .add-to-cart__label {
@@ -193,6 +176,11 @@
     position: relative;
     padding-top: var(--space-1);
     padding-bottom: var(--space-2);
+    padding-inline-end: 4.2rem;
+
+    @media (width >= 1080px) {
+      padding-inline-end: 0;
+    }
 
     & h3 {
       font-size: var(--text-body-3);
