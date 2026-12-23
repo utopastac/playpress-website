@@ -26,7 +26,14 @@
       href="{{ 'theme-new.css' | asset_url }}"
       type="text/css"
     />
-    {%- if settings.enable_christmas_mode -%}
+    {%- if settings.seasonal_theme == 'new_year' -%}
+      <link
+        rel="stylesheet"
+        href="{{ 'new-year.css' | asset_url }}"
+        type="text/css"
+      />
+      <script>document.documentElement.dataset.nyEmblem = String(Math.floor(Math.random() * 4) + 1);</script>
+    {%- elsif settings.seasonal_theme == 'christmas' -%}
       <link
         rel="stylesheet"
         href="{{ 'christmas.css' | asset_url }}"
@@ -290,7 +297,7 @@ window.sparkOptions = {
 
 </head>
 
-  <body{% if settings.enable_christmas_mode %} class="christmas-mode{% if request.page_type == 'index' %} is-home{% endif %}"{% endif %}>
+  <body{% if settings.seasonal_theme == 'new_year' %} class="new-year-mode{% if request.page_type == 'index' %} is-home{% endif %}"{% elsif settings.seasonal_theme == 'christmas' %} class="christmas-mode{% if request.page_type == 'index' %} is-home{% endif %}"{% endif %}>
     <!-- Google Tag Manager (noscript) -->
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5866HJRX"
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>

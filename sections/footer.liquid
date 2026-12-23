@@ -1,7 +1,11 @@
 {{ 'footer.css' | asset_url | stylesheet_tag }}
 
 <footer is="footer" role="contentinfo">
-  {%- if settings.enable_christmas_mode -%}<span class="christmas-snow" aria-hidden="true"></span>{%- endif -%}
+  {%- if settings.seasonal_theme == 'new_year' -%}
+    <span class="new-year-confetti" aria-hidden="true"></span>
+  {%- elsif settings.seasonal_theme == 'christmas' -%}
+    <span class="christmas-snow" aria-hidden="true"></span>
+  {%- endif -%}
   <div>
     <div is="playpress-pete">
       <img 
@@ -128,7 +132,24 @@
       </div>
     </section>
   </div>
-  {%- if settings.enable_christmas_mode -%}
+  {%- if settings.seasonal_theme == 'new_year' -%}
+    <button
+      type="button"
+      class="new-year-emblem-hit"
+      aria-label="Cycle New Year charm"
+    ></button>
+    <script>
+      (() => {
+        const btn = document.currentScript?.previousElementSibling;
+        if (!btn) return;
+        btn.addEventListener('click', () => {
+          const root = document.documentElement;
+          const next = (Number(root.dataset.nyEmblem) || 1) % 4 + 1;
+          root.dataset.nyEmblem = String(next);
+        });
+      })();
+    </script>
+  {%- elsif settings.seasonal_theme == 'christmas' -%}
     <button
       type="button"
       class="christmas-snowman-hit"

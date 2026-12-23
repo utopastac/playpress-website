@@ -2,12 +2,14 @@
 
 {%- liquid
   assign primary_text = settings.delivery_bar_primary_text
-  if settings.enable_christmas_mode and settings.christmas_delivery_bar_primary_text != blank
+  if settings.seasonal_theme == 'new_year' and settings.new_year_delivery_bar_primary_text != blank
+    assign primary_text = settings.new_year_delivery_bar_primary_text
+  elsif settings.seasonal_theme == 'christmas' and settings.christmas_delivery_bar_primary_text != blank
     assign primary_text = settings.christmas_delivery_bar_primary_text
   endif
 -%}
 
-<a href="{{ settings.delivery_bar_link_url | default: '/pages/delivery' }}" is="delivery-bar"{% if settings.enable_christmas_mode %} class="christmas"{% endif %}>
+<a href="{{ settings.delivery_bar_link_url | default: '/pages/delivery' }}" is="delivery-bar"{% if settings.seasonal_theme == 'new_year' %} class="new-year"{% elsif settings.seasonal_theme == 'christmas' %} class="christmas"{% endif %}>
   <ul>
     <div class="icon delivery"></div>
     <li>{{ primary_text }} <span class="not-mobile">{{ settings.delivery_bar_primary_subtext }}</span></li>

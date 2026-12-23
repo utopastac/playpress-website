@@ -2,8 +2,12 @@
 {{ 'nav.css' | asset_url | stylesheet_tag }}
 <script src="{{ 'nav.js' | asset_url }}" defer></script>
 
-<header is="header" role="banner"{% if settings.enable_christmas_mode %} class="christmas"{% endif %}>
-  {%- if settings.enable_christmas_mode -%}<span class="christmas-snow" aria-hidden="true"></span>{%- endif -%}
+<header is="header" role="banner"{% if settings.seasonal_theme == 'new_year' %} class="new-year"{% elsif settings.seasonal_theme == 'christmas' %} class="christmas"{% endif %}>
+  {%- if settings.seasonal_theme == 'new_year' -%}
+    <span class="new-year-confetti" aria-hidden="true"></span>
+  {%- elsif settings.seasonal_theme == 'christmas' -%}
+    <span class="christmas-snow" aria-hidden="true"></span>
+  {%- endif -%}
   <a href="{{ routes.root_url }}" aria-label="Playpress">
     <img 
       src="{{ 'logo-no-r.svg' | asset_url }}"

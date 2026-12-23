@@ -112,21 +112,33 @@
     ]
   },
   {
-    "name": "Christmas mode",
+    "name": "Seasonal theme",
     "settings": [
       {
-        "type": "checkbox",
-        "id": "enable_christmas_mode",
-        "label": "Enable Christmas mode",
-        "default": false,
-        "info": "Adds festive snow on top of buttons, in the blue header bar, and across seasonal sections."
+        "type": "select",
+        "id": "seasonal_theme",
+        "label": "Active theme",
+        "default": "normal",
+        "options": [
+          { "value": "normal", "label": "Normal" },
+          { "value": "christmas", "label": "Christmas" },
+          { "value": "new_year", "label": "New Year" }
+        ],
+        "info": "Switch the site between the standard Playpress look and seasonal themes (header, delivery bar, buttons, cart bar, and footer)."
       },
       {
         "type": "text",
         "id": "christmas_delivery_bar_primary_text",
         "label": "Christmas delivery bar text",
         "default": "Order by 4pm, 22 Dec for UK Christmas delivery",
-        "info": "Overrides the delivery bar text when Christmas mode is enabled."
+        "info": "Overrides the delivery bar text when Christmas theme is selected."
+      },
+      {
+        "type": "text",
+        "id": "new_year_delivery_bar_primary_text",
+        "label": "New Year delivery bar text",
+        "default": "Happy New Year! Free UK delivery on orders over £10",
+        "info": "Overrides the delivery bar text when New Year theme is selected."
       }
     ]
   },
