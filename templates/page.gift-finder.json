@@ -14,9 +14,9 @@
       "name": "Gift finder",
       "settings": {
         "title": "Find the perfect playset",
-        "subtitle": "Pick an age, theme, or budget to see our best matches.",
+        "subtitle": "",
         "collection": "",
-        "max_results": 8
+        "max_results": 12
       }
     }
   },
