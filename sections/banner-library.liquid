@@ -126,6 +126,15 @@
       assign p_image_name = 'broom-home_d7f451dd-b309-4b83-bdfb-ae6b8109e6a2.png'
       assign p_bg_image_name = 'christmas-bokeh-green_1.jpg'
       assign p_bg_color = '#2d8872'
+    when 'party_bags'
+      assign p_heading = 'Party bags'
+      assign p_text = 'Build plastic-free party bags & save up to 30%'
+      assign p_subtext = 'Mix and match mini playsets — save 10% on 5+, 15% on 10+, or 30% on 20+ sets.'
+      assign p_link_text = 'Build your party bag'
+      assign p_link_url = '/pages/party-bag-builder'
+      assign p_image_name = 'mini-sets-new.png'
+      assign p_bg_color = '#ffd760'
+      assign p_text_color = '#0a122a'
   endcase
 
   assign final_heading = section.settings.heading | default: p_heading
@@ -227,6 +236,7 @@
         { "value": "rnli", "label": "RNLI 200 Anniversary (Hero)" },
         { "value": "london_landmarks", "label": "London Landmarks (Hero)" },
         { "value": "christmas_2026", "label": "Christmas 2026 (Hero)" },
+        { "value": "party_bags", "label": "Party Bag Builder" },
         { "value": "faire", "label": "Wholesale with Faire" },
         { "value": "custom", "label": "Custom (blank)" }
       ]
