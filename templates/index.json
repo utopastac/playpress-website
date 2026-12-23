@@ -207,6 +207,21 @@
         "size": 2
       }
     },
+    "banner_library_YpfU4L": {
+      "type": "banner-library",
+      "name": "Banner Library",
+      "settings": {
+        "preset": "party_bags",
+        "heading": "",
+        "text": "",
+        "subtext": "",
+        "link_text": "",
+        "link_url": "",
+        "bg_color": "#75FFB3",
+        "text_color": "",
+        "layout": "preset"
+      }
+    },
     "0f90aaf7-9415-44a5-98d5-18b88d507cde": {
       "type": "hero",
       "settings": {
@@ -383,6 +398,7 @@
     "44372dd3-96f6-4cbd-ad4b-4ab46c744fba",
     "592589cc-23f4-460c-aaa1-a8c5fa26628f",
     "gap_Tij7bb",
+    "banner_library_YpfU4L",
     "0f90aaf7-9415-44a5-98d5-18b88d507cde",
     "gap_YDNijD",
     "shop_by_tiles_VhWDph",
