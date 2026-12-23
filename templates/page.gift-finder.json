@@ -9,23 +9,6 @@
  */
 {
   "sections": {
-    "intro": {
-      "type": "intro",
-      "settings": {
-        "heading": "Find a gift",
-        "text": "",
-        "link_text": "",
-        "link_url": "",
-        "show_delivery_info": false
-      }
-    },
-    "gap_hEAaJH": {
-      "type": "gap",
-      "name": "Gap",
-      "settings": {
-        "size": 1
-      }
-    },
     "gift_finder_Dhrwke": {
       "type": "gift-finder",
       "name": "Gift finder",
@@ -35,54 +18,9 @@
         "collection": "",
         "max_results": 8
       }
-    },
-    "69daff38-49c3-40ba-87fd-5594871992a9": {
-      "type": "big-banner",
-      "settings": {
-        "heading": "Sustainability",
-        "text": "We’re creating a world of play that doesn’t cost the earth by minimising our environmental impact without sacrificing on quality or fun.",
-        "subtext": "",
-        "link_text": "Learn more",
-        "link_url": "shopify://pages/sustainability",
-        "image": "shopify://shop_images/about-sustainability.jpg",
-        "bg_color": "#2d8872",
-        "text_color": "#ffffff",
-        "layout": "left"
-      }
-    },
-    "a019a4ef-cd2a-4696-9eb2-f8dba2ee0754": {
-      "type": "gap",
-      "settings": {
-        "size": 2
-      }
-    },
-    "gap_Vy9q4r": {
-      "type": "gap",
-      "settings": {
-        "size": 1
-      }
-    },
-    "45d04aa8-a964-4c41-8e41-d9551b182f17": {
-      "type": "gap",
-      "settings": {
-        "size": 2
-      }
-    },
-    "9eda9169-756a-48c2-b50b-ae18ad7b469f": {
-      "type": "gap",
-      "settings": {
-        "size": 2
-      }
     }
   },
   "order": [
-    "intro",
-    "gap_hEAaJH",
-    "gift_finder_Dhrwke",
-    "69daff38-49c3-40ba-87fd-5594871992a9",
-    "a019a4ef-cd2a-4696-9eb2-f8dba2ee0754",
-    "gap_Vy9q4r",
-    "45d04aa8-a964-4c41-8e41-d9551b182f17",
-    "9eda9169-756a-48c2-b50b-ae18ad7b469f"
+    "gift_finder_Dhrwke"
   ]
 }
