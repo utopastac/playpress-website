@@ -1,0 +1,196 @@
+{{ 'product-promo-large.css' | asset_url | stylesheet_tag }}
+
+{%- liquid
+  assign list_collection = section.settings.collection
+  assign max_products = section.settings.max_products | default: 12
+  assign layout_mode = section.settings.layout | default: 'alternate'
+  assign promo_style = section.settings.style | default: 'standard'
+  assign desc_words = section.settings.description_words | default: 35
+
+  assign is_banner_style = false
+  if promo_style == 'banner' or promo_style == 'festive' or section.settings.background_image != blank
+    assign is_banner_style = true
+  endif
+
+  assign banner_inline_style = ''
+  if is_banner_style
+    if section.settings.background_image != blank
+      assign bg_img_url = section.settings.background_image | image_url: width: 2048
+      assign banner_inline_style = 'background-image: url(' | append: bg_img_url | append: '); background-size: cover; background-position: center;'
+    elsif section.settings.bg_color != blank
+      assign banner_inline_style = 'background: ' | append: section.settings.bg_color | append: ';'
+    endif
+    if section.settings.text_color != blank
+      assign banner_inline_style = banner_inline_style | append: ' --promo-text-color: ' | append: section.settings.text_color | append: ';'
+    endif
+  endif
+-%}
+
+{%- if list_collection != blank and list_collection.products_count > 0 -%}
+  <div class="large-product-list">
+    {%- assign shown_count = 0 -%}
+    {%- for product in list_collection.products -%}
+      {%- if shown_count >= max_products -%}{%- break -%}{%- endif -%}
+      {%- if section.settings.hide_sold_out and product.available == false -%}{%- continue -%}{%- endif -%}
+      {%- assign shown_count = shown_count | plus: 1 -%}
+
+      {%- liquid
+        assign is_swapped = false
+        if layout_mode == 'right'
+          assign is_swapped = true
+        elsif layout_mode == 'alternate'
+          assign mod = shown_count | modulo: 2
+          if mod == 0
+            assign is_swapped = true
+          endif
+        endif
+      -%}
+
+      <section
+        is="product-promo-large"
+        class="{% if is_swapped %}swapped{% endif %}{% if is_banner_style %} is-banner{% endif %}{% if promo_style == 'festive' %} is-festive{% endif %} product-item"
+        {% if banner_inline_style != blank %}style="{{ banner_inline_style }}"{% endif %}
+        data-id="{{ product.variants.first.id }}"
+      >
+        <div is="gallery">
+          {%- for media in product.media limit: 3 -%}
+            <div>
+              <img
+                src="{{ media | image_url: width: 800 }}"
+                alt="{{ media.alt | default: product.title | escape }}"
+                loading="lazy"
+                width="800"
+                height="800"
+              />
+            </div>
+          {%- endfor -%}
+        </div>
+        <div is="content">
+          <div>
+            {%- if product.metafields.product.is_new == true -%}
+              <div class="new">✨New✨</div>
+            {%- endif -%}
+            <a is="product-promo" href="{{ product.url }}"><h2>{{ product.title }}</h2></a>
+            {%- if product.metafields.product.pieces != blank -%}
+              <div class="meta">
+                <h3>Age {{ product.metafields.product.age_range }}, {{ product.metafields.product.pieces }} pieces</h3>
+              </div>
+            {%- endif -%}
+            {%- if section.settings.show_description and product.description != blank -%}
+              <div class="description">
+                <p>{{ product.description | strip_html | truncatewords: desc_words }}</p>
+              </div>
+            {%- endif -%}
+            <div is="call-to-action">
+              <spark-pdp parent-id="{{ product.id }}"></spark-pdp>
+              <p is="product-price" data-spark="b2c-only">{{ product.price | money }}</p>
+              <div data-spark="b2c-only">
+                {%- if product.available and product.variants.first != blank -%}
+                  <form method="post" action="/cart/add">
+                    <input type="hidden" name="id" value="{{ product.variants.first.id }}" />
+                    <input type="hidden" name="quantity" value="1" />
+                    <button type="submit" value="Add" class="add-to-cart">Add to cart</button>
+                  </form>
+                {%- else -%}
+                  <p>Sold out</p>
+                {%- endif -%}
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    {%- endfor -%}
+  </div>
+{%- elsif request.design_mode -%}
+  <div class="large-product-list large-product-list--empty">
+    <p>Select a collection (or connect a Page metafield via Dynamic Source) to display products here.</p>
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Large product list",
+  "settings": [
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Collection",
+      "info": "Pick a collection directly, or click 'Connect dynamic source' to bind this to a Page metafield (type: Collection)."
+    },
+    {
+      "type": "range",
+      "id": "max_products",
+      "label": "Maximum products to show",
+      "min": 1,
+      "max": 30,
+      "step": 1,
+      "default": 12
+    },
+    {
+      "type": "checkbox",
+      "id": "hide_sold_out",
+      "label": "Hide sold-out products",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_description",
+      "label": "Show product description",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "description_words",
+      "label": "Description length (words)",
+      "min": 15,
+      "max": 60,
+      "step": 5,
+      "default": 35
+    },
+    {
+      "type": "select",
+      "id": "layout",
+      "label": "Image alignment",
+      "default": "alternate",
+      "options": [
+        { "value": "alternate", "label": "Alternating left / right" },
+        { "value": "left", "label": "All left" },
+        { "value": "right", "label": "All right" }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "style",
+      "label": "Card style",
+      "default": "standard",
+      "options": [
+        { "value": "standard", "label": "Standard" },
+        { "value": "banner", "label": "Banner card" },
+        { "value": "festive", "label": "Festive banner (Christmas)" }
+      ]
+    },
+    {
+      "type": "image_picker",
+      "id": "background_image",
+      "label": "Banner background image (optional)"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Banner background color",
+      "default": "#1d5e4d"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Banner text color",
+      "default": "#ffffff"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Large product list"
+    }
+  ]
+}
+{% endschema %}
