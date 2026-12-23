@@ -4,28 +4,36 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 });
 
-function matchesAgeBucket(ageRaw, bucket) {
+function matchesAgeBucket(ageRaw, cols, bucket) {
   if (bucket === 'all') { return true; }
-  const target = Number(bucket);
-  if (!ageRaw) { return false; }
+  const age = Number(bucket);
+  if (!age) { return true; }
 
-  const rangeMatch = ageRaw.match(/(\d+)\s*[-–]\s*(\d+)/);
-  if (rangeMatch) {
-    const min = Number(rangeMatch[1]);
-    const max = Number(rangeMatch[2]);
-    return target >= min && target <= max;
+  if (ageRaw) {
+    const rangeMatch = ageRaw.match(/(\d+)\s*[-–]\s*(\d+)/);
+    if (rangeMatch) {
+      const min = Number(rangeMatch[1]);
+      const max = Number(rangeMatch[2]);
+      return age === 8 ? max >= 8 : (age >= min && age <= max);
+    }
+
+    const plusMatch = ageRaw.match(/(\d+)/);
+    if (plusMatch) {
+      const min = Number(plusMatch[1]);
+      if (age === 8) { return min >= 6; }
+      return min <= age && (age - min) <= 2;
+    }
   }
 
-  const plusMatch = ageRaw.match(/(\d+)/);
-  if (plusMatch) {
-    const min = Number(plusMatch[1]);
-    if (bucket === '3') { return min <= 3; }
-    if (bucket === '4') { return min <= 5; }
-    if (bucket === '6') { return min <= 7; }
-    return min >= 6;
-  }
-
-  return false;
+  const fallbackCols = {
+    3: ['3'],
+    4: ['3', '4-5'],
+    5: ['4-5'],
+    6: ['ages-6-8'],
+    7: ['ages-6-8'],
+    8: ['ages-6-8', '8'],
+  };
+  return (fallbackCols[age] || []).some((handle) => cols.includes(handle));
 }
 
 function matchesBudget(priceCents, budget) {
@@ -57,31 +65,55 @@ function initGiftFinder(root) {
     }
   });
 
+  function cardMatches(card, filters) {
+    const price = Number(card.dataset.price) || 0;
+    const age = card.dataset.age || '';
+    const cols = (card.dataset.collections || '').split(',').filter(Boolean);
+
+    const ageOk = matchesAgeBucket(age, cols, filters.age);
+    const themeOk = filters.theme === 'all' || cols.includes(filters.theme);
+    const budgetOk = matchesBudget(price, filters.budget);
+    return ageOk && themeOk && budgetOk;
+  }
+
+  function updatePillAvailability() {
+    root.querySelectorAll('[data-filter-group]').forEach((groupEl) => {
+      const group = groupEl.dataset.filterGroup;
+      groupEl.querySelectorAll('[data-filter-value]').forEach((pill) => {
+        const value = pill.dataset.filterValue;
+        if (value === 'all' || state[group] === value) {
+          pill.disabled = false;
+          return;
+        }
+        const candidate = { ...state, [group]: value };
+        const hasMatch = cards.some((card) => cardMatches(card, candidate));
+        pill.disabled = !hasMatch;
+      });
+    });
+  }
+
   function applyFilters() {
     let totalMatches = 0;
     let shown = 0;
+    const hasActiveFilter = state.age !== 'all' || state.theme !== 'all' || state.budget !== 'all';
 
     cards.forEach((card) => {
-      const price = Number(card.dataset.price) || 0;
-      const age = card.dataset.age || '';
-      const cols = (card.dataset.collections || '').split(',').filter(Boolean);
-
-      const ageOk = matchesAgeBucket(age, state.age);
-      const themeOk = state.theme === 'all' || cols.includes(state.theme);
-      const budgetOk = matchesBudget(price, state.budget);
-      const match = ageOk && themeOk && budgetOk;
+      const match = cardMatches(card, state);
 
       if (match) {
         totalMatches += 1;
         const visible = shown < maxResults;
         card.hidden = !visible;
+        card.classList.toggle('is-featured', visible && shown === 0 && hasActiveFilter);
         if (visible) { shown += 1; }
       } else {
         card.hidden = true;
+        card.classList.remove('is-featured');
       }
     });
 
-    const hasActiveFilter = state.age !== 'all' || state.theme !== 'all' || state.budget !== 'all';
+    updatePillAvailability();
+
     resetBtns.forEach((btn) => {
       if (btn.classList.contains('gift-finder__reset')) {
         btn.hidden = !hasActiveFilter;
@@ -107,7 +139,7 @@ function initGiftFinder(root) {
     const group = groupEl.dataset.filterGroup;
     groupEl.addEventListener('click', (e) => {
       const pill = e.target.closest('[data-filter-value]');
-      if (!pill) { return; }
+      if (!pill || pill.disabled) { return; }
       state[group] = pill.dataset.filterValue;
       groupEl.querySelectorAll('[data-filter-value]').forEach((btn) => {
         const active = btn === pill;
@@ -131,6 +163,23 @@ function initGiftFinder(root) {
         });
       });
       applyFilters();
+    });
+  });
+
+  root.addEventListener('click', (e) => {
+    const thumb = e.target.closest('[data-finder-thumb]');
+    if (!thumb) { return; }
+    e.preventDefault();
+    const card = thumb.closest('[data-finder-card]');
+    const mainImg = card?.querySelector('[data-finder-main-img]');
+    if (!mainImg) { return; }
+    mainImg.src = thumb.dataset.finderThumb;
+    mainImg.removeAttribute('srcset');
+    if (thumb.dataset.finderThumbAlt) {
+      mainImg.alt = thumb.dataset.finderThumbAlt;
+    }
+    card.querySelectorAll('[data-finder-thumb]').forEach((btn) => {
+      btn.classList.toggle('is-active', btn === thumb);
     });
   });
 

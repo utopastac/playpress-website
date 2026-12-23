@@ -3,7 +3,7 @@
 <script src="{{ 'gift-finder.js' | asset_url }}" defer></script>
 
 {%- liquid
-  assign source_collection = section.settings.collection | default: collections['best-sellers'] | default: collections['all']
+  assign source_collection = section.settings.collection | default: collections['all']
   assign max_results = section.settings.max_results | default: 8
 -%}
 
@@ -25,20 +25,22 @@
 
     <div class="gift-finder__controls" role="region" aria-label="Gift filters">
       <div class="gift-finder__group">
-        <span class="gift-finder__label" is="label">Age</span>
+        <span class="gift-finder__label">Child's age</span>
         <div class="gift-finder__pills" data-filter-group="age">
-          <button type="button" class="gift-finder__pill is-active" data-filter-value="all" aria-pressed="true">Any age</button>
-          <button type="button" class="gift-finder__pill" data-filter-value="3" aria-pressed="false">Ages 3+</button>
-          <button type="button" class="gift-finder__pill" data-filter-value="4" aria-pressed="false">Ages 4+</button>
-          <button type="button" class="gift-finder__pill" data-filter-value="6" aria-pressed="false">Ages 6+</button>
-          <button type="button" class="gift-finder__pill" data-filter-value="8" aria-pressed="false">Ages 8+</button>
+          <button type="button" class="gift-finder__pill is-active" data-filter-value="all" aria-pressed="true">Any</button>
+          <button type="button" class="gift-finder__pill" data-filter-value="3" aria-pressed="false">3</button>
+          <button type="button" class="gift-finder__pill" data-filter-value="4" aria-pressed="false">4</button>
+          <button type="button" class="gift-finder__pill" data-filter-value="5" aria-pressed="false">5</button>
+          <button type="button" class="gift-finder__pill" data-filter-value="6" aria-pressed="false">6</button>
+          <button type="button" class="gift-finder__pill" data-filter-value="7" aria-pressed="false">7</button>
+          <button type="button" class="gift-finder__pill" data-filter-value="8" aria-pressed="false">8+</button>
         </div>
       </div>
 
       <div class="gift-finder__group">
-        <span class="gift-finder__label" is="label">Theme</span>
+        <span class="gift-finder__label">Theme</span>
         <div class="gift-finder__pills" data-filter-group="theme">
-          <button type="button" class="gift-finder__pill is-active" data-filter-value="all" aria-pressed="true">All themes</button>
+          <button type="button" class="gift-finder__pill is-active" data-filter-value="all" aria-pressed="true">All</button>
           {%- if section.blocks.size > 0 -%}
             {%- for block in section.blocks -%}
               {%- assign theme_handle = block.settings.collection.handle | default: block.settings.handle | strip -%}
@@ -63,9 +65,12 @@
       </div>
 
       <div class="gift-finder__group">
-        <span class="gift-finder__label" is="label">Budget</span>
+        <div class="gift-finder__label-row">
+          <span class="gift-finder__label">Budget</span>
+          <button type="button" class="gift-finder__reset" data-finder-reset hidden>Reset filters</button>
+        </div>
         <div class="gift-finder__pills" data-filter-group="budget">
-          <button type="button" class="gift-finder__pill is-active" data-filter-value="all" aria-pressed="true">Any budget</button>
+          <button type="button" class="gift-finder__pill is-active" data-filter-value="all" aria-pressed="true">Any</button>
           <button type="button" class="gift-finder__pill" data-filter-value="under-10" aria-pressed="false">Under £10</button>
           <button type="button" class="gift-finder__pill" data-filter-value="10-15" aria-pressed="false">£10–£15</button>
           <button type="button" class="gift-finder__pill" data-filter-value="15-plus" aria-pressed="false">£15+</button>
@@ -73,14 +78,10 @@
       </div>
     </div>
 
-    <div class="gift-finder__bar">
-      <p class="gift-finder__count" data-finder-count aria-live="polite"></p>
-      <button type="button" class="gift-finder__reset" data-finder-reset hidden>Reset filters</button>
-    </div>
-
     {%- if source_collection != blank and source_collection.products_count > 0 -%}
+      {%- paginate source_collection.products by 100 -%}
       <div class="gift-finder__grid" data-finder-grid>
-        {%- for product in source_collection.products limit: 48 -%}
+        {%- for product in source_collection.products -%}
           {%- if product.available and product.variants.first != blank -%}
             {%- assign variant_id = product.variants.first.id -%}
             {%- assign col_handles = product.collections | map: 'handle' | join: ',' -%}
@@ -93,38 +94,68 @@
               data-age="{{ age_raw | escape }}"
               data-collections="{{ col_handles | escape }}"
             >
-              <a class="bundle-card__link" href="{{ product.url }}">
-                <div class="bundle-card__image">
-                  <img
-                    src="{{ product.featured_media | image_url: width: 600 }}"
-                    srcset="{{ product.featured_media | image_url: width: 300 }} 300w, {{ product.featured_media | image_url: width: 450 }} 450w, {{ product.featured_media | image_url: width: 600 }} 600w"
-                    sizes="(max-width: 769px) 48vw, 25vw"
-                    alt="{{ product.featured_media.alt | default: product.title | escape }}"
-                    class="image-1"
-                    width="600"
-                    height="400"
-                    loading="lazy"
-                  />
-                  {%- for media in product.media offset:1 limit:1 -%}
+              <div class="gift-finder__media">
+                <a class="bundle-card__link gift-finder__image-link" href="{{ product.url }}">
+                  <div class="bundle-card__image">
                     <img
-                      src="{{ media | image_url: width: 600 }}"
-                      srcset="{{ media | image_url: width: 300 }} 300w, {{ media | image_url: width: 450 }} 450w, {{ media | image_url: width: 600 }} 600w"
-                      sizes="(max-width: 769px) 48vw, 25vw"
-                      alt="{{ media.alt | default: product.title | escape }}"
-                      class="image-2"
+                      src="{{ product.featured_media | image_url: width: 600 }}"
+                      srcset="{{ product.featured_media | image_url: width: 300 }} 300w, {{ product.featured_media | image_url: width: 450 }} 450w, {{ product.featured_media | image_url: width: 600 }} 600w, {{ product.featured_media | image_url: width: 900 }} 900w"
+                      sizes="(max-width: 769px) 48vw, 35vw"
+                      alt="{{ product.featured_media.alt | default: product.title | escape }}"
+                      class="image-1"
+                      data-finder-main-img
                       width="600"
                       height="400"
                       loading="lazy"
                     />
-                  {%- endfor -%}
-                  {%- if age_raw != blank -%}
-                    <div class="age-watermark" aria-label="Ages {{ age_raw }}">
-                      {{ age_raw }}
-                    </div>
-                  {%- endif -%}
-                </div>
+                    {%- for media in product.media offset:1 limit:1 -%}
+                      <img
+                        src="{{ media | image_url: width: 600 }}"
+                        srcset="{{ media | image_url: width: 300 }} 300w, {{ media | image_url: width: 450 }} 450w, {{ media | image_url: width: 600 }} 600w, {{ media | image_url: width: 900 }} 900w"
+                        sizes="(max-width: 769px) 48vw, 35vw"
+                        alt="{{ media.alt | default: product.title | escape }}"
+                        class="image-2"
+                        width="600"
+                        height="400"
+                        loading="lazy"
+                      />
+                    {%- endfor -%}
+                    {%- if age_raw != blank -%}
+                      <div class="age-watermark" aria-label="Ages {{ age_raw }}">
+                        {{ age_raw }}
+                      </div>
+                    {%- endif -%}
+                  </div>
+                </a>
+                {%- if product.media.size > 1 -%}
+                  <div class="gift-finder__thumbs" role="group" aria-label="Product photos">
+                    {%- for media in product.media limit: 5 -%}
+                      <button
+                        type="button"
+                        class="gift-finder__thumb{% if forloop.first %} is-active{% endif %}"
+                        data-finder-thumb="{{ media | image_url: width: 900 }}"
+                        data-finder-thumb-alt="{{ media.alt | default: product.title | escape }}"
+                        aria-label="Show photo {{ forloop.index }} of {{ product.title | escape }}"
+                      >
+                        <img
+                          src="{{ media | image_url: width: 200 }}"
+                          alt=""
+                          width="120"
+                          height="80"
+                          loading="lazy"
+                        />
+                      </button>
+                    {%- endfor -%}
+                  </div>
+                {%- endif -%}
+              </div>
+              <a class="bundle-card__link gift-finder__info-link" href="{{ product.url }}">
                 <div class="bundle-card__info">
+                  <span class="gift-finder__top-pick">★ Top pick</span>
                   <h3>{{ product.title }}</h3>
+                  {%- if product.description != blank -%}
+                    <p class="gift-finder__featured-desc">{{ product.description | strip_html | truncatewords: 26 }}</p>
+                  {%- endif -%}
                   <p class="bundle-card__price">{{ product.price | money }}</p>
                 </div>
               </a>
@@ -135,6 +166,7 @@
           {%- endif -%}
         {%- endfor -%}
       </div>
+      {%- endpaginate -%}
 
       <div class="gift-finder__empty" data-finder-empty hidden>
         <p>No playsets match that exact combination — try broadening one of your filters.</p>
@@ -164,7 +196,7 @@
       "type": "collection",
       "id": "collection",
       "label": "Product pool collection",
-      "info": "Defaults to Best Sellers (up to 48 sets). Pick All Products to search your full range."
+      "info": "Defaults to All Products (up to 100 sets). Pick a specific collection to narrow the pool."
     },
     {
       "type": "range",
