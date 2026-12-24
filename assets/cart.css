@@ -559,10 +559,10 @@ div[is="cart"] {
     & h2 {
       font-family: var(--font-heading);
       font-weight: var(--weight-bold);
-      font-size: var(--text-body-1);
+      font-size: var(--text-heading-3);
       line-height: var(--leading-tight);
       letter-spacing: var(--tracking-heading);
-      margin-bottom: var(--space-2);
+      margin-bottom: var(--space-3-5);
     }
 
     & [is="product-promos"] > div {
