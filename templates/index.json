@@ -214,10 +214,11 @@
         "preset": "party_bags",
         "heading": "",
         "text": "",
-        "subtext": "",
+        "subtext": "Mix and match mini playsets!",
         "link_text": "",
         "link_url": "",
-        "bg_color": "#75FFB3",
+        "image": "shopify://shop_images/party-bag.jpg",
+        "bg_color": "#D6DFFB",
         "text_color": "",
         "layout": "preset"
       }
