@@ -28,9 +28,9 @@
     <header class="cart-drawer__header">
       <div class="cart-drawer__title-wrap">
         <div class="icon cart" aria-hidden="true"></div>
-        <h2 id="cart-drawer-title" is="label">Your cart (<span id="cart-drawer-count">{{ cart.item_count }}</span>)</h2>
+        <h2 id="cart-drawer-title" is="label">Your bag (<span id="cart-drawer-count">{{ cart.item_count }}</span>)</h2>
       </div>
-      <button type="button" id="cart-modal-close" aria-label="Close cart">
+      <button type="button" id="cart-modal-close" aria-label="Close bag">
         <div class="icon close" aria-hidden="true"></div>
       </button>
     </header>
@@ -132,7 +132,7 @@
         </li>
       </template>
       <div id="cart-drawer-empty" class="cart-drawer__empty" hidden>
-        <p>Your cart is currently empty.</p>
+        <p>Your bag is currently empty.</p>
         <a href="/pages/shop" is="button">Browse playsets<div class="icon arrow-right"></div></a>
       </div>
     </div>
@@ -157,7 +157,7 @@
         </div>
       </div>
       <div class="cart-drawer__actions">
-        <a href="/cart" id="cart-modal-cart-link">View cart</a>
+        <a href="/cart" id="cart-modal-cart-link">View bag</a>
         <a href="/checkout" id="cart-modal-checkout-link" is="button">Checkout<div class="icon arrow-right"></div></a>
       </div>
       <div class="cart-drawer__trust">

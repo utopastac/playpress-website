@@ -88,7 +88,7 @@
               {%- if product.available -%}
                 <input min="1" type="number" id="quantity" name="quantity" value="1"/>
                 <button type="submit" class="add-to-cart">
-                  Add to Cart
+                  Add to bag
                 </button>
               {%- else -%}
                 <p>Sold Out</p>
@@ -289,7 +289,7 @@
           <p class="sticky-atc__title">{{ product.title | escape }}</p>
           <p class="sticky-atc__price">{{ product.price | money }}</p>
         </div>
-        <button type="button" is="button" class="add-to-cart sticky-atc__btn">Add to Cart</button>
+        <button type="button" is="button" class="add-to-cart sticky-atc__btn">Add to bag</button>
       </div>
       <script>
         (() => {

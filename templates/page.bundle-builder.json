@@ -24,7 +24,7 @@
         "collection": "bundle-eligible",
         "bundle_size": 3,
         "discount_percent": 50,
-        "button_text": "View cart",
+        "button_text": "View bag",
         "discount_note": "Discount applies automatically at checkout"
       }
     }

@@ -123,8 +123,8 @@ function initMiniBundleBuilder(root) {
         messageEl.textContent = `Pick ${bundleSize - remainder} more to get your ${ordinal(bundleSize)} ${discountLabel}`;
       } else {
         messageEl.textContent = savings > 0
-          ? `Saving ${formatMoney(savings)} (${totalCount} in cart)`
-          : `${totalCount} in cart`;
+          ? `Saving ${formatMoney(savings)} (${totalCount} in bag)`
+          : `${totalCount} in bag`;
       }
     }
 
@@ -170,7 +170,7 @@ function initMiniBundleBuilder(root) {
               type="button"
               class="mini-bundle__stack"
               data-open-cart
-              aria-label="Completed bundle ${b + 1} of ${bundleSize} sets — view in cart"
+              aria-label="Completed bundle ${b + 1} of ${bundleSize} sets — view in bag"
             >
               <span class="mini-bundle__stack-fan">${cardsHtml}</span>
               <span class="mini-bundle__stack-check" aria-hidden="true"><span class="icon check"></span></span>
@@ -362,7 +362,7 @@ function initMiniBundleBuilder(root) {
 
     if (qvAddBtn) {
       qvAddBtn.disabled = false;
-      qvAddBtn.textContent = 'Add to cart';
+      qvAddBtn.textContent = 'Add to bag';
     }
 
     qvModal.classList.add('is-open');

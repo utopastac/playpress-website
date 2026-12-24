@@ -48,7 +48,7 @@
       <div class="cart-primary">
         <div class="cart-main">
           <header>
-            <h1 id="main-title">Your cart {%- if cart.item_count == 0 %} is empty{%- endif -%}</h1>
+            <h1 id="main-title">Your bag {%- if cart.item_count == 0 %} is empty{%- endif -%}</h1>
             <a is="outline-button" href="/shop">Continue shopping</a>
           </header>
           <section id="cart-table"{% if cart.item_count == 0 %} hidden{% endif %}>

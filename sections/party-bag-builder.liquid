@@ -56,7 +56,7 @@
 <section
   is="party-bag-builder"
   data-cart-url="{{ routes.cart_add_url }}.js"
-  data-button-text="{{ section.settings.button_text | default: 'Add to cart' | escape }}"
+  data-button-text="{{ section.settings.button_text | default: 'Add to bag' | escape }}"
   data-discount-tiers='{{ discount_tiers }}'
   data-spark="b2c-only"
 >
@@ -244,7 +244,7 @@
                 data-add-to-cart
                 disabled
               >
-                <span>{{ section.settings.button_text | default: 'Add to cart' }}</span>
+                <span>{{ section.settings.button_text | default: 'Add to bag' }}</span>
                 <div class="icon arrow-right"></div>
               </button>
 
@@ -335,7 +335,7 @@
             data-add-to-cart
             disabled
           >
-            <span>{{ section.settings.button_text | default: 'Add to cart' }}</span>
+            <span>{{ section.settings.button_text | default: 'Add to bag' }}</span>
           </button>
         </div>
       </div>
@@ -423,7 +423,7 @@
       "type": "text",
       "id": "button_text",
       "label": "Button text",
-      "default": "Add to cart"
+      "default": "Add to bag"
     },
     {
       "type": "collection",

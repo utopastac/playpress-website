@@ -8,7 +8,7 @@ class PartyBagBuilder {
   constructor(root) {
     this.root = root;
     this.quantities = {};
-    this.buttonText = root.dataset.buttonText ?? 'Add to cart';
+    this.buttonText = root.dataset.buttonText ?? 'Add to bag';
     this.discountTiers = JSON.parse(root.dataset.discountTiers ?? '[]')
       .filter((tier) => tier.minQty > 0)
       .sort((a, b) => a.minQty - b.minQty);
@@ -316,7 +316,7 @@ class PartyBagBuilder {
       console.error(error);
       triggerBtn?.classList.remove('button-loading');
       buttons.forEach((b) => { b.disabled = false; });
-      this.showMessage('Could not add items to cart. Please try again.', 'error');
+      this.showMessage('Could not add items to bag. Please try again.', 'error');
     }
   }
 
