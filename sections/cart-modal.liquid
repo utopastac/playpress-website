@@ -160,19 +160,11 @@
         <a href="/cart" id="cart-modal-cart-link">View bag</a>
         <a href="/checkout" id="cart-modal-checkout-link" is="button">Checkout<div class="icon arrow-right"></div></a>
       </div>
-      <div class="cart-drawer__trust">
-        {%- if shop.enabled_payment_types.size > 0 -%}
-          <ul class="cart-drawer__payments" aria-label="Accepted payment methods">
-            {%- for type in shop.enabled_payment_types -%}
-              <li>{{ type | payment_type_svg_tag }}</li>
-            {%- endfor -%}
-          </ul>
-        {%- endif -%}
-        {%- assign cart_trust_note = settings.cart_trust_note | default: 'UK made · Plastic-free · Tracked Royal Mail' -%}
-        {%- if cart_trust_note != blank -%}
-          <p class="cart-drawer__trust-note">{{ cart_trust_note }}</p>
-        {%- endif -%}
-      </div>
+      {%- if additional_checkout_buttons -%}
+        <form action="{{ routes.cart_url }}" method="post" class="cart-drawer__express" id="cart-drawer-express">
+          {{ content_for_additional_checkout_buttons }}
+        </form>
+      {%- endif -%}
     </footer>
   </aside>
 </div>

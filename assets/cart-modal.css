@@ -601,6 +601,27 @@ body.christmas-mode .cart-drawer__postage.is-met .cart-drawer__postage-fill {
   }
 }
 
+.cart-drawer__express {
+  margin-top: var(--space-1);
+  --shopify-accelerated-checkout-button-block-size: 40px;
+  --shopify-accelerated-checkout-button-border-radius: var(--radius-xs);
+  --shopify-accelerated-checkout-row-gap: 8px;
+
+  & .additional-checkout-buttons ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    & > li {
+      flex: 1 1 45%;
+      margin: 0 !important;
+    }
+  }
+}
+
 .cart-drawer__trust {
   margin-top: var(--space-1-5);
   display: flex;
