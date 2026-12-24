@@ -18,9 +18,33 @@
         "collection": "",
         "max_results": 12
       }
+    },
+    "gap_zHAaCi": {
+      "type": "gap",
+      "name": "Gap",
+      "settings": {
+        "size": 2
+      }
+    },
+    "banner_library_QhpigA": {
+      "type": "banner-library",
+      "name": "Banner Library",
+      "settings": {
+        "preset": "party_bags",
+        "heading": "",
+        "text": "",
+        "subtext": "",
+        "link_text": "",
+        "link_url": "",
+        "bg_color": "",
+        "text_color": "",
+        "layout": "preset"
+      }
     }
   },
   "order": [
-    "gift_finder_Dhrwke"
+    "gift_finder_Dhrwke",
+    "gap_zHAaCi",
+    "banner_library_QhpigA"
   ]
 }
