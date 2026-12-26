@@ -36,7 +36,8 @@
         "text_color": "#ffffff",
         "is_large": true,
         "is_dark": true,
-        "background_image": "shopify://shop_images/christmas-bokeh-green_1.jpg"
+        "background_image": "shopify://shop_images/christmas-bokeh-green_1.jpg",
+        "overlay_effect": "none"
       }
     },
     "gap_FLLJh9": {
@@ -157,7 +158,8 @@
         "is_text_color": true,
         "text_color": "#0a122a",
         "is_large": false,
-        "is_dark": true
+        "is_dark": true,
+        "overlay_effect": "none"
       }
     },
     "hero_HBCyiY": {
@@ -174,7 +176,8 @@
         "is_text_color": true,
         "text_color": "#2d3788",
         "is_large": false,
-        "is_dark": true
+        "is_dark": true,
+        "overlay_effect": "none"
       }
     },
     "44372dd3-96f6-4cbd-ad4b-4ab46c744fba": {
@@ -218,9 +221,10 @@
         "link_text": "",
         "link_url": "",
         "image": "shopify://shop_images/party-bag.jpg",
-        "bg_color": "#D6DFFB",
+        "bg_color": "#d6dffb",
         "text_color": "",
-        "layout": "preset"
+        "layout": "preset",
+        "overlay_effect": "balloons"
       }
     },
     "0f90aaf7-9415-44a5-98d5-18b88d507cde": {
@@ -237,7 +241,8 @@
         "text_color": "#0a122a",
         "is_large": false,
         "is_dark": false,
-        "background_image": "shopify://shop_images/bg.jpg"
+        "background_image": "shopify://shop_images/bg.jpg",
+        "overlay_effect": "none"
       }
     },
     "gap_YDNijD": {
@@ -378,7 +383,8 @@
         "image": "shopify://shop_images/sustainability.jpg",
         "bg_color": "#2d8872",
         "text_color": "#ffffff",
-        "layout": "left"
+        "layout": "left",
+        "overlay_effect": "none"
       }
     },
     "1783379184a2d3f61f": {
