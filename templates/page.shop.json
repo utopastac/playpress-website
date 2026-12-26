@@ -63,7 +63,8 @@
         "link_url": "",
         "bg_color": "",
         "text_color": "",
-        "layout": "preset"
+        "layout": "preset",
+        "overlay_effect": "snow"
       }
     },
     "gap_ebE9AK": {
@@ -153,7 +154,8 @@
         "link_url": "shopify://pages/buy-2-mini-sets-get-a-3rd-half-price",
         "bg_color": "",
         "text_color": "",
-        "layout": "preset"
+        "layout": "preset",
+        "overlay_effect": "confetti"
       }
     },
     "gap_8yLYyg": {
@@ -173,13 +175,15 @@
         "image_a": "shopify://shop_images/big-nz_cfad8632-643a-4896-8c5b-06d05ba7da3d.jpg",
         "bg_color_a": "#cafac7",
         "text_color_a": "#2d3788",
+        "overlay_effect_a": "none",
         "heading_b": "Create Your Own Outback Adventure",
         "subtitle_b": "Australian Animals",
         "link_text_b": "View",
         "link_url_b": "shopify://products/australian-animals",
         "image_b": "shopify://shop_images/Aussie_817ea707-541d-4d83-8667-cd2849e701a3.jpg",
         "bg_color_b": "#d3edfe",
-        "text_color_b": "#2d3788"
+        "text_color_b": "#2d3788",
+        "overlay_effect_b": "none"
       }
     },
     "gap_h7pkdJ": {
@@ -257,7 +261,8 @@
         "image": "shopify://shop_images/about-sustainability.jpg",
         "bg_color": "#2d8872",
         "text_color": "#ffffff",
-        "layout": "left"
+        "layout": "left",
+        "overlay_effect": "none"
       }
     }
   },
