@@ -48,6 +48,15 @@ window.addEventListener('load', () => {
   cartModalClose?.addEventListener('click', hideModal);
   cartBackdrop?.addEventListener('click', hideModal);
 
+  const headerCartLink = document.querySelector('#cart a');
+  headerCartLink?.addEventListener('click', (e) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) { return; }
+    if (window.location.pathname === '/cart' || window.location.pathname === '/cart/') { return; }
+    if (!cartModal) { return; }
+    e.preventDefault();
+    window.dispatchEvent(new CustomEvent('cart:open'));
+  });
+
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
       if (activePickerEl?.classList.contains('is-open')) {

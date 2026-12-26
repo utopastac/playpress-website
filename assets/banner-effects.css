@@ -1,0 +1,156 @@
+/* ─── Banner Overlay Effects ──────────────────────────────────────── */
+
+@keyframes banner-drift-down-a {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(180px, 180px, 0); }
+}
+
+@keyframes banner-drift-down-b {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-140px, 140px, 0); }
+}
+
+@keyframes banner-drift-up-a {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(60px, -240px, 0); }
+}
+
+@keyframes banner-drift-up-b {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-48px, -190px, 0); }
+}
+
+.banner-effect {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 1;
+  border-radius: inherit;
+
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    background-repeat: repeat;
+    will-change: transform;
+  }
+}
+
+/* Ensure banner text/images stay crisp above the overlay */
+section[is="big-banner"] .banner-content {
+  position: relative;
+
+  & > img,
+  & > div[is="hero-content"] {
+    position: relative;
+    z-index: 2;
+  }
+}
+
+div[is="split-hero-content"] {
+  position: relative;
+  overflow: hidden;
+
+  & > :not(.banner-effect) {
+    position: relative;
+    z-index: 2;
+  }
+}
+
+/* ─── Confetti ────────────────────────────────────────────────────── */
+
+.banner-effect--confetti {
+  &::before {
+    inset: -180px 0 0 -180px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Crect x='20' y='18' width='10' height='5' rx='2' transform='rotate(28 20 18)' fill='%23fab638' fill-opacity='0.85'/%3E%3Crect x='96' y='26' width='9' height='4.5' rx='2' transform='rotate(-32 96 26)' fill='%23f472b6' fill-opacity='0.8'/%3E%3Ccircle cx='148' cy='46' r='3.5' fill='%2334d399' fill-opacity='0.85'/%3E%3Crect x='50' y='78' width='10' height='5' rx='2' transform='rotate(-18 50 78)' fill='%2360a5fa' fill-opacity='0.8'/%3E%3Ccircle cx='118' cy='96' r='3' fill='%23ffffff' fill-opacity='0.75'/%3E%3Crect x='18' y='136' width='9' height='4.5' rx='2' transform='rotate(42 18 136)' fill='%2334d399' fill-opacity='0.8'/%3E%3Crect x='134' y='142' width='10' height='5' rx='2' transform='rotate(16 134 142)' fill='%23fab638' fill-opacity='0.85'/%3E%3Ccircle cx='80' cy='156' r='3.2' fill='%23f472b6' fill-opacity='0.75'/%3E%3C/svg%3E");
+    background-size: 180px 180px;
+    animation: banner-drift-down-a 18s linear infinite;
+  }
+
+  &::after {
+    inset: -140px -140px 0 0;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 140 140'%3E%3Crect x='18' y='24' width='8' height='4' rx='1.8' transform='rotate(-38 18 24)' fill='%23ffffff' fill-opacity='0.7'/%3E%3Ccircle cx='78' cy='20' r='2.8' fill='%23fab638' fill-opacity='0.8'/%3E%3Crect x='108' y='64' width='8' height='4' rx='1.8' transform='rotate(24 108 64)' fill='%23a78bfa' fill-opacity='0.8'/%3E%3Ccircle cx='38' cy='96' r='3' fill='%2360a5fa' fill-opacity='0.75'/%3E%3Crect x='84' y='112' width='8' height='4' rx='1.8' transform='rotate(-22 84 112)' fill='%23f472b6' fill-opacity='0.8'/%3E%3C/svg%3E");
+    background-size: 140px 140px;
+    animation: banner-drift-down-b 13s linear infinite;
+  }
+}
+
+/* ─── Balloons ────────────────────────────────────────────────────── */
+
+.banner-effect--balloons {
+  &::before {
+    inset: 0 0 -240px -60px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240' viewBox='0 0 240 240'%3E%3Cg fill-opacity='0.55'%3E%3Cellipse cx='44' cy='52' rx='16' ry='20' fill='%23f472b6'/%3E%3Cpath d='M44 72C42 82 48 88 44 98' stroke='%23ffffff' stroke-opacity='0.45' stroke-width='1.5' fill='none'/%3E%3Cellipse cx='39' cy='44' rx='3.5' ry='6' transform='rotate(-18 39 44)' fill='%23ffffff' fill-opacity='0.45'/%3E%3Cellipse cx='164' cy='88' rx='15' ry='19' fill='%23fab638'/%3E%3Cpath d='M164 107C166 117 160 124 164 134' stroke='%23ffffff' stroke-opacity='0.45' stroke-width='1.5' fill='none'/%3E%3Cellipse cx='159' cy='80' rx='3' ry='5.5' transform='rotate(-18 159 80)' fill='%23ffffff' fill-opacity='0.45'/%3E%3Cellipse cx='98' cy='168' rx='17' ry='21' fill='%2360a5fa'/%3E%3Cpath d='M98 189C96 199 102 206 98 216' stroke='%23ffffff' stroke-opacity='0.45' stroke-width='1.5' fill='none'/%3E%3Cellipse cx='92' cy='160' rx='3.5' ry='6' transform='rotate(-18 92 160)' fill='%23ffffff' fill-opacity='0.45'/%3E%3C/g%3E%3C/svg%3E");
+    background-size: 240px 240px;
+    animation: banner-drift-up-a 20s linear infinite;
+  }
+
+  &::after {
+    inset: 0 -48px -190px 0;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='190' height='190' viewBox='0 0 190 190'%3E%3Cg fill-opacity='0.45'%3E%3Cellipse cx='48' cy='124' rx='13' ry='16' fill='%2334d399'/%3E%3Cpath d='M48 140C46 148 51 154 48 162' stroke='%23ffffff' stroke-opacity='0.4' stroke-width='1.3' fill='none'/%3E%3Cellipse cx='144' cy='52' rx='14' ry='17' fill='%23a78bfa'/%3E%3Cpath d='M144 69C146 77 141 83 144 91' stroke='%23ffffff' stroke-opacity='0.4' stroke-width='1.3' fill='none'/%3E%3C/g%3E%3C/svg%3E");
+    background-size: 190px 190px;
+    animation: banner-drift-up-b 15s linear infinite;
+  }
+}
+
+/* ─── Stars ───────────────────────────────────────────────────────── */
+
+.banner-effect--stars {
+  &::before {
+    inset: -180px 0 0 -180px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cpath d='M34 18L36.5 26.5L45 29L36.5 31.5L34 40L31.5 31.5L23 29L31.5 26.5Z' fill='%23fab638' fill-opacity='0.8'/%3E%3Cpath d='M132 42L134 48L140 50L134 52L132 58L130 52L124 50L130 48Z' fill='%23ffffff' fill-opacity='0.75'/%3E%3Cpath d='M84 106L87 115L96 118L87 121L84 130L81 121L72 118L81 115Z' fill='%23fde68a' fill-opacity='0.75'/%3E%3Ccircle cx='154' cy='142' r='2.4' fill='%23ffffff' fill-opacity='0.65'/%3E%3Ccircle cx='28' cy='148' r='2.2' fill='%23fab638' fill-opacity='0.7'/%3E%3C/svg%3E");
+    background-size: 180px 180px;
+    animation: banner-drift-down-a 24s linear infinite;
+  }
+
+  &::after {
+    inset: -140px -140px 0 0;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 140 140'%3E%3Cpath d='M26 78L27.6 83.4L33 85L27.6 86.6L26 92L24.4 86.6L19 85L24.4 83.4Z' fill='%23ffffff' fill-opacity='0.65'/%3E%3Cpath d='M104 20L105.8 25.2L111 27L105.8 28.8L104 34L102.2 28.8L97 27L102.2 25.2Z' fill='%23fab638' fill-opacity='0.7'/%3E%3Ccircle cx='78' cy='112' r='2' fill='%23ffffff' fill-opacity='0.55'/%3E%3C/svg%3E");
+    background-size: 140px 140px;
+    animation: banner-drift-down-b 18s linear infinite;
+  }
+}
+
+/* ─── Snow ────────────────────────────────────────────────────────── */
+
+.banner-effect--snow {
+  &::before {
+    inset: -180px 0 0 -180px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Ccircle cx='24' cy='30' r='2.6' fill='%23ffffff' fill-opacity='0.8'/%3E%3Ccircle cx='88' cy='18' r='1.8' fill='%23ffffff' fill-opacity='0.6'/%3E%3Ccircle cx='146' cy='54' r='3' fill='%23ffffff' fill-opacity='0.85'/%3E%3Ccircle cx='56' cy='96' r='2.2' fill='%23ffffff' fill-opacity='0.7'/%3E%3Ccircle cx='124' cy='122' r='2.8' fill='%23ffffff' fill-opacity='0.75'/%3E%3Ccircle cx='22' cy='154' r='2' fill='%23ffffff' fill-opacity='0.65'/%3E%3Ccircle cx='162' cy='162' r='1.6' fill='%23ffffff' fill-opacity='0.55'/%3E%3C/svg%3E");
+    background-size: 180px 180px;
+    animation: banner-drift-down-a 22s linear infinite;
+  }
+
+  &::after {
+    inset: -140px -140px 0 0;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 140 140'%3E%3Ccircle cx='32' cy='24' r='1.6' fill='%23ffffff' fill-opacity='0.55'/%3E%3Ccircle cx='98' cy='46' r='2.2' fill='%23ffffff' fill-opacity='0.7'/%3E%3Ccircle cx='62' cy='96' r='1.8' fill='%23ffffff' fill-opacity='0.6'/%3E%3Ccircle cx='122' cy='118' r='2' fill='%23ffffff' fill-opacity='0.65'/%3E%3C/svg%3E");
+    background-size: 140px 140px;
+    animation: banner-drift-down-b 15s linear infinite;
+  }
+}
+
+/* ─── Hearts ──────────────────────────────────────────────────────── */
+
+.banner-effect--hearts {
+  &::before {
+    inset: 0 0 -240px -60px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200' viewBox='0 0 200 200'%3E%3Cpath d='M42 54C42 46 52 43 56 50C60 43 70 46 70 54C70 63 56 71 56 71C56 71 42 63 42 54Z' fill='%23f472b6' fill-opacity='0.55'/%3E%3Cpath d='M138 118C138 111 146 109 150 115C154 109 162 111 162 118C162 126 150 133 150 133C150 133 138 126 138 118Z' fill='%23fb7185' fill-opacity='0.5'/%3E%3Cpath d='M78 158C78 153 84 151 87 155C90 151 96 153 96 158C96 164 87 169 87 169C87 169 78 164 78 158Z' fill='%23ffffff' fill-opacity='0.5'/%3E%3C/svg%3E");
+    background-size: 200px 200px;
+    animation: banner-drift-up-a 20s linear infinite;
+  }
+
+  &::after {
+    inset: 0 -48px -190px 0;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cpath d='M26 106C26 101 32 99 35 103C38 99 44 101 44 106C44 112 35 117 35 117C35 117 26 112 26 106Z' fill='%23fda4af' fill-opacity='0.55'/%3E%3Cpath d='M110 38C110 33 116 31 119 35C122 31 128 33 128 38C128 44 119 49 119 49C119 49 110 44 110 38Z' fill='%23ffffff' fill-opacity='0.45'/%3E%3C/svg%3E");
+    background-size: 160px 160px;
+    animation: banner-drift-up-b 15s linear infinite;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .banner-effect::before,
+  .banner-effect::after {
+    animation: none;
+  }
+}

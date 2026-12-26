@@ -6,9 +6,13 @@
     <div is="hero-main" class="{% if section.settings.is_large %}large{% endif %}">
       
       {%- if section.settings.background_image == blank -%}
-        <div is="hero-background" style="background: {{ section.settings.bg_color }}"></div>
+        <div is="hero-background" style="background: {{ section.settings.bg_color }}">
+          {% render 'banner-effect', effect: section.settings.overlay_effect %}
+        </div>
       {%- else -%}
-        <div is="hero-background" style="background-image: url({{ section.settings.background_image | image_url: width: 2048 }})"></div>
+        <div is="hero-background" style="background-image: url({{ section.settings.background_image | image_url: width: 2048 }})">
+          {% render 'banner-effect', effect: section.settings.overlay_effect %}
+        </div>
       {%- endif -%}
       
       <img
@@ -98,6 +102,20 @@
       "id": "background_image",
       "type": "image_picker",
       "label": "Background Image"
+    },
+    {
+      "type": "select",
+      "id": "overlay_effect",
+      "label": "Overlay effect",
+      "default": "none",
+      "options": [
+        { "value": "none", "label": "None" },
+        { "value": "confetti", "label": "Confetti" },
+        { "value": "balloons", "label": "Balloons" },
+        { "value": "stars", "label": "Stars" },
+        { "value": "snow", "label": "Snow" },
+        { "value": "hearts", "label": "Hearts" }
+      ]
     }
     
   ],

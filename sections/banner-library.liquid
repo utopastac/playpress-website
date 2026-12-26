@@ -179,6 +179,7 @@
 <section is="big-banner" class="{% if final_layout == 'right' %}swapped{% endif %}">
   <a href="{{ final_link_url }}">
     <div class="banner-content" style="{{ banner_bg_style }}">
+      {% render 'banner-effect', effect: section.settings.overlay_effect %}
       {%- if final_image == blank -%}
         {{ "lifestyle-1" | placeholder_svg_tag: "placeholder-svg" }}
       {%- else -%}
@@ -299,6 +300,20 @@
         { "value": "preset", "label": "Use preset" },
         { "value": "left", "label": "Left" },
         { "value": "right", "label": "Right" }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "overlay_effect",
+      "label": "Overlay effect",
+      "default": "none",
+      "options": [
+        { "value": "none", "label": "None" },
+        { "value": "confetti", "label": "Confetti" },
+        { "value": "balloons", "label": "Balloons" },
+        { "value": "stars", "label": "Stars" },
+        { "value": "snow", "label": "Snow" },
+        { "value": "hearts", "label": "Hearts" }
       ]
     }
   ],

@@ -19,6 +19,7 @@
       />
     </div>
     <div is="split-hero-content" style="{{ bg_style }}">
+      {% render 'banner-effect', effect: promo_effect %}
       <div>
         {%- if promo_subtitle != blank -%}
           <h4 is="label" style="color: {{ promo_text_color }} !important">{{ promo_subtitle | escape }}</h4>

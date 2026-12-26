@@ -1,0 +1,9 @@
+{%- comment -%}
+  Decorative animated overlay effect for Hero, Big Banner, Banner Library, and Split Hero sections.
+  Parameters:
+    - effect: 'none' | 'confetti' | 'balloons' | 'stars' | 'snow' | 'hearts'
+{%- endcomment -%}
+{%- if effect != blank and effect != 'none' -%}
+  {{ 'banner-effects.css' | asset_url | stylesheet_tag }}
+  <span class="banner-effect banner-effect--{{ effect | escape }}" aria-hidden="true"></span>
+{%- endif -%}

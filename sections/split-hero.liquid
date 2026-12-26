@@ -11,7 +11,8 @@
       promo_text_color: section.settings.text_color_a,
       promo_subtitle: section.settings.subtitle_a,
       promo_heading: section.settings.heading_a,
-      promo_link_text: section.settings.link_text_a
+      promo_link_text: section.settings.link_text_a,
+      promo_effect: section.settings.overlay_effect_a
     -%}
   </div>
   <div is="sub-promo">
@@ -23,7 +24,8 @@
       promo_text_color: section.settings.text_color_b,
       promo_subtitle: section.settings.subtitle_b,
       promo_heading: section.settings.heading_b,
-      promo_link_text: section.settings.link_text_b
+      promo_link_text: section.settings.link_text_b,
+      promo_effect: section.settings.overlay_effect_b
     -%}
   </div>
 </section>
@@ -77,6 +79,20 @@
       "default": "#0A122A"
     },
     {
+      "type": "select",
+      "id": "overlay_effect_a",
+      "label": "Main promo overlay effect",
+      "default": "none",
+      "options": [
+        { "value": "none", "label": "None" },
+        { "value": "confetti", "label": "Confetti" },
+        { "value": "balloons", "label": "Balloons" },
+        { "value": "stars", "label": "Stars" },
+        { "value": "snow", "label": "Snow" },
+        { "value": "hearts", "label": "Hearts" }
+      ]
+    },
+    {
       "id": "heading_b",
       "type": "text",
       "label": "Sub promo heading",
@@ -119,6 +135,20 @@
       "id": "text_color_b",
       "label": "Sub promo text color",
       "default": "#0A122A"
+    },
+    {
+      "type": "select",
+      "id": "overlay_effect_b",
+      "label": "Sub promo overlay effect",
+      "default": "none",
+      "options": [
+        { "value": "none", "label": "None" },
+        { "value": "confetti", "label": "Confetti" },
+        { "value": "balloons", "label": "Balloons" },
+        { "value": "stars", "label": "Stars" },
+        { "value": "snow", "label": "Snow" },
+        { "value": "hearts", "label": "Hearts" }
+      ]
     }
   ],
   "presets": [
