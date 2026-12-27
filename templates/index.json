@@ -37,7 +37,7 @@
         "is_large": true,
         "is_dark": true,
         "background_image": "shopify://shop_images/christmas-bokeh-green_1.jpg",
-        "overlay_effect": "none"
+        "overlay_effect": "snow"
       }
     },
     "gap_FLLJh9": {
@@ -221,7 +221,7 @@
         "link_text": "",
         "link_url": "",
         "image": "shopify://shop_images/party-bag.jpg",
-        "bg_color": "#d6dffb",
+        "bg_color": "#D6EDFB",
         "text_color": "",
         "layout": "preset",
         "overlay_effect": "balloons"
