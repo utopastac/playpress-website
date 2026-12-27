@@ -188,6 +188,7 @@ body.new-year-mode footer[is="footer"] {
 
   & > .new-year-confetti {
     z-index: 1;
+    opacity: 0.35;
   }
 
   & .new-year-emblem-hit {
