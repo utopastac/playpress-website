@@ -20,6 +20,16 @@
   to { transform: translate3d(-48px, -190px, 0); }
 }
 
+@keyframes banner-drift-right-a {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(320px, 0, 0); }
+}
+
+@keyframes banner-drift-right-b {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(240px, 0, 0); }
+}
+
 .banner-effect {
   position: absolute;
   inset: 0;
@@ -76,21 +86,75 @@ div[is="split-hero-content"] {
   }
 }
 
-/* ─── Balloons ────────────────────────────────────────────────────── */
+/* ─── Balloons (modern graphic / paper-craft) ─────────────────────── */
 
 .banner-effect--balloons {
   &::before {
+    inset: 0 0 -280px -60px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='280' height='280' viewBox='0 0 280 280'%3E%3Cg opacity='0.34'%3E%3Cpath d='M52 24C36 24 24 38 24 56C24 72 36 86 50 89L47 94H57L54 89C68 86 80 72 80 56C80 38 68 24 52 24Z' fill='%23fab638'/%3E%3Cpath d='M38 42C35 47 34 54 36 60' stroke='%23ffffff' stroke-opacity='0.55' stroke-width='2.5' stroke-linecap='round' fill='none'/%3E%3Cpath d='M52 94C50 108 55 118 51 132' stroke='%23ffffff' stroke-opacity='0.4' stroke-width='1.5' stroke-linecap='round' fill='none'/%3E%3Cpath d='M206 118C192 118 182 130 182 146C182 160 192 172 204 175L202 179H210L208 175C220 172 230 160 230 146C230 130 220 118 206 118Z' fill='%236b7ce6'/%3E%3Cpath d='M194 134C191 139 191 144 192 150' stroke='%23ffffff' stroke-opacity='0.5' stroke-width='2.2' stroke-linecap='round' fill='none'/%3E%3Cpath d='M206 179C208 191 203 200 206 212' stroke='%23ffffff' stroke-opacity='0.35' stroke-width='1.4' stroke-linecap='round' fill='none'/%3E%3Cpath d='M122 178C110 178 100 189 100 203C100 216 110 227 120 229L118 233H126L124 229C134 227 144 216 144 203C144 189 134 178 122 178Z' fill='%23ffffff'/%3E%3Cpath d='M122 233C120 244 125 252 121 264' stroke='%23ffffff' stroke-opacity='0.35' stroke-width='1.3' stroke-linecap='round' fill='none'/%3E%3C/g%3E%3C/svg%3E");
+    background-size: 280px 280px;
+    animation: banner-drift-up-a 26s linear infinite;
+  }
+
+  &::after {
+    inset: 0 -48px -220px 0;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Cg opacity='0.26'%3E%3Cpath d='M58 110C48 110 40 119 40 131C40 142 48 151 56 153L54 156H62L60 153C68 151 76 142 76 131C76 119 68 110 58 110Z' fill='%232d8872'/%3E%3Cpath d='M58 156C56 166 60 174 57 184' stroke='%23ffffff' stroke-opacity='0.35' stroke-width='1.2' stroke-linecap='round' fill='none'/%3E%3Cpath d='M164 28C153 28 144 38 144 51C144 63 153 73 162 75L160 79H168L166 75C175 73 184 63 184 51C184 38 175 28 164 28Z' fill='%23e85d75'/%3E%3Cpath d='M164 79C166 89 162 97 165 107' stroke='%23ffffff' stroke-opacity='0.35' stroke-width='1.2' stroke-linecap='round' fill='none'/%3E%3C/g%3E%3C/svg%3E");
+    background-size: 220px 220px;
+    animation: banner-drift-up-b 19s linear infinite;
+  }
+}
+
+/* ─── Bubbles ─────────────────────────────────────────────────────── */
+
+.banner-effect--bubbles {
+  &::before {
     inset: 0 0 -240px -60px;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240' viewBox='0 0 240 240'%3E%3Cg fill-opacity='0.55'%3E%3Cellipse cx='44' cy='52' rx='16' ry='20' fill='%23f472b6'/%3E%3Cpath d='M44 72C42 82 48 88 44 98' stroke='%23ffffff' stroke-opacity='0.45' stroke-width='1.5' fill='none'/%3E%3Cellipse cx='39' cy='44' rx='3.5' ry='6' transform='rotate(-18 39 44)' fill='%23ffffff' fill-opacity='0.45'/%3E%3Cellipse cx='164' cy='88' rx='15' ry='19' fill='%23fab638'/%3E%3Cpath d='M164 107C166 117 160 124 164 134' stroke='%23ffffff' stroke-opacity='0.45' stroke-width='1.5' fill='none'/%3E%3Cellipse cx='159' cy='80' rx='3' ry='5.5' transform='rotate(-18 159 80)' fill='%23ffffff' fill-opacity='0.45'/%3E%3Cellipse cx='98' cy='168' rx='17' ry='21' fill='%2360a5fa'/%3E%3Cpath d='M98 189C96 199 102 206 98 216' stroke='%23ffffff' stroke-opacity='0.45' stroke-width='1.5' fill='none'/%3E%3Cellipse cx='92' cy='160' rx='3.5' ry='6' transform='rotate(-18 92 160)' fill='%23ffffff' fill-opacity='0.45'/%3E%3C/g%3E%3C/svg%3E");
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240' viewBox='0 0 240 240'%3E%3Cg fill='none'%3E%3Ccircle cx='52' cy='58' r='22' fill='%23ffffff' fill-opacity='0.12' stroke='%23ffffff' stroke-opacity='0.45' stroke-width='1.5'/%3E%3Cpath d='M40 48C42 43 47 40 52 40' stroke='%23ffffff' stroke-opacity='0.75' stroke-width='2.2' stroke-linecap='round'/%3E%3Ccircle cx='178' cy='112' r='16' fill='%23ffffff' fill-opacity='0.1' stroke='%23ffffff' stroke-opacity='0.4' stroke-width='1.4'/%3E%3Cpath d='M169 105C171 101 175 99 178 99' stroke='%23ffffff' stroke-opacity='0.7' stroke-width='1.8' stroke-linecap='round'/%3E%3Ccircle cx='106' cy='184' r='26' fill='%23ffffff' fill-opacity='0.09' stroke='%23ffffff' stroke-opacity='0.38' stroke-width='1.5'/%3E%3Cpath d='M92 172C95 166 100 163 106 163' stroke='%23ffffff' stroke-opacity='0.7' stroke-width='2.4' stroke-linecap='round'/%3E%3Ccircle cx='204' cy='208' r='9' fill='%23ffffff' fill-opacity='0.15' stroke='%23ffffff' stroke-opacity='0.45' stroke-width='1.2'/%3E%3C/g%3E%3C/svg%3E");
     background-size: 240px 240px;
-    animation: banner-drift-up-a 20s linear infinite;
+    animation: banner-drift-up-a 22s linear infinite;
   }
 
   &::after {
     inset: 0 -48px -190px 0;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='190' height='190' viewBox='0 0 190 190'%3E%3Cg fill-opacity='0.45'%3E%3Cellipse cx='48' cy='124' rx='13' ry='16' fill='%2334d399'/%3E%3Cpath d='M48 140C46 148 51 154 48 162' stroke='%23ffffff' stroke-opacity='0.4' stroke-width='1.3' fill='none'/%3E%3Cellipse cx='144' cy='52' rx='14' ry='17' fill='%23a78bfa'/%3E%3Cpath d='M144 69C146 77 141 83 144 91' stroke='%23ffffff' stroke-opacity='0.4' stroke-width='1.3' fill='none'/%3E%3C/g%3E%3C/svg%3E");
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='190' height='190' viewBox='0 0 190 190'%3E%3Cg fill='none'%3E%3Ccircle cx='46' cy='128' r='11' fill='%23ffffff' fill-opacity='0.14' stroke='%23ffffff' stroke-opacity='0.4' stroke-width='1.2'/%3E%3Ccircle cx='138' cy='46' r='14' fill='%23ffffff' fill-opacity='0.12' stroke='%23ffffff' stroke-opacity='0.42' stroke-width='1.3'/%3E%3Cpath d='M131 40C133 37 136 35 139 35' stroke='%23ffffff' stroke-opacity='0.7' stroke-width='1.6' stroke-linecap='round'/%3E%3Ccircle cx='112' cy='152' r='7' fill='%23ffffff' fill-opacity='0.18' stroke='%23ffffff' stroke-opacity='0.45' stroke-width='1'/%3E%3C/g%3E%3C/svg%3E");
     background-size: 190px 190px;
-    animation: banner-drift-up-b 15s linear infinite;
+    animation: banner-drift-up-b 16s linear infinite;
+  }
+}
+
+/* ─── Sparkles (minimal editorial shimmer) ────────────────────────── */
+
+.banner-effect--sparkles {
+  &::before {
+    inset: -180px 0 0 -180px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cpath d='M36 24L38 34L48 36L38 38L36 48L34 38L24 36L34 34Z' fill='%23ffffff' fill-opacity='0.7'/%3E%3Cpath d='M136 62L137.4 68.6L144 70L137.4 71.4L136 78L134.6 71.4L128 70L134.6 68.6Z' fill='%23fde68a' fill-opacity='0.75'/%3E%3Ccircle cx='88' cy='32' r='1.8' fill='%23ffffff' fill-opacity='0.6'/%3E%3Ccircle cx='66' cy='132' r='2.2' fill='%23fde68a' fill-opacity='0.65'/%3E%3Cpath d='M148 134L149.2 139.8L155 141L149.2 142.2L148 148L146.8 142.2L141 141L146.8 139.8Z' fill='%23ffffff' fill-opacity='0.6'/%3E%3C/svg%3E");
+    background-size: 180px 180px;
+    animation: banner-drift-down-a 28s linear infinite;
+  }
+
+  &::after {
+    inset: -140px -140px 0 0;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 140 140'%3E%3Ccircle cx='28' cy='84' r='1.6' fill='%23ffffff' fill-opacity='0.5'/%3E%3Cpath d='M96 24L97 29L102 30L97 31L96 36L95 31L90 30L95 29Z' fill='%23ffffff' fill-opacity='0.55'/%3E%3Ccircle cx='114' cy='108' r='1.5' fill='%23fde68a' fill-opacity='0.55'/%3E%3C/svg%3E");
+    background-size: 140px 140px;
+    animation: banner-drift-down-b 20s linear infinite;
+  }
+}
+
+/* ─── Paper-cut Clouds ────────────────────────────────────────────── */
+
+.banner-effect--clouds {
+  &::before {
+    inset: 0 0 0 -320px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='220' viewBox='0 0 320 220'%3E%3Cg fill='%23ffffff' fill-opacity='0.22'%3E%3Cpath d='M32 68H112C120 68 126 62 126 54C126 47 121 41 114 40C111 28 100 20 87 20C75 20 65 27 61 37C58 35 55 34 51 34C41 34 33 41 32 51C25 52 20 58 20 64C20 67 25 68 32 68Z'/%3E%3Cpath d='M196 164H272C279 164 285 159 285 152C285 146 280 141 274 140C271 130 262 123 250 123C240 123 231 129 228 138C225 136 222 135 218 135C209 135 202 141 201 150C194 151 190 156 190 161C190 163 192 164 196 164Z'/%3E%3C/g%3E%3C/svg%3E");
+    background-size: 320px 220px;
+    animation: banner-drift-right-a 34s linear infinite;
+  }
+
+  &::after {
+    inset: 0 0 0 -240px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='190' viewBox='0 0 240 190'%3E%3Cg fill='%23ffffff' fill-opacity='0.14'%3E%3Cpath d='M124 88H186C191 88 196 84 196 79C196 74 192 70 187 69C185 61 177 56 168 56C160 56 153 61 150 68C148 67 145 66 142 66C135 66 130 71 129 78C123 78 119 82 119 86C119 87 121 88 124 88Z'/%3E%3C/g%3E%3C/svg%3E");
+    background-size: 240px 190px;
+    animation: banner-drift-right-b 24s linear infinite;
   }
 }
 
