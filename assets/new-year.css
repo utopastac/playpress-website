@@ -182,9 +182,13 @@ body.new-year-mode footer[is="footer"] {
   position: relative;
   background-image: linear-gradient(155deg, #161b4f 0%, #1d2671 60%, #2a1e5c 100%);
 
-  & > div {
+  & > div > :not([is="playpress-pete"]) {
     position: relative;
     z-index: 2;
+  }
+
+  & div[is="playpress-pete"] {
+    z-index: 3;
   }
 
   & > .new-year-confetti {
