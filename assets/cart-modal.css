@@ -566,6 +566,36 @@ body.christmas-mode .cart-drawer__postage.is-met .cart-drawer__postage-fill {
   }
 }
 
+.cart-drawer__shipping-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.cart-drawer__shipping-info {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.7rem;
+  height: 1.7rem;
+  border-radius: 50%;
+  border: 1px solid color-mix(in srgb, var(--color-blue-1000) 35%, transparent);
+  color: var(--color-blue-1000);
+  font-family: var(--font-heading);
+  font-size: 1.1rem;
+  font-weight: var(--weight-bold);
+  line-height: 1;
+  text-decoration: none;
+  transition: background-color 0.15s var(--ease-standard), color 0.15s var(--ease-standard), border-color 0.15s var(--ease-standard);
+
+  &:hover {
+    background: var(--color-blue-1000);
+    border-color: var(--color-blue-1000);
+    color: var(--color-white);
+    text-decoration: none;
+  }
+}
+
 .cart-drawer__actions {
   display: flex;
   flex-direction: row;

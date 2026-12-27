@@ -491,17 +491,29 @@ window.addEventListener('load', () => {
   });
 
   window.addEventListener('cart:open', async () => {
+    openModal();
     try {
       const cartRes = await fetch(cartUrl, { headers: { Accept: 'application/json' } });
       if (!cartRes.ok) { return; }
       const cart = await cartRes.json();
       updateHeaderPrices(cart);
       renderDrawer(cart);
-      openModal();
     } catch (err) {
       console.error(err);
     }
   });
+
+  // Pre-hydrate drawer silently so the first tap opens with live items immediately
+  if (cartModal) {
+    fetch(cartUrl, { headers: { Accept: 'application/json' } })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((cart) => {
+        if (cart) {
+          renderDrawer(cart);
+        }
+      })
+      .catch(() => {});
+  }
 
   function updateHeaderPrices(cart) {
     const format = document.querySelector('[data-money-format]')?.getAttribute('data-money-format') ?? '';

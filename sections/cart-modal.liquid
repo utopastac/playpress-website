@@ -148,7 +148,15 @@
           <span id="cart-drawer-discount">−{{ cart.total_discount | money }}</span>
         </div>
         <div class="cart-drawer__totals-row">
-          <span>Estimated UK shipping</span>
+          <span class="cart-drawer__shipping-label">
+            Estimated UK shipping
+            <a
+              href="{{ settings.delivery_bar_link_url | default: '/pages/delivery' }}"
+              class="cart-drawer__shipping-info"
+              aria-label="Delivery information"
+              title="Delivery information"
+            >?</a>
+          </span>
           <span id="cart-drawer-shipping">{% if cart.total_price >= free_delivery_threshold_cents %}Free{% else %}{{ uk_charge_below }}{% endif %}</span>
         </div>
         <div class="cart-drawer__totals-row is-total">
