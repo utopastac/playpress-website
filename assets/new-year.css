@@ -161,7 +161,7 @@ body.new-year-mode div[is="cart"] .cart-postage .cart-postage__bar-fill {
 body.new-year-mode :is(
   a[is="button"],
   button[is="button"],
-  button[type="submit"],
+  div[is="product"] button[type="submit"],
   #checkout-button
 ) {
   box-shadow:
