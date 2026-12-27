@@ -12,11 +12,12 @@
   align-items: center;
   justify-content: center;
   gap: 0.6rem;
-  height: var(--btn-height-micro);
-  padding: 0 1.2rem;
-  border: 1px solid rgb(255 255 255 / 0.35);
+  height: auto;
+  padding: 0.5rem 0.9rem;
+  border: none;
   border-radius: 0.5rem;
   background: transparent;
+  box-shadow: none;
   color: var(--color-white);
   font-family: inherit;
   font-size: var(--text-body-3);
@@ -24,7 +25,7 @@
   line-height: var(--leading-snug);
   white-space: nowrap;
   cursor: pointer;
-  transition: background-color 0.2s, border-color 0.2s;
+  transition: background-color 0.2s var(--ease-standard);
 
   & .icon.search {
     background-color: var(--color-white);
@@ -41,7 +42,7 @@
   &:focus-visible {
     outline: none;
     background-color: var(--color-blue-1200);
-    border-color: var(--color-white);
+    box-shadow: none;
   }
 }
 
