@@ -42,7 +42,8 @@
         "image": "shopify://shop_images/about-sustainability.jpg",
         "bg_color": "#2d8872",
         "text_color": "#ffffff",
-        "layout": "left"
+        "layout": "left",
+        "overlay_effect": "none"
       }
     },
     "a019a4ef-cd2a-4696-9eb2-f8dba2ee0754": {
@@ -64,7 +65,8 @@
         "is_text_color": false,
         "text_color": "#0a122a",
         "is_large": true,
-        "is_dark": true
+        "is_dark": true,
+        "overlay_effect": "stars"
       }
     },
     "gap_Vy9q4r": {
