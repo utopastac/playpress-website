@@ -221,7 +221,7 @@
         "link_text": "",
         "link_url": "",
         "image": "shopify://shop_images/party-bag.jpg",
-        "bg_color": "#D6EDFB",
+        "bg_color": "#d6edfb",
         "text_color": "",
         "layout": "preset",
         "overlay_effect": "balloons"
@@ -384,7 +384,7 @@
         "bg_color": "#2d8872",
         "text_color": "#ffffff",
         "layout": "left",
-        "overlay_effect": "none"
+        "overlay_effect": "clouds"
       }
     },
     "1783379184a2d3f61f": {
