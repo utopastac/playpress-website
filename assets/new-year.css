@@ -102,13 +102,6 @@ header[is="header"].new-year {
   }
 }
 
-/* ─── Breadcrumbs ─────────────────────────────────────────────────── */
-
-ul[is="breadcrumbs"].new-year {
-  background: linear-gradient(90deg, #1b2260 0%, #272060 100%);
-  border-bottom: 1px solid rgb(250 182 56 / 0.25);
-}
-
 /* ─── Delivery bar ────────────────────────────────────────────────── */
 
 a[is="delivery-bar"].new-year {

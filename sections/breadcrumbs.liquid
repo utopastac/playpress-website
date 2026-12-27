@@ -2,54 +2,120 @@
 
 {%- assign t = template | split: '.' | first -%}
 {%- if t == 'product' or t == 'search' or t == 'collection' -%}
-  <ul is="breadcrumbs"{% if settings.seasonal_theme == 'new_year' %} class="new-year"{% elsif settings.seasonal_theme == 'christmas' %} class="christmas"{% endif %}>
-    <li>
-      <a href="/">Home</a>
-    </li>
-    {%- case t -%}
-      {%- when 'product' -%}
-        <li>
-          <a href="/pages/shop/">Shop</a>
-        </li>
-        <li class="active">
-          <p><span>{{ product.title | remove: "Eco-Friendly Playset" | remove: "Eco Friendly Playset" | remove: "Playset" | remove: "Eco" }}</span></p>
-        </li>
-      {%- when 'search' -%}
-        <li>
-          <a href="/pages/shop/">Shop</a>
-        </li>
-        <li class="active">
-          <p><span>
-            {%- if search.performed -%}
-              {{ search.terms }}
-            {%- else -%}
-              {{ 'general.search.title' | t }}
-            {%- endif -%}
-          </span></p>
-        </li>
-      {%- when 'collection' -%}
-        {%- if current_tags -%}
+  {%- liquid
+    assign primary_col = blank
+    if t == 'product'
+      if collection != blank and collection.handle != 'all'
+        assign primary_col = collection
+      else
+        assign skip_handles = 'all,frontpage,bundle-eligible,under-10,under-11,best-sellers,new-sets,3,4-5,ages-6-8,8,price-10-15,price-15' | split: ','
+        for col in product.collections
+          unless skip_handles contains col.handle
+            assign primary_col = col
+            break
+          endunless
+        endfor
+        if primary_col == blank
+          for col in product.collections
+            if col.handle != 'all' and col.handle != 'frontpage' and col.handle != 'bundle-eligible'
+              assign primary_col = col
+              break
+            endif
+          endfor
+        endif
+      endif
+    endif
+  -%}
+  <nav aria-label="Breadcrumb">
+    <ul is="breadcrumbs" data-breadcrumbs>
+      <li>
+        <a href="/">Home</a>
+      </li>
+      {%- case t -%}
+        {%- when 'product' -%}
+          {%- if primary_col != blank -%}
+            <li data-breadcrumb-parent>
+              <a href="{{ primary_col.url }}">{{ primary_col.title }}</a>
+            </li>
+          {%- else -%}
+            <li data-breadcrumb-parent>
+              <a href="/pages/shop/">Shop</a>
+            </li>
+          {%- endif -%}
+          <li class="active">
+            <p><span>{{ product.title | remove: "Eco-Friendly Playset" | remove: "Eco Friendly Playset" | remove: "Playset" | remove: "Eco" }}</span></p>
+          </li>
+        {%- when 'search' -%}
           <li>
-            <a href="{{ collection.url }}" aria-current="page">{{ collection.title }}</a>
+            <a href="/pages/shop/">Shop</a>
           </li>
           <li class="active">
-            <p><span>{{ current_tags | join: " + " }}</span></p>
+            <p><span>
+              {%- if search.performed -%}
+                {{ search.terms }}
+              {%- else -%}
+                {{ 'general.search.title' | t }}
+              {%- endif -%}
+            </span></p>
           </li>
+        {%- when 'collection' -%}
+          <li>
+            <a href="/pages/shop/">Shop</a>
+          </li>
+          {%- if current_tags -%}
+            <li>
+              <a href="{{ collection.url }}" aria-current="page">{{ collection.title }}</a>
+            </li>
+            <li class="active">
+              <p><span>{{ current_tags | join: " + " }}</span></p>
+            </li>
+          {%- else -%}
+            <li class="active">
+              <p><span>{{ collection.title }}</span></p>
+            </li>
+          {%- endif -%}
         {%- else -%}
           <li class="active">
-            <p><span>{{ collection.title }}</span></p>
+            <p><span>
+              {% if page.title %}
+                {{ page.title }}
+              {% else %}
+                Shop
+              {% endif %}
+            </span></p>
           </li>
-        {%- endif -%}
-      {%- else -%}
-        <li class="active">
-          <p><span>
-            {% if page.title %}
-              {{ page.title }}
-            {% else %}
-              Shop
-            {% endif %}
-          </span></p>
-        </li>
-    {%- endcase -%}
-  </ul>
+      {%- endcase -%}
+    </ul>
+  </nav>
+
+  {%- if t == 'product' -%}
+    <script>
+      (() => {
+        const ref = document.referrer;
+        if (!ref) return;
+        try {
+          const url = new URL(ref);
+          if (url.origin !== window.location.origin) return;
+          const parentLi = document.querySelector('[data-breadcrumbs] [data-breadcrumb-parent]');
+          const parentLink = parentLi?.querySelector('a');
+          if (!parentLi || !parentLink) return;
+
+          const colMatch = url.pathname.match(/^\/collections\/([^/]+)\/?$/);
+          if (colMatch && colMatch[1] !== 'all') {
+            const handle = colMatch[1];
+            const productCols = {
+              {%- for col in product.collections -%}
+                {{ col.handle | json }}: { title: {{ col.title | json }}, url: {{ col.url | json }} }{% unless forloop.last %},{% endunless %}
+              {%- endfor -%}
+            };
+            if (productCols[handle]) {
+              parentLink.href = productCols[handle].url;
+              parentLink.textContent = productCols[handle].title;
+              parentLi.hidden = false;
+            }
+          }
+        } catch { /* ignore invalid referrer */ }
+      })();
+    </script>
+  {%- endif -%}
 {%- endif -%}

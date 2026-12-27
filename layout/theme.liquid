@@ -304,9 +304,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
     {% section 'skip' %}
     {% section 'header' %}
-    {% section 'breadcrumbs' %}
     {% section 'delivery-bar' %}
     <main id="main" data-money-format='{{ shop.money_format }}'>
+      {% section 'breadcrumbs' %}
       {{ content_for_layout }}
     </main>
     {% section 'footer' %}

@@ -136,31 +136,6 @@ header[is="header"].christmas {
   }
 }
 
-/* ─── Breadcrumbs bar ────────────────────────────────────────────── */
-
-ul[is="breadcrumbs"].christmas {
-  background: var(--color-white);
-  color: var(--color-blue-1000);
-  height: var(--space-5);
-
-  & a,
-  & p {
-    color: var(--color-blue-1000);
-  }
-
-  & li a:hover {
-    background-color: var(--color-blue-50);
-  }
-
-  & li.active p {
-    box-shadow: none;
-  }
-
-  & li::before {
-    background-color: var(--color-blue-1000);
-  }
-}
-
 /* ─── Delivery bar ────────────────────────────────────────────────── */
 
 body.christmas-mode main#main {
