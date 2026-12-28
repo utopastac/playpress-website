@@ -130,8 +130,8 @@ div[is="gallery"] {
       }
 
       & .gallery-carousel__btn {
-        width: var(--space-5);
-        height: var(--space-5);
+        width: var(--space-6);
+        height: var(--space-6);
         padding: 0;
         border: 1px solid var(--color-border);
         border-radius: var(--radius-round);
@@ -142,13 +142,14 @@ div[is="gallery"] {
         align-items: center;
         justify-content: center;
         cursor: pointer;
-        transition: background-color var(--duration-fast) var(--ease-standard), opacity var(--duration-fast) var(--ease-standard);
+        transition: background-color var(--duration-fast) var(--ease-standard);
 
         & .icon {
-          width: var(--space-2);
-          height: var(--space-2);
+          width: var(--space-2-5);
+          height: var(--space-2-5);
           margin: 0;
           background-color: currentColor;
+          transition: opacity var(--duration-fast) var(--ease-standard);
         }
 
         &:hover:not(:disabled),
@@ -159,11 +160,11 @@ div[is="gallery"] {
         }
 
         &:disabled {
-          background: var(--color-white-80);
+          background: var(--color-white);
           cursor: default;
 
           & .icon {
-            opacity: 0.35;
+            opacity: 0.3;
           }
         }
       }
