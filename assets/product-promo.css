@@ -67,10 +67,22 @@
     box-shadow: var(--shadow-gold-inset);
   }
 
+  & .product-promo__media {
+    display: block;
+    text-decoration: none;
+  }
+
+  & .product-promo__body {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-1);
+    padding-top: var(--space-1);
+    padding-bottom: var(--space-2);
+  }
+
   & form {
-    position: absolute;
-    bottom: var(--space-2);
-    right: 0;
+    position: static;
+    flex-shrink: 0;
     z-index: var(--z-raised);
 
     & button {
@@ -103,6 +115,7 @@
         display: block;
         width: var(--space-2-5);
         height: var(--space-2-5);
+        margin: 0;
         background-color: currentColor;
       }
 
@@ -114,8 +127,6 @@
     }
 
     @media (width >= 1080px) {
-      bottom: var(--space-3-5);
-
       & button {
         width: auto;
         height: var(--btn-height-micro);
@@ -172,14 +183,12 @@
   }
 
   & .content {
+    flex: 1;
+    min-width: 0;
     position: relative;
-    padding-top: var(--space-1);
-    padding-bottom: var(--space-2);
-    padding-inline-end: 4.2rem;
-
-    @media (width >= 1080px) {
-      padding-inline-end: 0;
-    }
+    padding: 0;
+    text-decoration: none;
+    color: inherit;
 
     & h3 {
       font-size: var(--text-body-3);
@@ -188,7 +197,6 @@
 
       @media (width >= 1080px) {
         overflow: hidden;
-        width: calc(100% - 60px);
         white-space: nowrap;
         text-overflow: ellipsis;
       }

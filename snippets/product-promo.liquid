@@ -1,5 +1,5 @@
 <div is="product-promo" class="product-item" data-id="{{ product.variants.first.id }}" data-date="{{ product.created_at | date: '%Y-%m-%d' }}" data-collections="{{ product.collections | map: 'handle' | join: ',' }}" data-is-new="{% if product.metafields.product.is_new == true %}true{% else %}false{% endif %}" data-award-winning="{% if product.metafields.custom.award.value != blank and product.metafields.custom.award.value.award_status != blank %}true{% else %}false{% endif %}" data-travel-sized="{% if product.tags contains 'mini' %}true{% else %}false{% endif %}"{% if product.metafields.product.age_range != blank %} data-age-range="{{ product.metafields.product.age_range | strip }}"{% endif %}{% if product.metafields.product.pieces != blank %} data-pieces="{{ product.metafields.product.pieces | strip }}"{% endif %}>
-  <a href="{{ product.url }}" >
+  <a href="{{ product.url }}" class="product-promo__media">
     <div class="image">
       <img
         alt="{{ product.featured_image.alt | default: product.title | escape }}"
@@ -29,22 +29,25 @@
         </div>
       {%- endif -%}
     </div>
-    <div class="content">
+  </a>
+
+  <div class="product-promo__body">
+    <a href="{{ product.url }}" class="content">
       <h3 class="product-title">{{ product.title }}</h3>
       <spark-product-card parent-id="{{ product.id }}"></spark-product-card>
       <p class="product-price" data-spark="b2c-only" data-price="{{ product.price | money_without_currency | remove: ',' }}">{{ product.price | money }}</p>
-    </div>
-  </a>
+    </a>
 
-  <div data-spark="b2c-only">
-  <form method="post" action="/cart/add">
-    <input type="hidden" name="id" value="{{ product.variants.first.id }}" />
-    <input type="hidden" min="1" type="number" id="quantity" name="quantity" value="1"/>
-    <button type="submit" value="Add" class="add-to-cart" aria-label="Add {{ product.title | escape }} to bag">
-      <span class="add-to-cart__label">Add</span>
-      <span class="icon plus add-to-cart__plus" aria-hidden="true"></span>
-    </button>
-  </form>
+    <div data-spark="b2c-only">
+    <form method="post" action="/cart/add">
+      <input type="hidden" name="id" value="{{ product.variants.first.id }}" />
+      <input type="hidden" min="1" type="number" id="quantity" name="quantity" value="1"/>
+      <button type="submit" value="Add" class="add-to-cart" aria-label="Add {{ product.title | escape }} to bag">
+        <span class="add-to-cart__label">Add</span>
+        <span class="icon plus add-to-cart__plus" aria-hidden="true"></span>
+      </button>
+    </form>
+    </div>
   </div>
   
   {%- assign is_awarded = false -%}

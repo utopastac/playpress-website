@@ -56,8 +56,13 @@ div[is="product"] {
 
   & #expanding-content > * {
     border: 1px solid var(--color-blue-100);
-    margin-top: calc(-1 * var(--space-0-25));
+    border-top: none;
+    margin-top: 0;
     border-radius: 0;
+
+    &:first-child {
+      border-top: 1px solid var(--color-blue-100);
+    }
 
     &:last-child {
       border-radius: 0 0 var(--radius-card) var(--radius-card) !important;
@@ -166,9 +171,14 @@ div[is="product"] {
     display: block;
   }
 
+  & .meta + #expanding-content > *:first-child {
+    border-top: none;
+  }
+
   & div[is="delivery"] {
     border-radius: 0;
-    margin-top: calc(-1 * var(--space-0-25));
+    margin-top: 0;
+    border-top: none;
   }
 
   & #reviews {

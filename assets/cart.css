@@ -574,7 +574,7 @@ div[is="cart"] {
 
     /* Keep Add visible on cart (normally desktop-only in product-promo) */
     & [is="product-promo"] {
-      & .content {
+      & .product-promo__body {
         @media (width < 1080px) {
           padding-bottom: var(--space-1);
         }
@@ -583,14 +583,7 @@ div[is="cart"] {
       & form {
         display: block;
         position: static;
-        margin-top: var(--space-1);
-
-        @media (width >= 1080px) {
-          position: absolute;
-          bottom: var(--space-3-5);
-          right: 0;
-          margin-top: 0;
-        }
+        margin-top: 0;
       }
 
       & .content h3 {
