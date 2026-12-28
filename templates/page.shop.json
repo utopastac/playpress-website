@@ -37,6 +37,7 @@
         "grid": 4,
         "rows": 20,
         "dynamic_grid": false,
+        "full_width": true,
         "show_signpost_link": false,
         "show_sorting_options": true,
         "show_filtering_options": true,
