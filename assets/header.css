@@ -8,6 +8,11 @@
       position: sticky;
       top: 0;
       z-index: var(--z-main-menu);
+      transition: transform 0.24s var(--ease-standard);
+    }
+
+    &:has(> header.is-hidden):not(:has(.header-search-palette.is-open)):not(:has(> header.is-shop-open)):not(:focus-within) {
+      transform: translateY(-100%);
     }
   }
 
