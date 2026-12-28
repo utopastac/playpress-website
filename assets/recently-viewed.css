@@ -1,11 +1,6 @@
 section[is="recently-viewed"] {
   max-width: var(--container-wide);
   margin: var(--space-4) auto;
-  padding-inline: var(--space-1-5);
-
-  @media (width >= 770px) {
-    padding-inline: var(--space-3);
-  }
 
   &[hidden] {
     display: none;

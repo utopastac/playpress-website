@@ -344,10 +344,18 @@ div[is="product-promos"] {
     position: relative;
 
     &::before {
-      content: "✓";
+      content: "";
       position: absolute;
       left: 0;
-      color: var(--color-blue-1000);
+      top: 50%;
+      width: var(--space-2);
+      height: var(--space-2);
+      transform: translateY(-50%);
+      background: var(--color-blue-1000);
+      mask-image: var(--icon-check-mark);
+      mask-position: center;
+      mask-repeat: no-repeat;
+      mask-size: contain;
       opacity: 0;
       transition: opacity var(--duration-base);
     }
@@ -478,7 +486,7 @@ body:has(.product-layout-wrapper.is-full-width) {
       width: var(--space-2);
       height: var(--space-2);
       background: var(--color-grey-1000);
-      mask-image: url(icon-close.svg);
+      mask-image: var(--icon-close);
       mask-position: center;
       mask-repeat: no-repeat;
       mask-size: contain;

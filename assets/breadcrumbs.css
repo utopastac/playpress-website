@@ -63,11 +63,14 @@ ul[is="breadcrumbs"] {
 
     &::before {
       content: "";
-      width: 0.55rem;
-      height: 0.55rem;
-      border-right: 1.5px solid var(--color-text-subtle);
-      border-top: 1.5px solid var(--color-text-subtle);
-      transform: rotate(45deg);
+      width: var(--space-1-5);
+      height: var(--space-1-5);
+      background: var(--color-text-subtle);
+      mask-image: var(--icon-chevron-down);
+      mask-position: center;
+      mask-repeat: no-repeat;
+      mask-size: contain;
+      transform: rotate(-90deg);
       opacity: 0.55;
       flex-shrink: 0;
     }

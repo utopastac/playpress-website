@@ -61,7 +61,7 @@ div[is="linked-files"] {
             height: var(--space-3);
             position: relative;
             background: var(--color-blue-1000);
-            mask-image: url(icon-download.svg);
+            mask-image: var(--icon-download);
             mask-position: center;
             mask-repeat: no-repeat;
             mask-size: contain;

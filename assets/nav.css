@@ -562,11 +562,13 @@ nav[is="menu"] {
 
         & .nav__chevron {
           display: inline-block;
-          width: 0.65rem;
-          height: 0.65rem;
-          border-right: 2px solid currentColor;
-          border-bottom: 2px solid currentColor;
-          transform: translateY(-0.15rem) rotate(45deg);
+          width: var(--space-2);
+          height: var(--space-2);
+          background: currentColor;
+          mask-image: var(--icon-chevron-down);
+          mask-position: center;
+          mask-repeat: no-repeat;
+          mask-size: contain;
           transition: transform var(--duration-base) var(--ease-standard);
 
           @media (width >= 770px) {
@@ -575,7 +577,7 @@ nav[is="menu"] {
         }
 
         &[aria-expanded="true"] .nav__chevron {
-          transform: translateY(0.15rem) rotate(225deg);
+          transform: rotate(180deg);
         }
       }
 
