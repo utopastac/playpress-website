@@ -29,7 +29,7 @@
         "link_text": "Buy now",
         "link_url": "shopify://collections/gruffalo-playsets",
         "image": "shopify://shop_images/gruffalo_minis.png",
-        "background_image": "shopify://shop_images/christmas-bokeh-gold_2.jpg",
+        "background_image": "shopify://shop_images/new-year-1.jpg",
         "bg_color": "#2d8872",
         "text_color": "#ffffff",
         "layout": "right",
@@ -96,6 +96,7 @@
         "product": "room-on-the-broom-pop-out-playset",
         "layout": "right",
         "style": "festive",
+        "background_image": "shopify://shop_images/new-year-5.jpg",
         "bg_color": "#a0801d",
         "text_color": "#ffffff"
       }
@@ -114,8 +115,8 @@
         "title": "Great gifts £10 and under",
         "text": "",
         "text_color": "#ffffff",
-        "bg_color_1": "#b7993a",
-        "bg_color_2": "#a0801d",
+        "bg_color_1": "#573AB7",
+        "bg_color_2": "#371DA0",
         "collection": "under-10",
         "size": "default"
       }
@@ -155,7 +156,7 @@
         "product": "legends-castle",
         "layout": "left",
         "style": "festive",
-        "background_image": "shopify://shop_images/christmas-bokeh-gold_2.jpg",
+        "background_image": "shopify://shop_images/new-year-1.jpg",
         "bg_color": "#1d5e4d",
         "text_color": "#ffffff"
       }
@@ -175,7 +176,7 @@
         "link_text_a": "Shop",
         "link_url_a": "shopify://collections/collaborations",
         "image_a": "shopify://shop_images/hungry.jpg",
-        "background_image_a": "shopify://shop_images/christmas-bokeh-gold_2.jpg",
+        "background_image_a": "shopify://shop_images/new-year-4.jpg",
         "bg_color_a": "#ebedfa",
         "text_color_a": "#f5f8ff",
         "overlay_effect_a": "none",
@@ -184,7 +185,7 @@
         "link_text_b": "Shop",
         "link_url_b": "shopify://collections/charity-sets",
         "image_b": "shopify://shop_images/rnli_bc541e4a-22bd-43f1-a62b-e5fc2fbf5802.jpg",
-        "background_image_b": "shopify://shop_images/christmas-bokeh-gold_2.jpg",
+        "background_image_b": "shopify://shop_images/new-year-4.jpg",
         "bg_color_b": "#ebedfa",
         "text_color_b": "#ffffff",
         "overlay_effect_b": "none"
