@@ -4,7 +4,12 @@
 {{ 'gallery.css' | asset_url | stylesheet_tag }}
 
 {%- liquid
-  assign meta_gallery_layout = product.metafields.custom.gallery_layout.value | strip | downcase
+  assign meta_gallery_field = product.metafields.custom.gallery_layout
+  if meta_gallery_field.type contains 'list'
+    assign meta_gallery_layout = meta_gallery_field.value.first | strip | downcase
+  else
+    assign meta_gallery_layout = meta_gallery_field.value | strip | downcase
+  endif
   assign gallery_layout = section.settings.gallery_layout | default: 'hero_grid'
   if meta_gallery_layout == 'hero_grid' or meta_gallery_layout == 'thumbnails' or meta_gallery_layout == 'equal_grid'
     assign gallery_layout = meta_gallery_layout
