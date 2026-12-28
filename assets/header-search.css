@@ -32,7 +32,7 @@
     width: 1.8rem;
     height: 1.8rem;
     flex-shrink: 0;
-    mask-image: url(icon-search.svg);
+    mask-image: url(icon-search.svg?v=2);
     mask-position: center;
     mask-repeat: no-repeat;
     mask-size: contain;
@@ -147,7 +147,7 @@
     width: 2rem;
     height: 2rem;
     background-color: var(--color-grey-500);
-    mask-image: url(icon-search.svg);
+    mask-image: url(icon-search.svg?v=2);
     mask-position: center;
     mask-repeat: no-repeat;
     mask-size: contain;

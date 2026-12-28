@@ -218,9 +218,9 @@ hr {
   &.delivery   { mask-image: url(icon-delivery.svg); }
   &.chevron    { mask-image: url(icon-chevron.svg); }
   &.close      { mask-image: url(icon-close.svg); }
-  &.trash      { mask-image: url(icon-trash.svg); }
+  &.trash      { mask-image: url(icon-trash.svg?v=2); }
   &.cart       { mask-image: url(icon-cart.svg); }
-  &.search     { mask-image: url(icon-search.svg); }
+  &.search     { mask-image: url(icon-search.svg?v=2); }
   &.check      { mask-image: url(icon-check.svg); }
   &.download   { mask-image: url(icon-download.svg); }
   &.instructions { mask-image: url(icon-instructions.svg); }
