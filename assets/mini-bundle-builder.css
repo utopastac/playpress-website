@@ -243,9 +243,10 @@ section[is="mini-bundle-builder"] {
     box-shadow: var(--shadow-chip);
 
     & .icon.check {
-      width: 1.1rem;
-      height: 1.1rem;
+      width: 1.2rem;
+      height: 1.2rem;
       margin: 0;
+      mask-image: var(--icon-check-mark);
       background-color: var(--color-white);
     }
   }

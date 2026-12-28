@@ -260,9 +260,16 @@ class PartyBagBuilder {
       : (this.discountTiers[this.discountTiers.length - 1]?.minQty || 1);
     const pct = Math.min(100, Math.round((quantity / target) * 100));
 
+    const activeTierIndex = currentTier ? this.discountTiers.indexOf(currentTier) + 1 : 0;
+
     this.root.querySelectorAll('[data-discount-banner]').forEach((el) => {
       el.classList.toggle('is-saving', discountPercent > 0);
       el.classList.toggle('is-max', discountPercent > 0 && !nextTier);
+      if (activeTierIndex > 0) {
+        el.dataset.activeTier = String(activeTierIndex);
+      } else {
+        delete el.dataset.activeTier;
+      }
     });
     this.root.querySelectorAll('[data-current-tier]').forEach((el) => {
       el.textContent = currentText;
