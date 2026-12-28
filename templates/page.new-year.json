@@ -96,7 +96,7 @@
         "product": "room-on-the-broom-pop-out-playset",
         "layout": "right",
         "style": "festive",
-        "bg_color": "#A0801D",
+        "bg_color": "#a0801d",
         "text_color": "#ffffff"
       }
     },
@@ -179,7 +179,7 @@
         "bg_color_a": "#ebedfa",
         "text_color_a": "#f5f8ff",
         "overlay_effect_a": "none",
-        "heading_b": "Spread Christmas cheer with a donation with every set bought",
+        "heading_b": "Donations with every set bought",
         "subtitle_b": "Charity sets",
         "link_text_b": "Shop",
         "link_url_b": "shopify://collections/charity-sets",
