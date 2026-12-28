@@ -12,8 +12,8 @@
     "intro": {
       "type": "intro",
       "settings": {
-        "heading": "A Playpress Christmas",
-        "text": "Explore our curated collection of festive treasures and discover the perfect gifts that will make spirits bright!",
+        "heading": "A Playpress New Year",
+        "text": "Explore our curated collection of toys and treasures to welcome in the new year.",
         "link_text": "",
         "link_url": "",
         "show_delivery_info": false
@@ -29,10 +29,11 @@
         "link_text": "Buy now",
         "link_url": "shopify://collections/gruffalo-playsets",
         "image": "shopify://shop_images/gruffalo_minis.png",
-        "background_image": "shopify://shop_images/christmas-bokeh-teal_2.jpg",
+        "background_image": "shopify://shop_images/christmas-bokeh-gold_2.jpg",
         "bg_color": "#2d8872",
         "text_color": "#ffffff",
-        "layout": "right"
+        "layout": "right",
+        "overlay_effect": "sparkles"
       }
     },
     "gap_zPk7iy": {
@@ -52,6 +53,7 @@
         "grid": 4,
         "rows": 1,
         "dynamic_grid": false,
+        "full_width": false,
         "show_signpost_link": false,
         "show_sorting_options": false,
         "show_filtering_options": false,
@@ -94,7 +96,7 @@
         "product": "room-on-the-broom-pop-out-playset",
         "layout": "right",
         "style": "festive",
-        "bg_color": "#1d5e4d",
+        "bg_color": "#A0801D",
         "text_color": "#ffffff"
       }
     },
@@ -153,7 +155,7 @@
         "product": "legends-castle",
         "layout": "left",
         "style": "festive",
-        "background_image": "shopify://shop_images/christmas-bokeh-blue_1.jpg",
+        "background_image": "shopify://shop_images/christmas-bokeh-gold_2.jpg",
         "bg_color": "#1d5e4d",
         "text_color": "#ffffff"
       }
@@ -173,17 +175,19 @@
         "link_text_a": "Shop",
         "link_url_a": "shopify://collections/collaborations",
         "image_a": "shopify://shop_images/hungry.jpg",
-        "background_image_a": "shopify://shop_images/christmas-bokeh-crimson_1.jpg",
+        "background_image_a": "shopify://shop_images/christmas-bokeh-gold_2.jpg",
         "bg_color_a": "#ebedfa",
         "text_color_a": "#f5f8ff",
+        "overlay_effect_a": "none",
         "heading_b": "Spread Christmas cheer with a donation with every set bought",
         "subtitle_b": "Charity sets",
         "link_text_b": "Shop",
         "link_url_b": "shopify://collections/charity-sets",
         "image_b": "shopify://shop_images/rnli_bc541e4a-22bd-43f1-a62b-e5fc2fbf5802.jpg",
-        "background_image_b": "shopify://shop_images/christmas-bokeh-green_1.jpg",
+        "background_image_b": "shopify://shop_images/christmas-bokeh-gold_2.jpg",
         "bg_color_b": "#ebedfa",
-        "text_color_b": "#ffffff"
+        "text_color_b": "#ffffff",
+        "overlay_effect_b": "none"
       }
     }
   },
