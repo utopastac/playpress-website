@@ -17,7 +17,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!isScrolledPast && y > 120) {
       isScrolledPast = true;
       header.classList.add('is-scrolled-past');
-    } else if (isScrolledPast && y < 90) {
+    } else if (isScrolledPast && y <= 120) {
       isScrolledPast = false;
       header.classList.remove('is-scrolled-past');
     }
