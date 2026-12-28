@@ -13,10 +13,10 @@
   justify-content: center;
   gap: var(--space-0-75);
   height: auto;
-  padding: var(--space-0-5) var(--space-1);
+  padding: var(--space-0-75) var(--space-1-75);
   border: none;
-  border-radius: var(--radius-2xs);
-  background: transparent;
+  border-radius: var(--radius-pill);
+  background: var(--color-gradient-blue-b);
   box-shadow: none;
   color: var(--color-white);
   font-family: inherit;
@@ -25,7 +25,7 @@
   line-height: var(--leading-snug);
   white-space: nowrap;
   cursor: pointer;
-  transition: background-color var(--duration-base) var(--ease-standard);
+  transition: background-color var(--duration-base) var(--ease-standard), box-shadow var(--duration-base) var(--ease-standard);
 
   & .icon.search {
     background-color: var(--color-white);
@@ -41,8 +41,8 @@
   &:hover,
   &:focus-visible {
     outline: none;
-    background-color: var(--color-blue-1200);
-    box-shadow: none;
+    background-color: var(--color-gradient-blue-a);
+    box-shadow: inset 0 0 0 1.5px var(--color-white-30);
   }
 }
 
