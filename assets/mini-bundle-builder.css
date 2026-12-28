@@ -14,6 +14,10 @@ section[is="mini-bundle-builder"] {
     position: sticky;
     top: var(--space-1);
     z-index: var(--z-sticky);
+
+    @media (width >= 770px) {
+      top: calc(var(--header-sticky-height) + var(--space-1-5));
+    }
     display: flex;
     flex-wrap: wrap;
     align-items: center;

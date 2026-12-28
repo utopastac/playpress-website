@@ -2,9 +2,32 @@ document.addEventListener('DOMContentLoaded', () => {
   const toggle = document.querySelector('[data-mobile-shop-toggle]');
   const menu = document.getElementById('mobile-shop-menu');
   const header = document.querySelector('header[is="header"]');
-  if (!toggle || !menu) { return; }
-
   const mobileQuery = window.matchMedia('(max-width: 769px)');
+
+  // Compact desktop sticky header on scroll (with hysteresis to avoid jitter)
+  let isScrolled = false;
+  function updateScrolled() {
+    if (!header) { return; }
+    if (mobileQuery.matches || header.classList.contains('is-sticky-disabled')) {
+      isScrolled = false;
+      header.classList.remove('is-scrolled');
+      return;
+    }
+    const y = window.scrollY;
+    if (!isScrolled && y > 40) {
+      isScrolled = true;
+      header.classList.add('is-scrolled');
+    } else if (isScrolled && y < 10) {
+      isScrolled = false;
+      header.classList.remove('is-scrolled');
+    }
+  }
+
+  window.addEventListener('scroll', updateScrolled, { passive: true });
+  mobileQuery.addEventListener('change', updateScrolled);
+  updateScrolled();
+
+  if (!toggle || !menu) { return; }
 
   function openMenu() {
     menu.classList.add('is-open');

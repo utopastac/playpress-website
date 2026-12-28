@@ -568,9 +568,9 @@ body:has(.product-layout-wrapper.is-full-width) {
     flex-shrink: 0;
     background: var(--color-white);
     position: sticky;
-    top: var(--space-2);
+    top: calc(var(--header-sticky-height) + var(--space-2));
     align-self: flex-start;
-    max-height: calc(100vh - var(--space-4));
+    max-height: calc(100vh - var(--header-sticky-height) - var(--space-4));
     overflow-y: auto;
     overscroll-behavior: contain;
     padding-inline-end: var(--space-2);

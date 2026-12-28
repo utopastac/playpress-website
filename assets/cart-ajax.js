@@ -769,6 +769,7 @@ window.addEventListener('load', () => {
     const countEl = document.querySelector('#header-cart-item-count');
     if (totalEl) { totalEl.textContent = totalPrice; }
     if (countEl) { countEl.textContent = totalCount; }
+    document.querySelector('#cart')?.classList.toggle('has-items', Number(totalCount) > 0);
   }
 
   function formatMoney(cents, format) {

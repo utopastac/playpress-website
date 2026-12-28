@@ -623,7 +623,7 @@ div[is="cart"] {
     & div[is="checkout"] {
       grid-column: 2;
       position: sticky;
-      top: var(--space-1);
+      top: calc(var(--header-sticky-height) + var(--space-2));
     }
   }
 }

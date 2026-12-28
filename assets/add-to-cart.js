@@ -521,6 +521,7 @@ window.addEventListener('load', () => {
     const countEl = document.querySelector('#header-cart-item-count');
     if (totalEl) { totalEl.textContent = window.formatMoney(cart.total_price, format); }
     if (countEl) { countEl.textContent = cart.item_count; }
+    document.querySelector('#cart')?.classList.toggle('has-items', Number(cart.item_count) > 0);
     window.dispatchEvent(new CustomEvent('cart:updated', { detail: cart }));
   }
 });
