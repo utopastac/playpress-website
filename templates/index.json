@@ -29,7 +29,7 @@
         "subtitle": "Happy new year!",
         "text": "",
         "link_text": "Shop",
-        "link_url": "shopify://pages/christmas",
+        "link_url": "shopify://pages/new-year",
         "image": "shopify://shop_images/broom-home_d7f451dd-b309-4b83-bdfb-ae6b8109e6a2.png",
         "bg_color": "#e9d392",
         "is_text_color": true,
