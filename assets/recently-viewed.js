@@ -62,7 +62,7 @@ document.addEventListener('DOMContentLoaded', () => {
               <p class="bundle-card__price">${escapeHtml(formatMoney(item.price))}</p>
             </div>
           </a>
-          ${canAdd ? '<div class="bundle-card__controls"><button type="button" class="bundle-card__add add-to-cart">+ Add to bag</button></div>' : ''}
+          ${canAdd ? '<div class="bundle-card__controls"><button type="button" class="bundle-card__add add-to-cart"><span class="icon plus-sm" aria-hidden="true"></span>Add to bag</button></div>' : ''}
         </article>
       `;
     }).join('');

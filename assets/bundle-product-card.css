@@ -136,6 +136,10 @@
 }
 
 .bundle-card__add {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-0-5);
   position: relative;
   overflow: hidden;
   width: 100%;
@@ -183,6 +187,9 @@
 }
 
 .bundle-card__step-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   width: 3.6rem;
   height: 100%;
   padding: 0;

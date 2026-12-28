@@ -61,11 +61,12 @@
 }
 
 .shop-by-tiles__arrow {
+  display: block;
+  flex-shrink: 0;
   margin-inline-start: auto;
-  font-family: var(--font-heading);
-  font-size: var(--text-body-1);
-  font-weight: var(--weight-bold);
-  line-height: 1;
+  width: var(--space-2-5);
+  height: var(--space-2-5);
+  background-color: currentColor;
   opacity: 0.75;
   transition: transform var(--duration-normal) var(--ease-standard);
 }

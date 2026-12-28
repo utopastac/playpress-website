@@ -208,13 +208,33 @@ hr {
   height: var(--space-3);
   position: relative;
   background: var(--color-blue-1000);
-  mask-image: url(icon-plus.svg);
+  mask-image: url(icon-plus.svg?v=2);
   mask-repeat: no-repeat;
   mask-size: contain;
   mask-position: center;
 
-  &.plus       { mask-image: url(icon-plus.svg); }
-  &.minus      { mask-image: url(icon-minus.svg); }
+  &.plus       { mask-image: url(icon-plus.svg?v=2); }
+  &.minus      { mask-image: url(icon-minus.svg?v=2); }
+  &.plus-sm {
+    width: var(--space-1-75);
+    height: var(--space-1-75);
+    flex-shrink: 0;
+    background-color: currentColor;
+    mask-image: url(icon-plus-sm.svg);
+    mask-position: center;
+    mask-repeat: no-repeat;
+    mask-size: contain;
+  }
+  &.minus-sm {
+    width: var(--space-1-75);
+    height: var(--space-1-75);
+    flex-shrink: 0;
+    background-color: currentColor;
+    mask-image: url(icon-minus-sm.svg);
+    mask-position: center;
+    mask-repeat: no-repeat;
+    mask-size: contain;
+  }
   &.delivery   { mask-image: url(icon-delivery.svg); }
   &.chevron    { mask-image: url(icon-chevron.svg); }
   &.close      { mask-image: url(icon-close.svg); }
@@ -230,10 +250,22 @@ hr {
   &.star       { mask-image: url(icon-star.svg); }
 
   &.arrow-right {
-    mask-image: url(icon-arrow-right.svg);
+    mask-image: url(icon-arrow-right.svg?v=2);
     mask-position: center;
     mask-repeat: no-repeat;
     mask-size: contain;
+  }
+
+  &.arrow-right-sm {
+    width: var(--space-1-75);
+    height: var(--space-1-75);
+    flex-shrink: 0;
+    background-color: currentColor;
+    mask-image: url(icon-arrow-right-sm.svg);
+    mask-position: center;
+    mask-repeat: no-repeat;
+    mask-size: contain;
+    transition: transform var(--duration-fast) var(--ease-standard);
   }
 }
 
@@ -533,9 +565,10 @@ div[is="text-button"] {
     height: var(--btn-height-micro);
 
     &::after {
-      width: var(--space-2-5);
-      height: var(--space-2-5);
+      width: var(--space-2);
+      height: var(--space-2);
       margin-inline-start: var(--space-0-5);
+      mask-image: url(icon-arrow-right-sm.svg);
     }
   }
 
@@ -550,7 +583,7 @@ div[is="text-button"] {
     height: var(--space-3);
     position: relative;
     background: currentColor;
-    mask-image: url(icon-arrow-right.svg);
+    mask-image: url(icon-arrow-right.svg?v=2);
     mask-position: center;
     mask-repeat: no-repeat;
     mask-size: contain;

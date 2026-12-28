@@ -272,6 +272,9 @@ div[is="cart"] {
       }
 
       & .cart-bundle-nudge__link {
+        display: inline-flex;
+        align-items: center;
+        gap: var(--space-0-25);
         flex-shrink: 0;
         padding: 0;
         border: none;

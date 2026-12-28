@@ -122,11 +122,10 @@
       }
 
       & .add-to-cart__plus {
-        display: inline;
-        font-family: var(--font-heading);
-        font-size: var(--text-symbol);
-        line-height: 1;
-        font-weight: var(--weight-bold);
+        display: block;
+        width: var(--space-2-5);
+        height: var(--space-2-5);
+        background-color: currentColor;
       }
 
       &:hover {

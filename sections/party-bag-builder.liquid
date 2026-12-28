@@ -179,7 +179,7 @@
                           data-product-price="{{ product.price }}"
                           aria-label="Decrease quantity of {{ product.title | escape }}"
                           disabled
-                        >−</button>
+                        ><span class="icon minus-sm" aria-hidden="true"></span></button>
                         <span class="party-bag-builder__quantity-display" data-quantity-display>0</span>
                         <button
                           type="button"
@@ -188,7 +188,7 @@
                           data-product-id="{{ variant_id }}"
                           data-product-price="{{ product.price }}"
                           aria-label="Increase quantity of {{ product.title | escape }}"
-                        >+</button>
+                        ><span class="icon plus-sm" aria-hidden="true"></span></button>
                       </div>
                     </td>
                   </tr>
@@ -390,7 +390,7 @@
             <div class="party-bag-builder__qv-desc prose" data-qv-desc></div>
             <div class="party-bag-builder__qv-actions">
               <button type="button" is="button" class="party-bag-builder__qv-add" data-qv-add>Add 1 to party bag</button>
-              <a class="party-bag-builder__qv-link" data-qv-link href="#">View full product page →</a>
+              <a class="party-bag-builder__qv-link" data-qv-link href="#">View full product page<span class="icon arrow-right-sm" aria-hidden="true"></span></a>
             </div>
           </div>
         </div>

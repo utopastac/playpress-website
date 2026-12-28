@@ -61,7 +61,7 @@
             <span class="cart-topup-card__title">Pick a gift under £10</span>
             <span class="cart-topup-card__meta">Sets from £6</span>
           </span>
-          <span class="cart-topup-card__cta">Browse →</span>
+          <span class="cart-topup-card__cta">Browse<span class="icon arrow-right-sm" aria-hidden="true"></span></span>
         </button>
       {%- endif -%}
     </div>
@@ -81,7 +81,7 @@
         hidden
       >
         <p class="cart-drawer__bundle-nudge-text">{{ settings.mini_bundle_cart_nudge_text | default: 'Add 1 more Mini Set to get it half price!' }}</p>
-        <button type="button" class="cart-drawer__bundle-nudge-link" data-open-bundle-picker>Pick one →</button>
+        <button type="button" class="cart-drawer__bundle-nudge-link" data-open-bundle-picker>Pick one<span class="icon arrow-right-sm" aria-hidden="true"></span></button>
       </div>
     {%- endif -%}
 

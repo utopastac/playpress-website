@@ -214,11 +214,11 @@ nav[is="menu"] {
           }
 
           & .dropdown__promo-arrow {
+            display: block;
             flex-shrink: 0;
-            font-size: var(--text-body-2);
-            font-weight: var(--weight-bold);
-            line-height: 1;
-            color: var(--color-yolk-1000);
+            width: var(--space-2-5);
+            height: var(--space-2-5);
+            background-color: var(--color-yolk-1000);
             transition: transform var(--duration-fast) var(--ease-standard);
           }
 
@@ -347,6 +347,9 @@ nav[is="menu"] {
           }
 
           & .dropdown__bestsellers-all {
+            display: inline-flex;
+            align-items: center;
+            gap: var(--space-0-5);
             margin-top: var(--space-1-5);
             font-family: var(--font-body);
             font-size: var(--text-body-4);
@@ -356,6 +359,10 @@ nav[is="menu"] {
 
             &:hover {
               text-decoration: underline;
+
+              & .icon {
+                transform: translateX(0.2rem);
+              }
             }
           }
 

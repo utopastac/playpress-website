@@ -921,6 +921,9 @@ section[is="party-bag-builder"] {
   }
 
   & .party-bag-builder__qv-link {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-0-5);
     font-size: var(--text-body-3);
     font-weight: var(--weight-medium);
     color: var(--color-blue-1000);
@@ -928,6 +931,10 @@ section[is="party-bag-builder"] {
 
     &:hover {
       text-decoration: underline;
+
+      & .icon {
+        transform: translateX(0.2rem);
+      }
     }
   }
 }

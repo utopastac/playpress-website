@@ -159,7 +159,7 @@
                         <span class="dropdown__promo-subtitle">{{ section.settings.shop_promo_subtitle | escape }}</span>
                       {%- endif -%}
                     </div>
-                    <span class="dropdown__promo-arrow" aria-hidden="true">→</span>
+                    <span class="icon arrow-right dropdown__promo-arrow" aria-hidden="true"></span>
                   </div>
                 </a>
               {%- endif -%}
@@ -188,7 +188,7 @@
                     </li>
                   {%- endfor -%}
                 </ul>
-                <a href="{{ nav_bestsellers_col.url }}" class="dropdown__bestsellers-all">View all best sellers →</a>
+                <a href="{{ nav_bestsellers_col.url }}" class="dropdown__bestsellers-all">View all best sellers<span class="icon arrow-right-sm" aria-hidden="true"></span></a>
               </div>
             {%- endif -%}
             </div>

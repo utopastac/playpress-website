@@ -65,7 +65,7 @@
         class="bundle-card__add"
         data-picker-add="{{ variant_id }}"
       >
-        + Add to bag
+        <span class="icon plus-sm" aria-hidden="true"></span>Add to bag
       </button>
     {%- else -%}
       <button
@@ -73,12 +73,12 @@
         class="bundle-card__add"
         data-bundle-add
       >
-        + Add to bag
+        <span class="icon plus-sm" aria-hidden="true"></span>Add to bag
       </button>
       <div class="bundle-card__stepper" data-bundle-stepper hidden>
-        <button type="button" class="bundle-card__step-btn" data-bundle-dec aria-label="Remove one {{ product.title | escape }}">−</button>
+        <button type="button" class="bundle-card__step-btn" data-bundle-dec aria-label="Remove one {{ product.title | escape }}"><span class="icon minus-sm" aria-hidden="true"></span></button>
         <span class="bundle-card__step-qty" data-card-qty>0</span>
-        <button type="button" class="bundle-card__step-btn" data-bundle-inc aria-label="Add one more {{ product.title | escape }}">+</button>
+        <button type="button" class="bundle-card__step-btn" data-bundle-inc aria-label="Add one more {{ product.title | escape }}"><span class="icon plus-sm" aria-hidden="true"></span></button>
       </div>
     {%- endif -%}
   </div>

@@ -71,7 +71,7 @@ div[is="contact"] {
         width: var(--space-3);
         height: var(--space-3);
         background: var(--color-grey-1000);
-        mask-image: url(icon-arrow-right.svg);
+        mask-image: url(icon-arrow-right.svg?v=2);
         mask-position: center;
         mask-repeat: no-repeat;
         mask-size: contain;

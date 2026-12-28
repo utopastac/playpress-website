@@ -375,6 +375,9 @@ body.christmas-mode .cart-drawer__postage.is-met .cart-drawer__postage-fill {
 }
 
 .cart-topup-card__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-0-25);
   flex-shrink: 0;
   padding: var(--space-0-5) var(--space-1-25);
   border-radius: var(--radius-xs);
@@ -415,6 +418,9 @@ body.christmas-mode .cart-drawer__postage.is-met .cart-drawer__postage-fill {
 }
 
 .cart-drawer__bundle-nudge-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-0-25);
   flex-shrink: 0;
   padding: 0;
   border: none;
