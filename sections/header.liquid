@@ -2,18 +2,7 @@
 {{ 'nav.css' | asset_url | stylesheet_tag }}
 <script src="{{ 'nav.js' | asset_url }}" defer></script>
 
-{%- liquid
-  assign header_classes = ''
-  if settings.seasonal_theme == 'new_year'
-    assign header_classes = 'new-year'
-  elsif settings.seasonal_theme == 'christmas'
-    assign header_classes = 'christmas'
-  endif
-  if section.settings.enable_sticky_header == false
-    assign header_classes = header_classes | append: ' is-sticky-disabled' | strip
-  endif
--%}
-<header is="header" role="banner"{% if header_classes != blank %} class="{{ header_classes }}"{% endif %}>
+<header is="header" role="banner"{% if settings.seasonal_theme == 'new_year' %} class="new-year"{% elsif settings.seasonal_theme == 'christmas' %} class="christmas"{% endif %}>
   {%- if settings.seasonal_theme == 'new_year' -%}
     <span class="new-year-confetti" aria-hidden="true"></span>
   {%- elsif settings.seasonal_theme == 'christmas' -%}
@@ -287,13 +276,6 @@
       "id": "search_placeholder",
       "label": "Search placeholder",
       "default": "Search products…"
-    },
-    {
-      "type": "checkbox",
-      "id": "enable_sticky_header",
-      "label": "Sticky header on desktop",
-      "default": true,
-      "info": "Keeps the top bar pinned and compact as you scroll on desktop."
     },
     {
       "type": "checkbox",

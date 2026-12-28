@@ -4,6 +4,8 @@ window.addEventListener('load', () => {
   const cartModal = document.querySelector('#cart-modal');
   const cartModalClose = document.querySelector('#cart-modal-close');
   const cartBackdrop = document.querySelector('#cart-drawer-backdrop');
+  const floatingCartBtn = document.querySelector('#floating-cart-btn');
+  const floatingSearchBtn = document.querySelector('#floating-search-btn');
   const drawerItemsEl = document.querySelector('#cart-drawer-items');
   const drawerItemTemplate = document.querySelector('#cart-drawer-item-template');
   const drawerEmptyEl = document.querySelector('#cart-drawer-empty');
@@ -515,13 +517,40 @@ window.addEventListener('load', () => {
       .catch(() => {});
   }
 
+  floatingSearchBtn?.addEventListener('click', () => {
+    document.querySelector('.header-search-trigger')?.click();
+  });
+
+  floatingCartBtn?.addEventListener('click', async () => {
+    openModal();
+    try {
+      const cartRes = await fetch(cartUrl, { headers: { Accept: 'application/json' } });
+      if (!cartRes.ok) { return; }
+      const cart = await cartRes.json();
+      updateHeaderPrices(cart);
+      renderDrawer(cart);
+    } catch (err) {
+      console.error(err);
+    }
+  });
+
   function updateHeaderPrices(cart) {
     const format = document.querySelector('[data-money-format]')?.getAttribute('data-money-format') ?? '';
     const totalEl = document.querySelector('#header-cart-total');
     const countEl = document.querySelector('#header-cart-item-count');
-    if (totalEl) { totalEl.textContent = window.formatMoney(cart.total_price, format); }
-    if (countEl) { countEl.textContent = cart.item_count; }
-    document.querySelector('#cart')?.classList.toggle('has-items', Number(cart.item_count) > 0);
+    const floatingTotalEl = document.querySelector('#floating-cart-total');
+    const floatingCountEl = document.querySelector('#floating-cart-count');
+    const formattedTotal = window.formatMoney(cart.total_price, format);
+    const count = Number(cart.item_count);
+    if (totalEl) { totalEl.textContent = formattedTotal; }
+    if (countEl) { countEl.textContent = count; }
+    if (floatingTotalEl) { floatingTotalEl.textContent = formattedTotal; }
+    if (floatingCountEl) { floatingCountEl.textContent = count; }
+    document.querySelector('#cart')?.classList.toggle('has-items', count > 0);
+    if (floatingCartBtn) {
+      floatingCartBtn.classList.toggle('has-items', count > 0);
+      floatingCartBtn.setAttribute('aria-label', `Open bag (${count} ${count === 1 ? 'item' : 'items'})`);
+    }
     window.dispatchEvent(new CustomEvent('cart:updated', { detail: cart }));
   }
 });

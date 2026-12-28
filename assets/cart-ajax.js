@@ -767,9 +767,19 @@ window.addEventListener('load', () => {
     document.querySelectorAll('.total-price').forEach(el => { el.textContent = totalPrice; });
     const totalEl = document.querySelector('#header-cart-total');
     const countEl = document.querySelector('#header-cart-item-count');
+    const floatingTotalEl = document.querySelector('#floating-cart-total');
+    const floatingCountEl = document.querySelector('#floating-cart-count');
+    const floatingBtn = document.querySelector('#floating-cart-btn');
+    const count = Number(totalCount);
     if (totalEl) { totalEl.textContent = totalPrice; }
     if (countEl) { countEl.textContent = totalCount; }
-    document.querySelector('#cart')?.classList.toggle('has-items', Number(totalCount) > 0);
+    if (floatingTotalEl) { floatingTotalEl.textContent = totalPrice; }
+    if (floatingCountEl) { floatingCountEl.textContent = totalCount; }
+    document.querySelector('#cart')?.classList.toggle('has-items', count > 0);
+    if (floatingBtn) {
+      floatingBtn.classList.toggle('has-items', count > 0);
+      floatingBtn.setAttribute('aria-label', `Open bag (${count} ${count === 1 ? 'item' : 'items'})`);
+    }
   }
 
   function formatMoney(cents, format) {

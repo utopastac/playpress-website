@@ -13,6 +13,33 @@
   {%- assign uk_charge_below = 'Charged at checkout' -%}
 {%- endif -%}
 
+<div class="floating-actions" id="floating-actions">
+  <button
+    type="button"
+    id="floating-search-btn"
+    class="floating-actions__search"
+    aria-label="Search"
+  >
+    <span class="icon search" aria-hidden="true"></span>
+  </button>
+  {%- if request.page_type != 'cart' -%}
+    <span class="floating-actions__divider" aria-hidden="true"></span>
+    <button
+      type="button"
+      id="floating-cart-btn"
+      class="floating-actions__cart{% if cart.item_count > 0 %} has-items{% endif %}"
+      data-spark="b2c-only"
+      aria-label="Open bag ({{ cart.item_count }} {% if cart.item_count == 1 %}item{% else %}items{% endif %})"
+    >
+      <span class="floating-actions__bag" aria-hidden="true">
+        <span class="icon cart"></span>
+        <strong id="floating-cart-count">{{ cart.item_count }}</strong>
+      </span>
+      <span class="floating-actions__total" id="floating-cart-total">{{ cart.total_price | money }}</span>
+    </button>
+  {%- endif -%}
+</div>
+
 <div
   id="cart-modal"
   data-postage-threshold="{{ free_delivery_threshold_cents }}"

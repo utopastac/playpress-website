@@ -260,7 +260,6 @@
   --page-max: 140rem;
   --container-wide: var(--page-max);
   --text-max: 75ch;
-  --header-sticky-height: 6rem;
 
   /* ─── Motion ───────────────────────────────────────────────── */
 

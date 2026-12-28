@@ -4,45 +4,28 @@ document.addEventListener('DOMContentLoaded', () => {
   const header = document.querySelector('header[is="header"]');
   const mobileQuery = window.matchMedia('(max-width: 769px)');
 
-  // Compact desktop sticky header on scroll and hide on scroll down / reveal on scroll up
-  let isScrolled = false;
-  let lastScrollY = window.scrollY;
-  function updateScrolled() {
+  // Show floating desktop utility pill once scrolled past the header
+  let isScrolledPast = false;
+  function updateScrolledPast() {
     if (!header) { return; }
-    if (mobileQuery.matches || header.classList.contains('is-sticky-disabled')) {
-      isScrolled = false;
-      header.classList.remove('is-scrolled', 'is-hidden');
-      lastScrollY = window.scrollY;
+    if (mobileQuery.matches) {
+      isScrolledPast = false;
+      header.classList.remove('is-scrolled-past');
       return;
     }
     const y = window.scrollY;
-    if (!isScrolled && y > 40) {
-      isScrolled = true;
-      header.classList.add('is-scrolled');
-    } else if (isScrolled && y < 10) {
-      isScrolled = false;
-      header.classList.remove('is-scrolled');
-    }
-
-    if (y <= 120) {
-      header.classList.remove('is-hidden');
-      lastScrollY = y;
-      return;
-    }
-
-    const delta = y - lastScrollY;
-    if (delta > 6) {
-      header.classList.add('is-hidden');
-      lastScrollY = y;
-    } else if (delta < -6) {
-      header.classList.remove('is-hidden');
-      lastScrollY = y;
+    if (!isScrolledPast && y > 120) {
+      isScrolledPast = true;
+      header.classList.add('is-scrolled-past');
+    } else if (isScrolledPast && y < 90) {
+      isScrolledPast = false;
+      header.classList.remove('is-scrolled-past');
     }
   }
 
-  window.addEventListener('scroll', updateScrolled, { passive: true });
-  mobileQuery.addEventListener('change', updateScrolled);
-  updateScrolled();
+  window.addEventListener('scroll', updateScrolledPast, { passive: true });
+  mobileQuery.addEventListener('change', updateScrolledPast);
+  updateScrolledPast();
 
   if (!toggle || !menu) { return; }
 

@@ -381,7 +381,7 @@ section[is="party-bag-builder"] {
   & .party-bag-builder__sidebar {
     @media (width >= 900px) {
       position: sticky;
-      top: calc(var(--header-sticky-height) + var(--space-2));
+      top: var(--space-2);
     }
   }
 
