@@ -4,8 +4,18 @@
 {{ 'gallery.css' | asset_url | stylesheet_tag }}
 
 {%- liquid
+  assign meta_gallery_layout = product.metafields.custom.gallery_layout.value | strip | downcase
   assign gallery_layout = section.settings.gallery_layout | default: 'hero_grid'
+  if meta_gallery_layout == 'hero_grid' or meta_gallery_layout == 'thumbnails' or meta_gallery_layout == 'equal_grid'
+    assign gallery_layout = meta_gallery_layout
+  endif
+
   assign full_width = section.settings.full_width | default: false
+  if product.metafields.custom.full_width_gallery.value == true
+    assign full_width = true
+  elsif product.metafields.custom.full_width_gallery.value == false
+    assign full_width = false
+  endif
 -%}
 
 <div
@@ -361,14 +371,14 @@
           "label": "Equal 2-column grid"
         }
       ],
-      "info": "Controls how product photos are arranged on desktop. Mobile always uses the horizontal swipe gallery."
+      "info": "Controls how product photos are arranged on desktop. Mobile always uses the horizontal swipe gallery. Override per product with metafield custom.gallery_layout (hero_grid, thumbnails, or equal_grid)."
     },
     {
       "type": "checkbox",
       "id": "full_width",
       "label": "Full width layout",
       "default": false,
-      "info": "Expands the gallery to the full viewport width on desktop while keeping the buy box at a comfortable width."
+      "info": "Expands the gallery to the full viewport width on desktop while keeping the buy box at a comfortable width. Override per product with metafield custom.full_width_gallery (true/false)."
     }
   ]
 }
