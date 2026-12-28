@@ -8,7 +8,7 @@
       if collection != blank and collection.handle != 'all'
         assign primary_col = collection
       else
-        assign skip_handles = 'all,frontpage,bundle-eligible,under-10,under-11,best-sellers,new-sets,3,4-5,ages-6-8,8,price-10-15,price-15' | split: ','
+        assign skip_handles = 'all,frontpage,bundle-eligible,shop-featured,under-10,under-11,best-sellers,new-sets,3,4-5,ages-6-8,8,price-10-15,price-15' | split: ','
         for col in product.collections
           unless skip_handles contains col.handle
             assign primary_col = col
@@ -17,7 +17,7 @@
         endfor
         if primary_col == blank
           for col in product.collections
-            if col.handle != 'all' and col.handle != 'frontpage' and col.handle != 'bundle-eligible'
+            if col.handle != 'all' and col.handle != 'frontpage' and col.handle != 'bundle-eligible' and col.handle != 'shop-featured'
               assign primary_col = col
               break
             endif
