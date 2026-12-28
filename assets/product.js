@@ -56,14 +56,85 @@ function initThumbnailGallery(root = document) {
   });
 }
 
+function initCarouselGallery(root = document) {
+  const gallery = root.querySelector('div[is="gallery"][data-layout="carousel"]');
+  if (!gallery) { return; }
+  const stage = gallery.querySelector('.gallery-stage');
+  const slides = Array.from(stage?.querySelectorAll('.page-image') || []);
+  const dots = Array.from(gallery.querySelectorAll('.gallery-carousel__dot'));
+  const prevBtn = gallery.querySelector('[data-carousel-prev]');
+  const nextBtn = gallery.querySelector('[data-carousel-next]');
+  if (!stage || slides.length < 2 || !prevBtn || !nextBtn) { return; }
+
+  let activeIndex = 0;
+  let rafId = null;
+
+  function setActive(index) {
+    activeIndex = Math.max(0, Math.min(slides.length - 1, index));
+    const atStart = stage.scrollLeft <= 2;
+    const atEnd = stage.scrollLeft + stage.clientWidth >= stage.scrollWidth - 2;
+    const displayIndex = atEnd ? slides.length - 1 : activeIndex;
+
+    dots.forEach((dot, i) => {
+      const active = i === displayIndex;
+      dot.classList.toggle('is-active', active);
+      dot.setAttribute('aria-selected', String(active));
+    });
+    prevBtn.disabled = atStart;
+    nextBtn.disabled = atEnd;
+  }
+
+  function scrollToSlide(index) {
+    const clamped = Math.max(0, Math.min(slides.length - 1, index));
+    activeIndex = clamped;
+    stage.scrollTo({ left: slides[clamped].offsetLeft, behavior: 'smooth' });
+  }
+
+  prevBtn.addEventListener('click', () => {
+    scrollToSlide(activeIndex - 1);
+  });
+
+  nextBtn.addEventListener('click', () => {
+    scrollToSlide(activeIndex + 1);
+  });
+
+  dots.forEach((dot, i) => {
+    dot.addEventListener('click', () => {
+      scrollToSlide(i);
+    });
+  });
+
+  stage.addEventListener('scroll', () => {
+    if (rafId !== null) { return; }
+    rafId = window.requestAnimationFrame(() => {
+      rafId = null;
+      let nearest = 0;
+      let bestDist = Infinity;
+      slides.forEach((slide, i) => {
+        const dist = Math.abs(slide.offsetLeft - stage.scrollLeft);
+        if (dist < bestDist) {
+          bestDist = dist;
+          nearest = i;
+        }
+      });
+      setActive(nearest);
+    });
+  }, { passive: true });
+
+  window.addEventListener('resize', () => setActive(activeIndex), { passive: true });
+  setActive(0);
+}
+
 document.addEventListener('DOMContentLoaded', () => {
   updateDispatchCountdown();
   setInterval(updateDispatchCountdown, 60000);
   initThumbnailGallery();
+  initCarouselGallery();
 });
 
 document.addEventListener('shopify:section:load', (e) => {
   initThumbnailGallery(e.target);
+  initCarouselGallery(e.target);
 });
 
 window.addEventListener("load", function(){

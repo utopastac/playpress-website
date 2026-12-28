@@ -11,7 +11,7 @@
     assign meta_gallery_layout = meta_gallery_field.value | strip | downcase
   endif
   assign gallery_layout = section.settings.gallery_layout | default: 'hero_grid'
-  if meta_gallery_layout == 'hero_grid' or meta_gallery_layout == 'thumbnails' or meta_gallery_layout == 'equal_grid'
+  if meta_gallery_layout == 'hero_grid' or meta_gallery_layout == 'thumbnails' or meta_gallery_layout == 'equal_grid' or meta_gallery_layout == 'carousel'
     assign gallery_layout = meta_gallery_layout
   endif
 
@@ -99,6 +99,29 @@
                 />
               </button>
             {%- endfor -%}
+          </div>
+        {%- elsif gallery_layout == 'carousel' and product.media.size > 1 -%}
+          <div class="gallery-carousel__controls">
+            <div class="gallery-carousel__dots" role="tablist" aria-label="Product image slides">
+              {%- for media in product.media -%}
+                <button
+                  type="button"
+                  class="gallery-carousel__dot{% if forloop.first %} is-active{% endif %}"
+                  data-slide-index="{{ forloop.index0 }}"
+                  role="tab"
+                  aria-label="Go to image {{ forloop.index }}"
+                  aria-selected="{% if forloop.first %}true{% else %}false{% endif %}"
+                ></button>
+              {%- endfor -%}
+            </div>
+            <div class="gallery-carousel__nav">
+              <button type="button" class="gallery-carousel__btn gallery-carousel__btn--prev" data-carousel-prev aria-label="Previous image" disabled>
+                <span class="icon chevron-down" aria-hidden="true"></span>
+              </button>
+              <button type="button" class="gallery-carousel__btn gallery-carousel__btn--next" data-carousel-next aria-label="Next image">
+                <span class="icon chevron-down" aria-hidden="true"></span>
+              </button>
+            </div>
           </div>
         {%- endif -%}
       </div><!--End gallery> -->
@@ -374,9 +397,13 @@
         {
           "value": "equal_grid",
           "label": "Equal 2-column grid"
+        },
+        {
+          "value": "carousel",
+          "label": "Horizontal scroll carousel"
         }
       ],
-      "info": "Controls how product photos are arranged on desktop. Mobile always uses the horizontal swipe gallery. Override per product with metafield custom.gallery_layout (hero_grid, thumbnails, or equal_grid)."
+      "info": "Controls how product photos are arranged on desktop. Mobile always uses the horizontal swipe gallery. Override per product with metafield custom.gallery_layout (hero_grid, thumbnails, equal_grid, or carousel)."
     },
     {
       "type": "checkbox",
