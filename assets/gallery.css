@@ -151,14 +151,6 @@ div[is="gallery"] {
           background-color: currentColor;
         }
 
-        &--prev .icon {
-          transform: rotate(90deg);
-        }
-
-        &--next .icon {
-          transform: rotate(-90deg);
-        }
-
         &:hover:not(:disabled),
         &:focus-visible:not(:disabled) {
           outline: none;
@@ -167,9 +159,21 @@ div[is="gallery"] {
         }
 
         &:disabled {
-          opacity: 0.4;
+          background: var(--color-white-80);
           cursor: default;
+
+          & .icon {
+            opacity: 0.35;
+          }
         }
+      }
+
+      & .gallery-carousel__btn--prev .icon {
+        transform: rotate(90deg);
+      }
+
+      & .gallery-carousel__btn--next .icon {
+        transform: rotate(-90deg);
       }
     }
 
