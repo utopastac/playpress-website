@@ -348,9 +348,9 @@ div[is="product-promos"] {
     background: transparent;
     border: none;
     box-shadow: none;
-    font-family: var(--font-body);
-    font-size: var(--text-body-4);
-    font-weight: var(--weight-medium);
+    font-family: var(--font-heading);
+    font-size: var(--text-body-3);
+    font-weight: var(--weight-regular);
     line-height: var(--leading-snug);
     color: var(--color-text);
     white-space: nowrap;
@@ -381,7 +381,7 @@ div[is="product-promos"] {
     &[aria-selected="true"] {
       background: var(--color-blue-50);
       color: var(--color-blue-1000);
-      font-weight: var(--weight-bold);
+      font-weight: var(--weight-regular);
 
       &::after {
         opacity: 1;
