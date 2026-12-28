@@ -13,7 +13,7 @@ section[is="mini-bundle-builder"] {
   & .mini-bundle__bar {
     position: sticky;
     top: var(--space-1);
-    z-index: var(--z-sticky, 20);
+    z-index: var(--z-sticky);
     display: flex;
     flex-wrap: wrap;
     align-items: center;
@@ -42,7 +42,7 @@ section[is="mini-bundle-builder"] {
   & .mini-bundle__slots-divider {
     width: 1px;
     height: 3.4rem;
-    margin-inline: 0.2rem;
+    margin-inline: var(--space-0-25);
     background: color-mix(in srgb, var(--color-blue-1000) 18%, transparent);
     flex-shrink: 0;
   }
@@ -57,13 +57,13 @@ section[is="mini-bundle-builder"] {
     position: relative;
     display: inline-flex;
     align-items: center;
-    padding: 0.3rem 0.6rem 0.3rem 0.3rem;
+    padding: var(--space-0-5) var(--space-0-75) var(--space-0-5) var(--space-0-5);
     border: none;
     background: transparent;
     cursor: pointer;
     box-shadow: none;
     flex-shrink: 0;
-    transition: transform 0.18s var(--ease-standard);
+    transition: transform var(--duration-fast) var(--ease-standard);
   }
 
   & .mini-bundle__stack-fan {
@@ -78,9 +78,9 @@ section[is="mini-bundle-builder"] {
     border-radius: var(--radius-xs);
     border: 2px solid var(--color-white);
     background: var(--color-white);
-    box-shadow: 0 2px 8px rgb(10 18 42 / 0.18);
+    box-shadow: var(--shadow-badge);
     display: block;
-    transition: transform 0.2s var(--ease-standard), margin 0.2s var(--ease-standard);
+    transition: transform var(--duration-base) var(--ease-standard), margin var(--duration-base) var(--ease-standard);
 
     &:not(:first-child) {
       margin-inline-start: -2.4rem;
@@ -92,12 +92,12 @@ section[is="mini-bundle-builder"] {
 
     &:nth-child(2) {
       transform: rotate(0deg) translateY(-2px);
-      z-index: 1;
+      z-index: var(--z-base);
     }
 
     &:nth-child(3) {
       transform: rotate(7deg) translateY(1px);
-      z-index: 2;
+      z-index: var(--z-raised);
     }
   }
 
@@ -152,7 +152,7 @@ section[is="mini-bundle-builder"] {
       visibility: hidden;
       pointer-events: none;
       transform: translateY(0.4rem);
-      transition: opacity 0.16s var(--ease-standard), transform 0.16s var(--ease-standard), visibility 0.16s var(--ease-standard);
+      transition: opacity var(--duration-fast) var(--ease-standard), transform var(--duration-fast) var(--ease-standard), visibility var(--duration-fast) var(--ease-standard);
 
       /* Invisible hover bridge so moving mouse into popover stays open */
       &::before {
@@ -170,7 +170,7 @@ section[is="mini-bundle-builder"] {
         padding: 0;
         display: flex;
         flex-direction: column;
-        gap: 0.7rem;
+        gap: var(--space-0-75);
       }
 
       & li {
@@ -182,7 +182,7 @@ section[is="mini-bundle-builder"] {
           width: 8.1rem;
           height: 6rem;
           object-fit: cover;
-          border-radius: 0.6rem;
+          border-radius: var(--radius-2xs);
           background: var(--color-blue-50);
           flex-shrink: 0;
         }
@@ -205,7 +205,7 @@ section[is="mini-bundle-builder"] {
       height: 2.4rem;
       padding: 0;
       border: none;
-      border-radius: 50%;
+      border-radius: var(--radius-round);
       background: var(--color-blue-50);
       display: inline-flex;
       align-items: center;
@@ -231,16 +231,16 @@ section[is="mini-bundle-builder"] {
     position: absolute;
     right: 0;
     bottom: 0;
-    z-index: 3;
+    z-index: var(--z-above);
     width: 2rem;
     height: 2rem;
-    border-radius: 50%;
+    border-radius: var(--radius-round);
     background: var(--color-green-1000);
     border: 2px solid var(--color-white);
     display: flex;
     align-items: center;
     justify-content: center;
-    box-shadow: 0 1px 4px rgb(10 18 42 / 0.2);
+    box-shadow: var(--shadow-chip);
 
     & .icon.check {
       width: 1.1rem;
@@ -289,7 +289,7 @@ section[is="mini-bundle-builder"] {
       height: 2rem;
       padding: 0;
       border: none;
-      border-radius: 50%;
+      border-radius: var(--radius-round);
       background: var(--color-blue-1000);
       color: var(--color-white);
       display: flex;
@@ -306,7 +306,7 @@ section[is="mini-bundle-builder"] {
       }
 
       &:hover {
-        background: var(--color-red-1000, #b8233e);
+        background: var(--color-red-1000);
       }
     }
   }
@@ -341,7 +341,7 @@ section[is="mini-bundle-builder"] {
   }
 
   & .mini-bundle__note {
-    margin: 0.2rem 0 0;
+    margin: var(--space-0-25) 0 0;
     font-size: var(--text-body-4);
     line-height: var(--leading-snug);
     color: var(--color-text-subtle);
@@ -398,7 +398,7 @@ section[is="mini-bundle-builder"] {
     opacity: 0;
     visibility: hidden;
     pointer-events: none;
-    transition: opacity 0.2s var(--ease-standard), visibility 0.2s var(--ease-standard);
+    transition: opacity var(--duration-base) var(--ease-standard), visibility var(--duration-base) var(--ease-standard);
 
     &.is-open {
       opacity: 1;
@@ -415,25 +415,25 @@ section[is="mini-bundle-builder"] {
   & .mini-bundle__qv-backdrop {
     position: absolute;
     inset: 0;
-    background: rgb(10 18 42 / 0.5);
+    background: var(--color-overlay);
   }
 
   & .mini-bundle__qv-panel {
     position: relative;
-    z-index: 1;
+    z-index: var(--z-base);
     width: 100%;
     max-width: 82rem;
     max-height: min(90dvh, 72rem);
     overflow-y: auto;
     background: var(--color-white);
     border-radius: var(--radius-m);
-    box-shadow: var(--shadow-2, 0 20px 50px rgb(10 18 42 / 0.25));
+    box-shadow: var(--shadow-2);
     padding: var(--space-3);
     display: grid;
     grid-template-columns: 1fr;
     gap: var(--space-3);
     transform: translateY(1.2rem);
-    transition: transform 0.24s var(--ease-standard);
+    transition: transform var(--duration-normal) var(--ease-standard);
 
     .mini-bundle__qv.is-open & {
       transform: translateY(0);
@@ -456,12 +456,12 @@ section[is="mini-bundle-builder"] {
     position: absolute;
     top: var(--space-1-5);
     right: var(--space-1-5);
-    z-index: 2;
+    z-index: var(--z-raised);
     width: 3.6rem;
     height: 3.6rem;
     padding: 0;
     border: none;
-    border-radius: 50%;
+    border-radius: var(--radius-round);
     background: var(--color-blue-50);
     color: var(--color-blue-1000);
     display: flex;
@@ -568,8 +568,8 @@ section[is="mini-bundle-builder"] {
     & span {
       display: inline-flex;
       align-items: center;
-      padding: 0.3rem 1rem;
-      border-radius: 999px;
+      padding: var(--space-0-5) var(--space-1-25);
+      border-radius: var(--radius-pill);
       background: var(--color-blue-50);
       color: var(--color-blue-1000);
       font-family: var(--font-heading);

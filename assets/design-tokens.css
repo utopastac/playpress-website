@@ -4,11 +4,39 @@
   --color-white: #ffffff;
   --color-white-10: rgb(255 255 255 / 0.1);
   --color-white-12: rgb(255 255 255 / 0.12);
+  --color-white-14: rgb(255 255 255 / 0.14);
+  --color-white-15: rgb(255 255 255 / 0.15);
+  --color-white-16: rgb(255 255 255 / 0.16);
   --color-white-20: rgb(255 255 255 / 0.2);
   --color-white-25: rgb(255 255 255 / 0.25);
+  --color-white-30: rgb(255 255 255 / 0.3);
   --color-white-40: rgb(255 255 255 / 0.4);
+  --color-white-45: rgb(255 255 255 / 0.45);
   --color-white-50: rgb(255 255 255 / 0.5);
+  --color-white-65: rgb(255 255 255 / 0.65);
   --color-white-75: rgb(255 255 255 / 0.75);
+  --color-white-80: rgb(255 255 255 / 0.8);
+
+  --color-ink-0: rgb(10 18 42 / 0);
+  --color-ink-5: rgb(10 18 42 / 0.05);
+  --color-ink-6: rgb(10 18 42 / 0.06);
+  --color-ink-8: rgb(10 18 42 / 0.08);
+  --color-ink-10: rgb(10 18 42 / 0.1);
+  --color-ink-12: rgb(10 18 42 / 0.12);
+  --color-ink-14: rgb(10 18 42 / 0.14);
+  --color-ink-18: rgb(10 18 42 / 0.18);
+  --color-ink-20: rgb(10 18 42 / 0.2);
+  --color-ink-25: rgb(10 18 42 / 0.25);
+  --color-ink-45: rgb(10 18 42 / 0.45);
+  --color-ink-50: rgb(10 18 42 / 0.5);
+  --color-ink-55: rgb(10 18 42 / 0.55);
+  --color-ink-72: rgb(10 18 42 / 0.72);
+
+  --color-black-12: rgb(0 0 0 / 0.12);
+  --color-black-15: rgb(0 0 0 / 0.15);
+  --color-black-18: rgb(0 0 0 / 0.18);
+  --color-navy-shadow-14: rgb(11 26 70 / 0.14);
+  --color-scrim-navy: rgb(11 26 70 / 0.5);
 
   --color-yolk-100: #f3f0eb;
   --color-yolk-200: #f0e6d3;
@@ -30,30 +58,73 @@
   --color-blue-300: #c9ccdf;
   --color-blue-800: #5b5e95;
   --color-blue-1000: #2d3788;
+  --color-blue-1000-14: rgb(45 55 136 / 0.14);
   --color-blue-1200: #19226b;
 
+  /* Intentionally retained at legacy dark slate value */
   --color-red-1000: #232838;
   --color-green-1000: #2d8872;
+  --color-green-1000-10: rgb(45 136 114 / 0.1);
   --color-teal-1000: #0c7489;
   --color-magenta-1000: #c92358;
+  --color-magenta-1000-15: rgb(201 35 88 / 0.15);
   --color-lime-1000: #a6b61b;
   --color-sky-1000: #acdced;
+
+  /* Gold / limited-edition accent */
+  --color-gold-100: #fffaf0;
+  --color-gold-300: #f7d972;
+  --color-gold-600: #e6ab1e;
+  --color-gold-800: #cf8f08;
+  --color-gold-ink: #362200;
+
+  /* Shared festive accents */
+  --color-festive-red: #b8233e;
+  --color-festive-red-dark: #a81e37;
+  --color-festive-red-16: rgb(184 35 62 / 0.16);
+  --color-festive-green: #1d5e4d;
+  --color-frost-highlight: rgb(191 219 254 / 0.7);
+
+  /* Party bag tier badge palette */
+  --color-tier-1-bg: #e3f2fd;
+  --color-tier-1-text: #1565c0;
+  --color-tier-2-bg: #fff3e0;
+  --color-tier-2-text: #c95e00;
+  --color-tier-3-bg: #e8f5e9;
+  --color-tier-3-text: #1b5e20;
+  --color-tier-4-bg: #f3e5f5;
+  --color-tier-4-text: #6a1b9a;
+
+  /* Banner ambient effect tints */
+  --color-sunbeam-a: rgb(255 247 214 / 0.24);
+  --color-sunbeam-b: rgb(255 243 196 / 0.2);
+  --color-sunbeam-glow: rgb(255 247 214 / 0.32);
 
   --color-new-bg: #86ffae;
   --color-new-text: #005b13;
 
   --color-gradient-blue-a: #3d51f5;
   --color-gradient-blue-b: #3645bf;
+  --gradient-gold: linear-gradient(
+    135deg,
+    var(--color-gold-300) 0%,
+    var(--color-gold-600) 55%,
+    var(--color-gold-800) 100%
+  );
 
   /* ─── Semantic colour aliases ──────────────────────────────── */
 
   --color-text: var(--color-grey-1200);
   --color-text-muted: var(--color-grey-700);
   --color-text-subtle: var(--color-grey-800);
+  --color-text-placeholder: #666666;
   --color-surface: var(--color-white);
   --color-surface-alt: var(--color-grey-100);
   --color-border: var(--color-grey-200);
   --color-border-on-dark: var(--color-white-10);
+  --color-overlay-light: var(--color-ink-45);
+  --color-overlay: var(--color-ink-50);
+  --color-overlay-strong: var(--color-ink-55);
   --color-focus: var(--color-yolk-1000);
   --color-error: var(--color-red-1000);
   --color-accent: var(--color-yolk-1000);
@@ -61,9 +132,13 @@
 
   /* ─── Spacing (1 unit = 0.8 rem) ──────────────────────────── */
 
+  --space-0-25: 0.2rem;
   --space-0-5: 0.4rem;
+  --space-0-75: 0.6rem;
   --space-1: 0.8rem;
+  --space-1-25: 1rem;
   --space-1-5: 1.2rem;
+  --space-1-75: 1.4rem;
   --space-2: 1.6rem;
   --space-2-5: 2rem;
   --space-3: 2.4rem;
@@ -84,7 +159,10 @@
 
   /* ─── Border radius ───────────────────────────────────────── */
 
+  --radius-3xs: 0.2rem;
+  --radius-2xs: 0.5rem;
   --radius-xs: 0.8rem;
+  --radius-card: 1.2rem;
   --radius-s: 1.6rem;
   --radius-m: 3.2rem;
   --radius-l: 4rem;
@@ -103,23 +181,37 @@
 
   /* ─── Elevation ────────────────────────────────────────────── */
 
-  --shadow-1: 0 1px 4px rgb(10 18 42 / 0.05);
-  --shadow-2: 0 40px 50px -40px rgb(10 18 42 / 0.08);
-  --shadow-3: 0 1px 4px rgb(10 18 42 / 0.12),
-              0 8px 24px rgb(10 18 42 / 0.18);
-  --shadow-dropdown: 0 1px 4px rgb(10 18 42 / 0.1),
-                     0 8px 24px rgb(10 18 42 / 0.12);
-  --shadow-button: 0 2px 2px 0 rgb(0 0 0 / 0.18),
-                   0 6px 12px 0 rgb(0 0 0 / 0.12),
-                   0 2px 4px 0 rgb(255 255 255 / 0.25) inset;
+  --shadow-1: 0 1px 4px var(--color-ink-5);
+  --shadow-2: 0 40px 50px -40px var(--color-ink-8);
+  --shadow-3: 0 1px 4px var(--color-ink-12),
+              0 8px 24px var(--color-ink-18);
+  --shadow-dropdown: 0 1px 4px var(--color-ink-10),
+                     0 8px 24px var(--color-ink-12);
+  --shadow-button: 0 2px 2px 0 var(--color-black-18),
+                   0 6px 12px 0 var(--color-black-12),
+                   0 2px 4px 0 var(--color-white-25) inset;
   --shadow-inset-surface:
-    inset 0 1.5px 0 rgb(255 255 255 / 0.45),
-    inset 0 -6px 14px rgb(10 18 42 / 0.1),
-    inset 0 10px 18px rgb(10 18 42 / 0.06);
+    inset 0 1.5px 0 var(--color-white-45),
+    inset 0 -6px 14px var(--color-ink-10),
+    inset 0 10px 18px var(--color-ink-6);
+  --shadow-chip: 0 1px 4px var(--color-ink-20);
+  --shadow-badge: 0 2px 8px var(--color-ink-18);
+  --shadow-floating-dark: 0 2px 8px var(--color-black-15);
+  --shadow-control-sm: 0 2px 6px var(--color-navy-shadow-14);
+  --shadow-control: 0 2px 8px var(--color-navy-shadow-14);
+  --shadow-sticky-top: 0 -4px 20px var(--color-ink-12);
+  --shadow-sticky-bar: 0 -4px 18px var(--color-ink-10);
+  --shadow-banner: 0 12px 32px var(--color-ink-14);
+  --shadow-banner-media: 0 8px 22px var(--color-black-18);
+  --shadow-gold-inset: inset 0 1px 0 var(--color-white-45);
+  --shadow-frost-inset: inset 0 1px 0 var(--color-frost-highlight);
 
   /* ─── Z-index ──────────────────────────────────────────────── */
 
   --z-base: 1;
+  --z-raised: 2;
+  --z-above: 3;
+  --z-sticky: 20;
   --z-navigation: 1000;
   --z-main-menu: 1100;
   --z-contextual: 3000;
@@ -140,11 +232,14 @@
   --weight-extra-bold: 900;
 
   --leading-tight: 1.15;
+  --leading-heading: 1.2;
   --leading-body: 1.4;
   --leading-snug: 1.15;
   --leading-normal: 1.5;
 
   --tracking-heading: -0.02em;
+  --tracking-wide: 0.04em;
+  --tracking-wider: 0.08em;
   --tracking-caps: 0.1em;
 
   /* Responsive type scale — mobile-first, overridden at --bp-l */
@@ -156,16 +251,20 @@
   --text-body-2: 1.9rem;
   --text-body-3: 1.7rem;
   --text-body-4: 1.4rem;
+  --text-micro: 1.1rem;
+  --text-symbol: 2rem;
 
   /* ─── Layout ───────────────────────────────────────────────── */
 
   --content-max: 152rem;
   --page-max: 140rem;
+  --container-wide: var(--page-max);
   --text-max: 75ch;
 
   /* ─── Motion ───────────────────────────────────────────────── */
 
   --duration-fast: 0.15s;
+  --duration-base: 0.2s;
   --duration-normal: 0.3s;
   --duration-slow: 0.5s;
   --ease-standard: ease-in-out;

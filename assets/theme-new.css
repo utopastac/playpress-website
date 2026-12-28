@@ -157,7 +157,7 @@ caption, td, th {
 
 td, th {
   border-bottom: 1px solid var(--color-border);
-  padding: 0.75rem 1.5rem 0.75rem 0;
+  padding: var(--space-1) var(--space-1-75) var(--space-1) 0;
 }
 
 cite, dd, dt, hr, p {
@@ -171,11 +171,11 @@ li, p, td, th {
 }
 
 blockquote, figure {
-  margin-inline: 2rem;
+  margin-inline: var(--space-2-5);
 }
 
 dd {
-  margin-inline-start: 2rem;
+  margin-inline-start: var(--space-2-5);
 }
 
 ol, ul {
@@ -247,7 +247,7 @@ fieldset {
 
   & > div {
     display: grid;
-    gap: 1.25rem;
+    gap: var(--space-1-5);
     position: relative;
 
     & > div {
@@ -259,7 +259,7 @@ fieldset {
 legend {
   color: var(--color-text);
   font-size: 1.5em;
-  margin-bottom: 1rem;
+  margin-bottom: var(--space-1-25);
 }
 
 label, legend {
@@ -273,7 +273,7 @@ label {
   margin-block: 0.48em;
 
   & > input {
-    margin-inline-end: 0.5rem;
+    margin-inline-end: var(--space-0-5);
   }
 }
 
@@ -326,7 +326,7 @@ input[type="range"] {
     cursor: pointer;
     height: 1rem;
     width: 1rem;
-    margin-top: -0.5rem;
+    margin-top: calc(-1 * var(--space-0-5));
     transform: translateY(1px);
   }
 
@@ -499,10 +499,10 @@ button[type="submit"],
   left: 50%;
   width: 2rem;
   height: 2rem;
-  margin: -1rem 0 0 -1rem;
-  border: 2.5px solid rgb(255 255 255 / 0.3);
+  margin: calc(-1 * var(--space-1-25)) 0 0 calc(-1 * var(--space-1-25));
+  border: 2.5px solid var(--color-white-30);
   border-top-color: var(--color-white);
-  border-radius: 50%;
+  border-radius: var(--radius-round);
   animation: button-spin 0.7s linear infinite;
 }
 
@@ -788,7 +788,7 @@ section[is="rich-text"] {
 
 div[class="testimonial"] {
   & > img {
-    margin-inline-end: 2rem;
+    margin-inline-end: var(--space-2-5);
   }
 
   & > div > blockquote {
@@ -805,25 +805,25 @@ div[class="testimonial"] {
 
 div[is="error-summary"] {
   background-color: var(--color-error);
-  border-radius: 0.125rem;
+  border-radius: var(--radius-3xs);
   color: var(--color-white);
-  padding: 0.25rem 1rem;
+  padding: var(--space-0-25) var(--space-1-25);
 }
 
 div[is="error"] {
   border-inline-start: 0.5rem solid var(--color-error);
-  padding-inline-start: 0.5rem;
+  padding-inline-start: var(--space-0-5);
 
   & > p {
     margin-block: 0.48em;
 
     & > strong {
       background-color: var(--color-error);
-      border-radius: 0.125rem;
+      border-radius: var(--radius-3xs);
       color: var(--color-white);
       display: inline-block;
       font-weight: var(--weight-regular);
-      padding-inline: 0.5rem;
+      padding-inline: var(--space-0-5);
     }
   }
 }
@@ -835,7 +835,7 @@ a[is="skip"] {
   color: var(--color-white);
   display: block;
   left: -100vw;
-  padding: 0.5rem 2rem;
+  padding: var(--space-0-5) var(--space-2-5);
   position: absolute;
   text-align: center;
 
@@ -847,7 +847,7 @@ a[is="skip"] {
     background-color: var(--color-focus);
     left: 0;
     right: 0;
-    z-index: 3;
+    z-index: var(--z-above);
   }
 }
 
@@ -855,14 +855,14 @@ a[is="skip"] {
 /* ─── Copy text button ───────────────────────────────────────────── */
 
 .copy-text {
-  padding: 0.2rem 0.8rem;
-  margin-inline-start: 0.4rem;
+  padding: var(--space-0-25) var(--space-1);
+  margin-inline-start: var(--space-0-5);
   font-size: var(--text-body-4);
   font-weight: var(--weight-bold);
   line-height: var(--leading-snug);
   background: var(--color-blue-100);
   color: var(--color-blue-1000);
-  border-radius: 1.2rem;
+  border-radius: var(--radius-card);
   cursor: pointer;
   display: inline-flex;
   align-items: center;

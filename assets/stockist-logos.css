@@ -9,7 +9,7 @@
   font-size: var(--text-body-3);
   font-weight: var(--weight-bold);
   text-transform: uppercase;
-  letter-spacing: 0.08em;
+  letter-spacing: var(--tracking-wider);
   color: var(--color-text-subtle);
   margin: 0 0 var(--space-2);
 }
@@ -67,7 +67,7 @@
   font-size: var(--text-body-2);
   font-weight: var(--weight-bold);
   color: var(--color-blue-1000);
-  padding: 0.6rem 1.4rem;
+  padding: var(--space-0-75) var(--space-1-75);
   border-radius: var(--radius-pill);
   background: var(--color-blue-50);
 }

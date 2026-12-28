@@ -5,7 +5,7 @@ article[is="review"] {
   height: 17.2rem;
   border: 1px solid var(--color-blue-100);
   border-radius: var(--radius-xs);
-  transition: scale 0.2s var(--ease-standard), transform 0.2s var(--ease-standard);
+  transition: scale var(--duration-base) var(--ease-standard), transform var(--duration-base) var(--ease-standard);
 
   &:hover {
     scale: 1.07;
@@ -32,7 +32,7 @@ article[is="review"] {
     display: flex;
     flex: 1;
     align-items: center;
-    margin-bottom: 0.4rem;
+    margin-bottom: var(--space-0-5);
   }
 
   & .icon {
@@ -46,13 +46,13 @@ article[is="review"] {
     font-size: var(--text-body-3);
     font-weight: var(--weight-bold);
     line-height: var(--leading-snug);
-    margin-top: 0.4rem;
+    margin-top: var(--space-0-5);
   }
 
   & p {
     font-size: var(--text-body-3);
     line-height: var(--leading-snug);
     white-space: wrap;
-    margin-bottom: 0.4rem;
+    margin-bottom: var(--space-0-5);
   }
 }

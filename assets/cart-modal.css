@@ -22,9 +22,9 @@
 .cart-drawer__backdrop {
   position: fixed;
   inset: 0;
-  background: rgb(10 18 42 / 0.45);
+  background: var(--color-overlay-light);
   opacity: 0;
-  transition: opacity 0.25s var(--ease-standard);
+  transition: opacity var(--duration-normal) var(--ease-standard);
 }
 
 .cart-drawer__panel {
@@ -43,7 +43,7 @@
   display: flex;
   flex-direction: column;
   transform: translateX(100%);
-  transition: transform 0.28s var(--ease-standard);
+  transition: transform var(--duration-normal) var(--ease-standard);
 
   @media (width >= 770px) {
     left: auto;
@@ -108,7 +108,7 @@
   flex-shrink: 0;
 
   &.is-met {
-    background: rgb(45 136 114 / 0.1);
+    background: var(--color-green-1000-10);
   }
 }
 
@@ -154,7 +154,7 @@
   min-width: 5rem;
   height: 0.7rem;
   border-radius: var(--radius-pill);
-  background: rgb(45 55 136 / 0.14);
+  background: var(--color-blue-1000-14);
   overflow: hidden;
 }
 
@@ -163,7 +163,7 @@
   height: 100%;
   border-radius: var(--radius-pill);
   background: var(--color-blue-1000);
-  transition: width 0.3s var(--ease-standard);
+  transition: width var(--duration-normal) var(--ease-standard);
 }
 
 .cart-drawer__postage.is-met .cart-drawer__postage-fill {
@@ -171,15 +171,15 @@
 }
 
 body.christmas-mode .cart-drawer__postage-bar {
-  background: rgb(184 35 62 / 0.16);
+  background: var(--color-festive-red-16);
 }
 
 body.christmas-mode .cart-drawer__postage-fill,
 body.christmas-mode .cart-drawer__postage.is-met .cart-drawer__postage-fill {
   background: repeating-linear-gradient(
     -45deg,
-    #b8233e 0 6px,
-    #ffffff 6px 11px
+    var(--color-festive-red) 0 6px,
+    var(--color-white) 6px 11px
   );
 }
 
@@ -240,7 +240,7 @@ body.christmas-mode .cart-drawer__postage.is-met .cart-drawer__postage-fill {
 }
 
 .cart-drawer__suggest-meta {
-  margin: 0.2rem 0 0;
+  margin: var(--space-0-25) 0 0;
   font-size: var(--text-body-4);
   line-height: var(--leading-snug);
   color: var(--color-text-muted);
@@ -284,7 +284,7 @@ body.christmas-mode .cart-drawer__postage.is-met .cart-drawer__postage-fill {
   gap: var(--space-1-5);
   width: 100%;
   margin-top: 0;
-  padding: 0.9rem 1.2rem;
+  padding: var(--space-1) var(--space-1-5);
 
   .cart-drawer__postage & {
     margin-top: var(--space-1);
@@ -297,7 +297,7 @@ body.christmas-mode .cart-drawer__postage.is-met .cart-drawer__postage-fill {
   font-family: inherit;
   white-space: normal;
   cursor: pointer;
-  transition: border-color 0.16s var(--ease-standard), transform 0.16s var(--ease-standard), box-shadow 0.16s var(--ease-standard);
+  transition: border-color var(--duration-fast) var(--ease-standard), transform var(--duration-fast) var(--ease-standard), box-shadow var(--duration-fast) var(--ease-standard);
 
   &:hover {
     border-color: var(--color-blue-1000);
@@ -321,32 +321,32 @@ body.christmas-mode .cart-drawer__postage.is-met .cart-drawer__postage-fill {
   display: flex;
   align-items: center;
   flex-shrink: 0;
-  padding-inline-end: 0.4rem;
+  padding-inline-end: var(--space-0-5);
 
   & img {
     width: 4.8rem;
     height: 3.4rem;
     object-fit: cover;
-    border-radius: 0.5rem;
+    border-radius: var(--radius-2xs);
     border: 2px solid var(--color-white);
     background: var(--color-blue-50);
-    box-shadow: 0 2px 6px rgb(11 26 70 / 0.14);
+    box-shadow: var(--shadow-control-sm);
 
     &:nth-child(1) {
       transform: rotate(-6deg);
-      z-index: 1;
+      z-index: var(--z-base);
     }
 
     &:nth-child(2) {
       margin-inline-start: -2.2rem;
       transform: translateY(-0.2rem);
-      z-index: 2;
+      z-index: var(--z-raised);
     }
 
     &:nth-child(3) {
       margin-inline-start: -2.2rem;
       transform: rotate(6deg);
-      z-index: 3;
+      z-index: var(--z-above);
     }
   }
 }
@@ -356,7 +356,7 @@ body.christmas-mode .cart-drawer__postage.is-met .cart-drawer__postage-fill {
   min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: 0.15rem;
+  gap: var(--space-0-25);
 }
 
 .cart-topup-card__title {
@@ -376,7 +376,7 @@ body.christmas-mode .cart-drawer__postage.is-met .cart-drawer__postage-fill {
 
 .cart-topup-card__cta {
   flex-shrink: 0;
-  padding: 0.5rem 1.1rem;
+  padding: var(--space-0-5) var(--space-1-25);
   border-radius: var(--radius-xs);
   background: var(--color-blue-100);
   color: var(--color-blue-1000);
@@ -385,7 +385,7 @@ body.christmas-mode .cart-drawer__postage.is-met .cart-drawer__postage-fill {
   font-weight: var(--weight-bold);
   line-height: var(--leading-snug);
   white-space: nowrap;
-  transition: background-color 0.15s var(--ease-standard), color 0.15s var(--ease-standard);
+  transition: background-color var(--duration-fast) var(--ease-standard), color var(--duration-fast) var(--ease-standard);
 
   @media (width < 640px) {
     display: none;
@@ -479,7 +479,7 @@ body.christmas-mode .cart-drawer__postage.is-met .cart-drawer__postage-fill {
       font-size: var(--text-body-3);
       display: inline-flex;
       align-items: baseline;
-      gap: 0.4rem;
+      gap: var(--space-0-5);
       white-space: nowrap;
 
       & .price-original {
@@ -569,7 +569,7 @@ body.christmas-mode .cart-drawer__postage.is-met .cart-drawer__postage-fill {
 .cart-drawer__shipping-label {
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: var(--space-0-5);
 }
 
 .cart-drawer__shipping-info {
@@ -578,15 +578,15 @@ body.christmas-mode .cart-drawer__postage.is-met .cart-drawer__postage-fill {
   justify-content: center;
   width: 1.7rem;
   height: 1.7rem;
-  border-radius: 50%;
+  border-radius: var(--radius-round);
   border: 1px solid color-mix(in srgb, var(--color-blue-1000) 35%, transparent);
   color: var(--color-blue-1000);
   font-family: var(--font-heading);
-  font-size: 1.1rem;
+  font-size: var(--text-micro);
   font-weight: var(--weight-bold);
   line-height: 1;
   text-decoration: none;
-  transition: background-color 0.15s var(--ease-standard), color 0.15s var(--ease-standard), border-color 0.15s var(--ease-standard);
+  transition: background-color var(--duration-fast) var(--ease-standard), color var(--duration-fast) var(--ease-standard), border-color var(--duration-fast) var(--ease-standard);
 
   &:hover {
     background: var(--color-blue-1000);
@@ -618,7 +618,7 @@ body.christmas-mode .cart-drawer__postage.is-met .cart-drawer__postage-fill {
     font-size: var(--text-body-2);
     color: var(--color-blue-1000);
     white-space: nowrap;
-    transition: background-color 0.2s var(--ease-standard);
+    transition: background-color var(--duration-base) var(--ease-standard);
 
     &:hover {
       background: var(--color-blue-100);
@@ -641,7 +641,7 @@ body.christmas-mode .cart-drawer__postage.is-met .cart-drawer__postage-fill {
   & .additional-checkout-buttons ul {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.8rem;
+    gap: var(--space-1);
     margin: 0;
     padding: 0;
     list-style: none;
@@ -658,7 +658,7 @@ body.christmas-mode .cart-drawer__postage.is-met .cart-drawer__postage-fill {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.5rem;
+  gap: var(--space-0-5);
 }
 
 .cart-drawer__payments {
@@ -666,7 +666,7 @@ body.christmas-mode .cart-drawer__postage.is-met .cart-drawer__postage-fill {
   flex-wrap: wrap;
   justify-content: center;
   align-items: center;
-  gap: 0.35rem;
+  gap: var(--space-0-5);
   list-style: none;
   margin: 0;
   padding: 0;
@@ -702,7 +702,7 @@ body.christmas-mode .cart-drawer__postage.is-met .cart-drawer__postage-fill {
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
-  transition: opacity 0.2s var(--ease-standard), visibility 0.2s var(--ease-standard);
+  transition: opacity var(--duration-base) var(--ease-standard), visibility var(--duration-base) var(--ease-standard);
 
   &.is-open {
     opacity: 1;
@@ -719,12 +719,12 @@ body.christmas-mode .cart-drawer__postage.is-met .cart-drawer__postage-fill {
 .bundle-picker__backdrop {
   position: absolute;
   inset: 0;
-  background: rgb(10 18 42 / 0.55);
+  background: var(--color-overlay-strong);
 }
 
 .bundle-picker__panel {
   position: relative;
-  z-index: 1;
+  z-index: var(--z-base);
   width: 100%;
   max-width: 74rem;
   max-height: min(86dvh, 68rem);
@@ -735,7 +735,7 @@ body.christmas-mode .cart-drawer__postage.is-met .cart-drawer__postage-fill {
   box-shadow: var(--shadow-3);
   overflow: hidden;
   transform: translateY(1.2rem);
-  transition: transform 0.24s var(--ease-standard);
+  transition: transform var(--duration-normal) var(--ease-standard);
 
   .bundle-picker.is-open & {
     transform: translateY(0);
@@ -767,7 +767,7 @@ body.christmas-mode .cart-drawer__postage.is-met .cart-drawer__postage-fill {
   height: 3.6rem;
   padding: 0;
   border: none;
-  border-radius: 50%;
+  border-radius: var(--radius-round);
   background: var(--color-blue-50);
   display: flex;
   align-items: center;

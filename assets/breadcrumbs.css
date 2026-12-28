@@ -2,7 +2,7 @@ ul[is="breadcrumbs"] {
   display: flex;
   align-items: center;
   flex-wrap: nowrap;
-  gap: 0.9rem;
+  gap: var(--space-1);
   max-width: var(--content-max);
   margin: 0 auto var(--space-1-5);
   padding: 0;
@@ -29,7 +29,7 @@ ul[is="breadcrumbs"] {
   & li {
     display: inline-flex;
     align-items: center;
-    gap: 0.9rem;
+    gap: var(--space-1);
     list-style: none;
     min-width: 0;
 

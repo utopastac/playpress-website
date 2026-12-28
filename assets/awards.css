@@ -12,7 +12,7 @@ section[is="awards"] {
   }
 
   @media (width >= 1080px) {
-    gap: 6.4rem;
+    gap: var(--space-8);
     grid-template-columns: 1fr 1fr 1fr 1fr;
   }
 }

@@ -33,7 +33,7 @@ footer[is="footer"] {
     position: absolute;
     top: -6px;
     transform: translate(-50%, -50%);
-    z-index: 2;
+    z-index: var(--z-raised);
   }
 
   & section[is="main-links"] {
@@ -166,7 +166,7 @@ footer[is="footer"] {
       padding-inline-start: 0;
 
       & li {
-        padding-bottom: 0.75rem;
+        padding-bottom: var(--space-1);
       }
 
       &:last-of-type > li > a {
@@ -174,7 +174,7 @@ footer[is="footer"] {
         display: flex;
 
         & > svg {
-          margin-inline-end: 0.5rem;
+          margin-inline-end: var(--space-0-5);
         }
       }
     }

@@ -32,7 +32,7 @@ div[is="social-sharing"] {
       }
 
       & > svg {
-        margin-inline-end: 0.5rem;
+        margin-inline-end: var(--space-0-5);
         width: var(--space-3);
       }
     }
@@ -41,7 +41,7 @@ div[is="social-sharing"] {
   @media (width >= 550px) {
     & ul {
       display: grid;
-      gap: 0.75rem;
+      gap: var(--space-1);
       grid-template-columns: repeat(3, 1fr);
     }
 

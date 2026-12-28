@@ -3,7 +3,7 @@ section[is="rich-text"] {
   margin: 0 auto;
 
   & > div {
-    padding: 3rem 1rem;
+    padding: var(--space-4) var(--space-1-25);
   }
 
   & h1, & h2, & h3,
@@ -13,7 +13,7 @@ section[is="rich-text"] {
   }
 
   @media (width >= 550px) {
-    padding: 5rem 2rem;
+    padding: var(--space-6) var(--space-2-5);
     text-align: center;
   }
 }

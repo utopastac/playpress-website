@@ -105,6 +105,26 @@ document.addEventListener('DOMContentLoaded', function() {
   const filterToggle = document.getElementById('filter-toggle');
   const filterClose = document.getElementById('filter-modal-close');
   const filterApply = document.getElementById('filter-modal-apply');
+  const viewToggleButtons = document.querySelectorAll('.view-toggle-button');
+  let currentView = 'standard';
+
+  function setProductView(view) {
+    currentView = view === 'large' ? 'large' : 'standard';
+    productPromos.classList.toggle('is-view-large', currentView === 'large');
+    viewToggleButtons.forEach(btn => {
+      const isActive = btn.dataset.view === currentView;
+      btn.classList.toggle('is-active', isActive);
+      btn.setAttribute('aria-pressed', String(isActive));
+    });
+  }
+
+  viewToggleButtons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      if (btn.dataset.view === currentView) { return; }
+      setProductView(btn.dataset.view);
+      syncUrlQueryFromFilters();
+    });
+  });
   
   // Check if we're on a large screen
   function isLargeScreen() {
@@ -434,6 +454,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
     const sortBy = sortSelect ? sortSelect.value : 'featured';
     if (sortBy && sortBy !== 'featured') { params.set('sort', sortBy); }
+    if (currentView === 'large') { params.set('view', 'large'); }
 
     const query = params.toString();
     const nextUrl = query ? `${window.location.pathname}?${query}` : window.location.pathname;
@@ -866,6 +887,11 @@ document.addEventListener('DOMContentLoaded', function() {
     const sortParam = params.get('sort');
     if (sortParam && sortSelect && Array.from(sortSelect.options).some(o => o.value === sortParam)) {
       sortSelect.value = sortParam;
+    }
+
+    const viewParam = params.get('view');
+    if (viewParam === 'large') {
+      setProductView('large');
     }
   }
 

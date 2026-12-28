@@ -54,10 +54,10 @@
   font-family: var(--font-heading);
   font-size: var(--text-body-4);
   font-weight: var(--weight-bold);
-  line-height: 1.2;
-  padding: 0.3rem 0.9rem;
+  line-height: var(--leading-heading);
+  padding: var(--space-0-5) var(--space-1);
   border-radius: var(--radius-pill);
-  background: rgb(255 255 255 / 0.65);
+  background: var(--color-white-65);
 }
 
 .shop-by-tiles__arrow {
@@ -73,7 +73,7 @@
 .shop-by-tiles__body {
   display: flex;
   flex-direction: column;
-  gap: 0.4rem;
+  gap: var(--space-0-5);
 }
 
 .shop-by-tiles__title {

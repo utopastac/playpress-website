@@ -1,6 +1,42 @@
 /* ─── New Year Mode ───────────────────────────────────────────────── */
 
 :root {
+  --ny-indigo-deep: #161b4f;
+  --ny-indigo-mid: #1d2671;
+  --ny-indigo-bar-top: #181c52;
+  --ny-indigo-bar-bottom: #231d59;
+  --ny-plum: #2a1e5c;
+  --ny-gold: var(--color-yolk-1000);
+  --ny-gold-light: #fde68a;
+  --ny-gold-22: rgb(250 182 56 / 0.22);
+  --ny-gold-55: rgb(250 182 56 / 0.55);
+  --ny-z-emblem: 4;
+  --ny-z-header: 10;
+  --ny-header-bg: linear-gradient(
+    110deg,
+    var(--ny-indigo-deep) 0%,
+    var(--ny-indigo-mid) 55%,
+    var(--ny-plum) 100%
+  );
+  --ny-bar-bg: linear-gradient(
+    180deg,
+    var(--ny-indigo-bar-top) 0%,
+    var(--ny-indigo-bar-bottom) 100%
+  );
+  --ny-footer-bg: linear-gradient(
+    155deg,
+    var(--ny-indigo-deep) 0%,
+    var(--ny-indigo-mid) 60%,
+    var(--ny-plum) 100%
+  );
+  --ny-gold-rule: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--ny-gold) 25%,
+    var(--ny-gold-light) 50%,
+    var(--ny-gold) 75%,
+    transparent 100%
+  );
   --ny-confetti-tile: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Crect x='18' y='16' width='7' height='3.5' rx='1.5' transform='rotate(28 18 16)' fill='%23fab638' fill-opacity='0.9'/%3E%3Ccircle cx='66' cy='24' r='2.2' fill='%23ffffff' fill-opacity='0.8'/%3E%3Cpath d='M118 14L120 20L126 22L120 24L118 30L116 24L110 22L116 20Z' fill='%23fab638' fill-opacity='0.85'/%3E%3Crect x='140' y='52' width='6' height='3' rx='1.5' transform='rotate(-35 140 52)' fill='%2393c5fd' fill-opacity='0.85'/%3E%3Crect x='42' y='68' width='7' height='3.5' rx='1.5' transform='rotate(-22 42 68)' fill='%23f472b6' fill-opacity='0.8'/%3E%3Ccircle cx='92' cy='78' r='2.5' fill='%23fab638' fill-opacity='0.75'/%3E%3Crect x='16' y='118' width='6.5' height='3.2' rx='1.5' transform='rotate(45 16 118)' fill='%2334d399' fill-opacity='0.8'/%3E%3Cpath d='M78 122L79.6 126.5L84 128L79.6 129.5L78 134L76.4 129.5L72 128L76.4 126.5Z' fill='%23ffffff' fill-opacity='0.75'/%3E%3Crect x='128' y='114' width='7' height='3.5' rx='1.5' transform='rotate(18 128 114)' fill='%23fab638' fill-opacity='0.85'/%3E%3C/svg%3E");
   --ny-sparkle-tile: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Cpath d='M36 28L38.4 35.6L46 38L38.4 40.4L36 48L33.6 40.4L26 38L33.6 35.6Z' fill='%23fab638' fill-opacity='0.85'/%3E%3Ccircle cx='112' cy='46' r='2' fill='%23ffffff' fill-opacity='0.65'/%3E%3Crect x='172' y='30' width='8' height='3.5' rx='1.7' transform='rotate(-40 172 30)' fill='%23fde68a' fill-opacity='0.8'/%3E%3Ccircle cx='68' cy='108' r='2.4' fill='%2393c5fd' fill-opacity='0.7'/%3E%3Cpath d='M154 114L156 120L162 122L156 124L154 130L152 124L146 122L152 120Z' fill='%23ffffff' fill-opacity='0.8'/%3E%3Crect x='24' y='168' width='7' height='3.5' rx='1.5' transform='rotate(32 24 168)' fill='%23fab638' fill-opacity='0.8'/%3E%3Ccircle cx='118' cy='182' r='2.2' fill='%23f472b6' fill-opacity='0.75'/%3E%3Cpath d='M188 176L190 182L196 184L190 186L188 192L186 186L180 184L186 182Z' fill='%23fab638' fill-opacity='0.8'/%3E%3C/svg%3E");
   --ny-sparkle-fine: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 140 140'%3E%3Ccircle cx='18' cy='22' r='1.2' fill='%23fab638' fill-opacity='0.3'/%3E%3Cpath d='M92 16L93.2 19.8L97 21L93.2 22.2L92 26L90.8 22.2L87 21L90.8 19.8Z' fill='%23ffffff' fill-opacity='0.24'/%3E%3Ccircle cx='54' cy='78' r='1.2' fill='%23fde68a' fill-opacity='0.28'/%3E%3Ccircle cx='116' cy='96' r='1.1' fill='%23ffffff' fill-opacity='0.22'/%3E%3C/svg%3E");
@@ -43,7 +79,7 @@
   inset: 0;
   overflow: hidden;
   pointer-events: none;
-  z-index: 1;
+  z-index: var(--z-base);
   opacity: 0.45;
 
   &::before,
@@ -72,20 +108,20 @@
 /* ─── Header ──────────────────────────────────────────────────────── */
 
 header[is="header"].new-year {
-  background-image: linear-gradient(110deg, #161b4f 0%, #1d2671 55%, #2a1e5c 100%);
+  background-image: var(--ny-header-bg);
 
   &:not(.is-shop-open) {
-    z-index: 10;
+    z-index: var(--ny-z-header);
   }
 
   & > nav,
   & > .header-actions {
     position: relative;
-    z-index: 2;
+    z-index: var(--z-raised);
   }
 
   & > .new-year-confetti {
-    z-index: 1;
+    z-index: var(--z-base);
   }
 
   &::after {
@@ -96,8 +132,8 @@ header[is="header"].new-year {
     bottom: 0;
     height: 2px;
     pointer-events: none;
-    z-index: 1;
-    background: linear-gradient(90deg, transparent 0%, #fab638 25%, #fde68a 50%, #fab638 75%, transparent 100%);
+    z-index: var(--z-base);
+    background: var(--ny-gold-rule);
     opacity: 0.7;
   }
 }
@@ -106,10 +142,10 @@ header[is="header"].new-year {
 
 a[is="delivery-bar"].new-year {
   position: relative;
-  z-index: 2;
+  z-index: var(--z-raised);
   background:
     var(--ny-sparkle-fine) 0 0 / 140px 140px repeat,
-    linear-gradient(180deg, #181c52 0%, #231d59 100%);
+    var(--ny-bar-bg);
   color: var(--color-white);
 
   & li,
@@ -141,7 +177,7 @@ a[is="delivery-bar"].new-year {
 
 body.new-year-mode .cart-drawer__postage-bar,
 body.new-year-mode div[is="cart"] .cart-postage .cart-postage__bar {
-  background: rgb(250 182 56 / 0.22);
+  background: var(--ny-gold-22);
 }
 
 body.new-year-mode .cart-drawer__postage-fill,
@@ -149,10 +185,10 @@ body.new-year-mode .cart-drawer__postage.is-met .cart-drawer__postage-fill,
 body.new-year-mode div[is="cart"] .cart-postage .cart-postage__bar-fill {
   background: repeating-linear-gradient(
     -45deg,
-    #1d2671 0,
-    #1d2671 8px,
-    #fab638 8px,
-    #fab638 14px
+    var(--ny-indigo-mid) 0,
+    var(--ny-indigo-mid) 8px,
+    var(--ny-gold) 8px,
+    var(--ny-gold) 14px
   );
 }
 
@@ -165,7 +201,7 @@ body.new-year-mode :is(
   #checkout-button
 ) {
   box-shadow:
-    inset 0 1px 0 rgb(250 182 56 / 0.55),
+    inset 0 1px 0 var(--ny-gold-55),
     var(--btn-shadow);
 }
 
@@ -173,34 +209,34 @@ body.new-year-mode :is(
 
 body.new-year-mode footer[is="footer"] {
   position: relative;
-  background-image: linear-gradient(155deg, #161b4f 0%, #1d2671 60%, #2a1e5c 100%);
+  background-image: var(--ny-footer-bg);
 
   & > div > :not([is="playpress-pete"]) {
     position: relative;
-    z-index: 2;
+    z-index: var(--z-raised);
   }
 
   & div[is="playpress-pete"] {
-    z-index: 3;
+    z-index: var(--z-above);
   }
 
   & > .new-year-confetti {
-    z-index: 1;
+    z-index: var(--z-base);
   }
 
   & .new-year-emblem-hit {
     position: absolute;
     right: clamp(2rem, 8vw, 10rem);
-    bottom: 2.4rem;
+    bottom: var(--space-3);
     width: 7.2rem;
     height: 7.2rem;
     padding: 0;
     border: none;
     background: var(--ny-emblem) center / contain no-repeat;
     cursor: pointer;
-    z-index: 4;
+    z-index: var(--ny-z-emblem);
     box-shadow: none;
-    transition: transform 0.2s var(--ease-bounce);
+    transition: transform var(--duration-base) var(--ease-bounce);
 
     &:hover {
       transform: scale(1.12) rotate(-6deg);
@@ -213,8 +249,8 @@ body.new-year-mode footer[is="footer"] {
     @media (width < 770px) {
       width: 5.4rem;
       height: 5.4rem;
-      right: 1.6rem;
-      bottom: 1.6rem;
+      right: var(--space-2);
+      bottom: var(--space-2);
     }
   }
 }

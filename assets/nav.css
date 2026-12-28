@@ -21,13 +21,13 @@ nav[is="menu"] {
         position: absolute;
         top: 6.4rem;
         background: var(--color-white);
-        padding: 2rem 2.4rem;
+        padding: var(--space-2-5) var(--space-3);
         border-radius: var(--radius-s);
         box-shadow: var(--shadow-dropdown);
 
         & li {
           width: 24rem;
-          padding: 0.4rem 0;
+          padding: var(--space-0-5) 0;
           font-size: var(--text-body-3);
           line-height: var(--leading-snug);
           color: var(--color-blue-1200);
@@ -120,14 +120,14 @@ nav[is="menu"] {
             background: var(--color-blue-1000);
             color: var(--color-white);
             text-decoration: none;
-            transition: transform 0.16s var(--ease-standard), box-shadow 0.16s var(--ease-standard);
+            transition: transform var(--duration-fast) var(--ease-standard), box-shadow var(--duration-fast) var(--ease-standard);
 
             &.dropdown__promo--red {
-              background: #a81e37;
+              background: var(--color-festive-red-dark);
             }
 
             &.dropdown__promo--green {
-              background: #1d5e4d;
+              background: var(--color-festive-green);
             }
 
             &.has-image {
@@ -196,7 +196,7 @@ nav[is="menu"] {
             display: flex;
             flex-direction: column;
             align-items: flex-start;
-            gap: 0.25rem;
+            gap: var(--space-0-25);
           }
 
           & .dropdown__promo-title {
@@ -210,7 +210,7 @@ nav[is="menu"] {
           & .dropdown__promo-subtitle {
             font-size: var(--text-body-4);
             line-height: var(--leading-snug);
-            color: rgb(255 255 255 / 0.8);
+            color: var(--color-white-80);
           }
 
           & .dropdown__promo-arrow {
@@ -219,7 +219,7 @@ nav[is="menu"] {
             font-weight: var(--weight-bold);
             line-height: 1;
             color: var(--color-yolk-1000);
-            transition: transform 0.16s var(--ease-standard);
+            transition: transform var(--duration-fast) var(--ease-standard);
           }
 
           & .dropdown__tile-group {
@@ -243,7 +243,7 @@ nav[is="menu"] {
             background: var(--color-blue-50);
             color: var(--color-blue-1000);
             text-decoration: none;
-            transition: background-color 0.16s var(--ease-standard), transform 0.16s var(--ease-standard);
+            transition: background-color var(--duration-fast) var(--ease-standard), transform var(--duration-fast) var(--ease-standard);
 
             &:hover {
               background: var(--color-blue-100);
@@ -294,12 +294,12 @@ nav[is="menu"] {
             display: flex;
             align-items: center;
             gap: var(--space-1-5);
-            padding: 0.4rem;
-            margin: -0.4rem;
+            padding: var(--space-0-5);
+            margin: calc(-1 * var(--space-0-5));
             border-radius: var(--radius-xs);
             text-decoration: none;
             color: var(--color-text);
-            transition: background-color 0.15s var(--ease-standard);
+            transition: background-color var(--duration-fast) var(--ease-standard);
 
             &:hover {
               background: var(--color-blue-50);
@@ -314,7 +314,7 @@ nav[is="menu"] {
               width: 6.4rem;
               height: 4.8rem;
               object-fit: cover;
-              border-radius: 0.5rem;
+              border-radius: var(--radius-2xs);
               background: var(--color-blue-50);
               flex-shrink: 0;
               display: block;
@@ -324,7 +324,7 @@ nav[is="menu"] {
           & .dropdown__product-info {
             display: flex;
             flex-direction: column;
-            gap: 0.2rem;
+            gap: var(--space-0-25);
             min-width: 0;
           }
 
@@ -375,7 +375,7 @@ nav[is="menu"] {
             opacity: 0;
             visibility: hidden;
             pointer-events: none;
-            transition: opacity 0.2s var(--ease-standard), visibility 0.2s var(--ease-standard);
+            transition: opacity var(--duration-base) var(--ease-standard), visibility var(--duration-base) var(--ease-standard);
 
             &::before {
               display: none;
@@ -395,12 +395,12 @@ nav[is="menu"] {
               display: block;
               position: absolute;
               inset: 0;
-              background: rgb(11 26 70 / 0.5);
+              background: var(--color-scrim-navy);
             }
 
             & .dropdown__panel {
               position: relative;
-              z-index: 1;
+              z-index: var(--z-base);
               display: flex;
               flex-direction: column;
               width: 100%;
@@ -410,7 +410,7 @@ nav[is="menu"] {
               overflow: hidden;
               box-shadow: var(--shadow-dropdown);
               transform: translateY(2rem);
-              transition: transform 0.24s var(--ease-standard);
+              transition: transform var(--duration-normal) var(--ease-standard);
             }
 
             & .dropdown__mobile-header {
@@ -435,7 +435,7 @@ nav[is="menu"] {
               height: 3.6rem;
               padding: 0;
               border: none;
-              border-radius: 50%;
+              border-radius: var(--radius-round);
               background: var(--color-blue-50);
               display: flex;
               align-items: center;
@@ -502,7 +502,7 @@ nav[is="menu"] {
             & .dropdown__product {
               flex-direction: column;
               align-items: flex-start;
-              gap: 0.6rem;
+              gap: var(--space-0-75);
               margin: 0;
               padding: 0;
 
@@ -524,7 +524,7 @@ nav[is="menu"] {
 
               & li {
                 width: auto;
-                padding: 0.5rem 0;
+                padding: var(--space-0-5) 0;
                 opacity: 0.9;
               }
 
@@ -542,7 +542,7 @@ nav[is="menu"] {
         color: var(--color-white);
         display: inline-flex;
         align-items: center;
-        gap: 0.5rem;
+        gap: var(--space-0-5);
         padding: var(--space-1) var(--space-2);
         text-decoration: none;
         font-size: var(--text-body-2);
@@ -560,7 +560,7 @@ nav[is="menu"] {
           border-right: 2px solid currentColor;
           border-bottom: 2px solid currentColor;
           transform: translateY(-0.15rem) rotate(45deg);
-          transition: transform 0.2s var(--ease-standard);
+          transition: transform var(--duration-base) var(--ease-standard);
 
           @media (width >= 770px) {
             display: none;

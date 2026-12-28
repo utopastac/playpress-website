@@ -16,7 +16,7 @@ div[is="universal-features-mini"] {
     & img {
       width: 100%;
       max-width: 10rem;
-      margin: 0 auto 0.6rem;
+      margin: 0 auto var(--space-0-75);
       cursor: default;
     }
 

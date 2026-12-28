@@ -36,13 +36,13 @@ div[is="contact"] {
     & .contact-form {
       padding: var(--space-5);
       background: var(--color-blue-100);
-      border-radius: 1.2rem;
+      border-radius: var(--radius-card);
     }
 
     & .studio img {
       width: 100%;
       margin-bottom: var(--space-2);
-      border-radius: 1.2rem;
+      border-radius: var(--radius-card);
     }
 
     & .intro {

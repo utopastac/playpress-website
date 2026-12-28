@@ -67,11 +67,11 @@
   position: absolute;
   inset: auto 0 0 0;
   padding: var(--space-2);
-  background: linear-gradient(to top, rgb(10 18 42 / 0.72) 0%, rgb(10 18 42 / 0) 100%);
+  background: linear-gradient(to top, var(--color-ink-72) 0%, var(--color-ink-0) 100%);
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 0.6rem;
+  gap: var(--space-0-75);
   pointer-events: none;
 }
 
@@ -86,14 +86,14 @@
 .in-action-bento__product-pill {
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
-  padding: 0.4rem 1rem;
+  gap: var(--space-0-5);
+  padding: var(--space-0-5) var(--space-1-25);
   border-radius: var(--radius-pill);
   background: var(--color-white);
   color: var(--color-blue-1000);
   font-family: var(--font-heading);
   font-size: var(--text-body-4);
   font-weight: var(--weight-bold);
-  line-height: 1.2;
-  box-shadow: 0 2px 8px rgb(0 0 0 / 0.15);
+  line-height: var(--leading-heading);
+  box-shadow: var(--shadow-floating-dark);
 }

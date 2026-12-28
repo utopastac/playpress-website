@@ -37,7 +37,7 @@ div[is="search-page"] {
     color: var(--color-blue-1000);
     text-decoration: none;
     background: var(--color-blue-100);
-    transition: background-color 0.2s;
+    transition: background-color var(--duration-base);
 
     &:hover {
       background: var(--color-blue-200);

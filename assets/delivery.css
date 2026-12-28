@@ -86,7 +86,7 @@ div[is="delivery"] {
 
       & td {
         padding: var(--space-1) 0;
-        border-color: rgb(10 18 42 / 0.1);
+        border-color: var(--color-ink-10);
 
         &:last-child {
           text-align: end;

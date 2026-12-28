@@ -93,10 +93,40 @@ for (const rel of [...listFiles('templates', '.liquid'), ...listFiles('templates
   }
 }
 
+// 6. Verify all var(--*) references in assets/*.css resolve to a defined CSS custom property
+const definedCssVars = new Set();
+const cssAssetFiles = listFiles('assets', '.css');
+
+for (const rel of cssAssetFiles) {
+  const content = fs.readFileSync(path.join(root, rel), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
+  for (const m of content.matchAll(/(--[a-zA-Z0-9-]+)\s*:/g)) {
+    definedCssVars.add(m[1]);
+  }
+}
+
+for (const dir of ['layout', 'sections', 'snippets', 'templates']) {
+  for (const rel of listFiles(dir, '.liquid')) {
+    const content = fs.readFileSync(path.join(root, rel), 'utf8');
+    for (const m of content.matchAll(/(--[a-zA-Z0-9-]+)\s*:/g)) {
+      definedCssVars.add(m[1]);
+    }
+  }
+}
+
+for (const rel of cssAssetFiles) {
+  const content = fs.readFileSync(path.join(root, rel), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
+  for (const m of content.matchAll(/var\(\s*(--[a-zA-Z0-9-]+)/g)) {
+    const token = m[1];
+    if (!definedCssVars.has(token)) {
+      errors.push(`Undefined CSS token "${token}" referenced in ${rel}`);
+    }
+  }
+}
+
 if (errors.length > 0) {
   console.error(`Theme validation failed with ${errors.length} error(s):\n`);
   for (const e of errors) console.error(`  ✗ ${e}`);
   process.exit(1);
 }
 
-console.log('✓ Theme validation passed (JSON, schemas, asset_url references, loop guardrails, templates)');
+console.log('✓ Theme validation passed (JSON, schemas, asset_url references, loop guardrails, templates, CSS tokens)');

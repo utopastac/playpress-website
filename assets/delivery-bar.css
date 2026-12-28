@@ -6,7 +6,7 @@ a[is="delivery-bar"] {
   background: var(--color-white);
 
   & div[is="delivery_warning"] {
-    background: rgb(201 35 88 / 0.15);
+    background: var(--color-magenta-1000-15);
     font-size: var(--text-body-2);
     line-height: var(--leading-body);
     border-radius: var(--radius-xs);
@@ -39,13 +39,13 @@ a[is="delivery-bar"] {
     }
 
     & li {
-      font-size: 1.5rem;
+      font-size: var(--text-overline);
       font-weight: var(--weight-bold);
       line-height: var(--leading-snug);
       color: var(--color-blue-1000);
 
       @media (width >= 770px) {
-        font-size: 1.8rem;
+        font-size: var(--text-body-3);
       }
     }
   }

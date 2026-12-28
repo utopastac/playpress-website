@@ -40,7 +40,7 @@
   inset: 0;
   overflow: hidden;
   pointer-events: none;
-  z-index: 1;
+  z-index: var(--z-base);
   border-radius: inherit;
 
   &::before,
@@ -59,7 +59,7 @@ section[is="big-banner"] .banner-content {
   & > img,
   & > div[is="hero-content"] {
     position: relative;
-    z-index: 2;
+    z-index: var(--z-raised);
   }
 }
 
@@ -69,7 +69,7 @@ div[is="split-hero-content"] {
 
   & > :not(.banner-effect) {
     position: relative;
-    z-index: 2;
+    z-index: var(--z-raised);
   }
 }
 
@@ -226,13 +226,13 @@ div[is="split-hero-content"] {
       conic-gradient(
         from 118deg at 12% -8%,
         transparent 0deg,
-        rgb(255 247 214 / 0.24) 10deg,
+        var(--color-sunbeam-a) 10deg,
         transparent 22deg,
-        rgb(255 255 255 / 0.16) 32deg,
+        var(--color-white-16) 32deg,
         transparent 44deg,
-        rgb(255 243 196 / 0.2) 56deg,
+        var(--color-sunbeam-b) 56deg,
         transparent 70deg,
-        rgb(255 255 255 / 0.14) 82deg,
+        var(--color-white-14) 82deg,
         transparent 96deg
       );
     animation: banner-glow-pulse 9s ease-in-out infinite;
@@ -240,7 +240,7 @@ div[is="split-hero-content"] {
 
   &::after {
     inset: 0;
-    background: radial-gradient(circle at 12% 0%, rgb(255 247 214 / 0.32) 0%, transparent 58%);
+    background: radial-gradient(circle at 12% 0%, var(--color-sunbeam-glow) 0%, transparent 58%);
   }
 }
 

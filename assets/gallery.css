@@ -48,7 +48,7 @@ div[is="gallery"] {
   visibility: hidden;
   opacity: 0;
   pointer-events: none;
-  transition: opacity 0.2s ease, visibility 0.2s;
+  transition: opacity var(--duration-base) var(--ease-standard), visibility var(--duration-base);
 
   &.is-visible {
     visibility: visible;
