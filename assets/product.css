@@ -568,6 +568,27 @@ div[is="product"] {
       grid-template-columns: 1.8fr 1fr;
     }
   }
+
+  &.is-full-width > div {
+    max-width: none;
+    width: 100vw;
+    margin-inline: calc(50% - 50vw);
+    padding-inline: var(--space-2);
+
+    @media (width >= 770px) {
+      padding-inline: var(--space-5);
+    }
+
+    @media (width >= 1080px) {
+      & section {
+        grid-template-columns: minmax(0, 1fr) 44rem;
+      }
+    }
+  }
+}
+
+body:has(div[is="product"].is-full-width) {
+  overflow-x: clip;
 }
 
 .sticky-atc {

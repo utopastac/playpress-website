@@ -36,9 +36,34 @@ function updateDispatchCountdown() {
   }
 }
 
+function initThumbnailGallery(root = document) {
+  const thumbGallery = root.querySelector('div[is="gallery"][data-layout="thumbnails"]');
+  if (!thumbGallery) { return; }
+  const stageImages = thumbGallery.querySelectorAll('.gallery-stage .page-image');
+  const thumbButtons = thumbGallery.querySelectorAll('.gallery-thumb');
+  thumbButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const idx = btn.getAttribute('data-thumb-index');
+      stageImages.forEach((img) => {
+        img.classList.toggle('is-active', img.getAttribute('data-index') === idx);
+      });
+      thumbButtons.forEach((other) => {
+        const active = other === btn;
+        other.classList.toggle('is-active', active);
+        other.setAttribute('aria-selected', String(active));
+      });
+    });
+  });
+}
+
 document.addEventListener('DOMContentLoaded', () => {
   updateDispatchCountdown();
   setInterval(updateDispatchCountdown, 60000);
+  initThumbnailGallery();
+});
+
+document.addEventListener('shopify:section:load', (e) => {
+  initThumbnailGallery(e.target);
 });
 
 window.addEventListener("load", function(){

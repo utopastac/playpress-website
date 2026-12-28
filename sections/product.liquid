@@ -3,8 +3,14 @@
 {{ 'product.css' | asset_url | stylesheet_tag }}
 {{ 'gallery.css' | asset_url | stylesheet_tag }}
 
+{%- liquid
+  assign gallery_layout = section.settings.gallery_layout | default: 'hero_grid'
+  assign full_width = section.settings.full_width | default: false
+-%}
+
 <div
   is="product"
+  {% if full_width %}class="is-full-width"{% endif %}
   data-recent-product='{
     "id": {{ product.id }},
     "variantId": {{ product.variants.first.id | default: 0 }},
@@ -21,10 +27,10 @@
   
   <div class="product-item" data-id="{{ product.variants.first.id }}" data-main-product="true">
     <section>
-      <div is="gallery">
-        <div>
+      <div is="gallery" data-layout="{{ gallery_layout }}">
+        <div class="gallery-stage">
           <img
-            class="page-image"
+            class="page-image is-active"
             data-index="1"
             srcset="
               {{ product.featured_image | image_url: width: 320 }} 320w,
@@ -58,6 +64,28 @@
             />
           {% endfor %}
         </div>
+        {%- if gallery_layout == 'thumbnails' and product.media.size > 1 -%}
+          <div class="gallery-thumbs" role="tablist" aria-label="Product images">
+            {%- for media in product.media -%}
+              <button
+                type="button"
+                class="gallery-thumb{% if forloop.first %} is-active{% endif %}"
+                data-thumb-index="{{ forloop.index }}"
+                role="tab"
+                aria-label="View image {{ forloop.index }}"
+                aria-selected="{% if forloop.first %}true{% else %}false{% endif %}"
+              >
+                <img
+                  src="{{ media | image_url: width: 240 }}"
+                  alt="{{ media.alt | default: product.title | escape }}"
+                  loading="lazy"
+                  width="120"
+                  height="90"
+                />
+              </button>
+            {%- endfor -%}
+          </div>
+        {%- endif -%}
       </div><!--End gallery> -->
 
       <div is="product-content">
@@ -309,3 +337,39 @@
 
   </div>
 </div>
+
+{% schema %}
+{
+  "name": "Product",
+  "settings": [
+    {
+      "type": "select",
+      "id": "gallery_layout",
+      "label": "Desktop image layout",
+      "default": "hero_grid",
+      "options": [
+        {
+          "value": "hero_grid",
+          "label": "Hero + 2-up grid"
+        },
+        {
+          "value": "thumbnails",
+          "label": "Main image + thumbnails"
+        },
+        {
+          "value": "equal_grid",
+          "label": "Equal 2-column grid"
+        }
+      ],
+      "info": "Controls how product photos are arranged on desktop. Mobile always uses the horizontal swipe gallery."
+    },
+    {
+      "type": "checkbox",
+      "id": "full_width",
+      "label": "Full width layout",
+      "default": false,
+      "info": "Expands the gallery to the full viewport width on desktop while keeping the buy box at a comfortable width."
+    }
+  ]
+}
+{% endschema %}
