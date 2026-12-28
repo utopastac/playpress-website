@@ -1,7 +1,9 @@
 #shopify-section-header {
+  position: relative;
+  z-index: var(--z-main-menu);
+
   &:has(.header-search-palette.is-open),
   &:has(> header.is-shop-open) {
-    position: relative;
     z-index: var(--z-modal);
   }
 }
