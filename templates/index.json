@@ -25,8 +25,8 @@
       "type": "hero",
       "name": "Hero",
       "settings": {
-        "heading": "Curated collections and stocking fillers",
-        "subtitle": "Christmas 2026",
+        "heading": "Curated collections for the new year",
+        "subtitle": "Happy new year!",
         "text": "",
         "link_text": "Shop",
         "link_url": "shopify://pages/christmas",
@@ -36,8 +36,8 @@
         "text_color": "#ffffff",
         "is_large": true,
         "is_dark": true,
-        "background_image": "shopify://shop_images/christmas-bokeh-green_1.jpg",
-        "overlay_effect": "snow"
+        "background_image": "shopify://shop_images/christmas-bokeh-gold_2.jpg",
+        "overlay_effect": "sparkles"
       }
     },
     "gap_FLLJh9": {
@@ -195,6 +195,7 @@
         "grid": 4,
         "rows": 5,
         "dynamic_grid": false,
+        "full_width": false,
         "show_signpost_link": true,
         "show_sorting_options": false,
         "show_filtering_options": false,
