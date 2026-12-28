@@ -16,8 +16,8 @@
         "title": "",
         "text": "",
         "text_color": "#ffffff",
-        "bg_color_1": "#014e32",
-        "bg_color_2": "#014e32",
+        "bg_color_1": "#371DA0",
+        "bg_color_2": "#573AB7",
         "collection": "new-sets",
         "size": "small"
       }
@@ -58,7 +58,7 @@
       "settings": {
         "preset": "gruffalo_minis",
         "heading": "",
-        "text": "",
+        "text": "Collect all 4 Gruffalo mini sets",
         "subtext": "",
         "link_text": "",
         "link_url": "",
