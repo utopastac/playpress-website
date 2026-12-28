@@ -62,10 +62,11 @@
         "subtext": "",
         "link_text": "",
         "link_url": "",
+        "background_image": "shopify://shop_images/new-year-4.jpg",
         "bg_color": "",
         "text_color": "",
         "layout": "preset",
-        "overlay_effect": "snow"
+        "overlay_effect": "sparkles"
       }
     },
     "gap_ebE9AK": {
