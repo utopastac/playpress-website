@@ -1,0 +1,204 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "intro": {
+      "type": "intro",
+      "settings": {
+        "heading": "A Playpress Christmas",
+        "text": "Explore our curated collection of festive treasures and discover the perfect gifts that will make spirits bright!",
+        "link_text": "",
+        "link_url": "",
+        "show_delivery_info": false
+      }
+    },
+    "big_banner_PTdMXF": {
+      "type": "big-banner",
+      "name": "Big Banner",
+      "settings": {
+        "heading": "Only £6 each!",
+        "text": "Collect all of our perfect stocking filler Gruffalo mini sets",
+        "subtext": "",
+        "link_text": "Buy now",
+        "link_url": "shopify://collections/gruffalo-playsets",
+        "image": "shopify://shop_images/gruffalo_minis.png",
+        "background_image": "shopify://shop_images/christmas-bokeh-teal_2.jpg",
+        "bg_color": "#2d8872",
+        "text_color": "#ffffff",
+        "layout": "right"
+      }
+    },
+    "gap_zPk7iy": {
+      "type": "gap",
+      "name": "Gap",
+      "settings": {
+        "size": 2
+      }
+    },
+    "product_promos_pDQmcN": {
+      "type": "product-promos",
+      "name": "Product promos",
+      "settings": {
+        "title": "",
+        "text": "",
+        "collection": "gruffalo-playsets",
+        "grid": 4,
+        "rows": 1,
+        "dynamic_grid": false,
+        "show_signpost_link": false,
+        "show_sorting_options": false,
+        "show_filtering_options": false,
+        "excluded_collections": "",
+        "link_text": "View all",
+        "link_url": ""
+      }
+    },
+    "gap_Lq7DzT": {
+      "type": "gap",
+      "name": "Gap",
+      "settings": {
+        "size": 2
+      }
+    },
+    "22a59a63-5a74-47a0-8f03-eec5e802c120": {
+      "type": "product-promo-large",
+      "blocks": {
+        "template--16135600701632__22a59a63-5a74-47a0-8f03-eec5e802c120-gallery_image-1": {
+          "type": "gallery_image",
+          "settings": {}
+        },
+        "template--16135600701632__22a59a63-5a74-47a0-8f03-eec5e802c120-gallery_image-2": {
+          "type": "gallery_image",
+          "settings": {}
+        },
+        "template--16135600701632__22a59a63-5a74-47a0-8f03-eec5e802c120-gallery_image-3": {
+          "type": "gallery_image",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "template--16135600701632__22a59a63-5a74-47a0-8f03-eec5e802c120-gallery_image-1",
+        "template--16135600701632__22a59a63-5a74-47a0-8f03-eec5e802c120-gallery_image-2",
+        "template--16135600701632__22a59a63-5a74-47a0-8f03-eec5e802c120-gallery_image-3"
+      ],
+      "settings": {
+        "title": "Add a title",
+        "text": "Hop on board and get ready for an adventure! Join the witch and cat, along with all of the animals they meet on their journey but just remember to watch out for the dragon!",
+        "product": "room-on-the-broom-pop-out-playset",
+        "layout": "right",
+        "style": "festive",
+        "bg_color": "#1d5e4d",
+        "text_color": "#ffffff"
+      }
+    },
+    "gap_pGGmAe": {
+      "type": "gap",
+      "name": "Gap",
+      "settings": {
+        "size": 2
+      }
+    },
+    "product_carousel_UKHFAh": {
+      "type": "product-carousel",
+      "name": "Product carousel",
+      "settings": {
+        "title": "Great gifts £10 and under",
+        "text": "",
+        "text_color": "#ffffff",
+        "bg_color_1": "#b7993a",
+        "bg_color_2": "#a0801d",
+        "collection": "under-10",
+        "size": "default"
+      }
+    },
+    "gap_3LVjbE": {
+      "type": "gap",
+      "name": "Gap",
+      "settings": {
+        "size": 2
+      }
+    },
+    "product_promo_large_RgWaTQ": {
+      "type": "product-promo-large",
+      "blocks": {
+        "gallery_image_QLVjKY": {
+          "type": "gallery_image",
+          "settings": {}
+        },
+        "gallery_image_ahCcN9": {
+          "type": "gallery_image",
+          "settings": {}
+        },
+        "gallery_image_ncyzhw": {
+          "type": "gallery_image",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "gallery_image_QLVjKY",
+        "gallery_image_ahCcN9",
+        "gallery_image_ncyzhw"
+      ],
+      "name": "Product promo large",
+      "settings": {
+        "title": "Add a title",
+        "text": "Build the legends castle, highly commended by Gift of the Year 2026!",
+        "product": "legends-castle",
+        "layout": "left",
+        "style": "festive",
+        "background_image": "shopify://shop_images/christmas-bokeh-blue_1.jpg",
+        "bg_color": "#1d5e4d",
+        "text_color": "#ffffff"
+      }
+    },
+    "a355abff-5c8f-43b0-ad9b-3a81fb94f3a3": {
+      "type": "gap",
+      "settings": {
+        "size": 2
+      }
+    },
+    "split_hero_mCtDde": {
+      "type": "split-hero",
+      "name": "Split Hero",
+      "settings": {
+        "heading_a": "Playsets featuring your favourite characters from beloved stories",
+        "subtitle_a": "Collaborations",
+        "link_text_a": "Shop",
+        "link_url_a": "shopify://collections/collaborations",
+        "image_a": "shopify://shop_images/hungry.jpg",
+        "background_image_a": "shopify://shop_images/christmas-bokeh-crimson_1.jpg",
+        "bg_color_a": "#ebedfa",
+        "text_color_a": "#f5f8ff",
+        "heading_b": "Spread Christmas cheer with a donation with every set bought",
+        "subtitle_b": "Charity sets",
+        "link_text_b": "Shop",
+        "link_url_b": "shopify://collections/charity-sets",
+        "image_b": "shopify://shop_images/rnli_bc541e4a-22bd-43f1-a62b-e5fc2fbf5802.jpg",
+        "background_image_b": "shopify://shop_images/christmas-bokeh-green_1.jpg",
+        "bg_color_b": "#ebedfa",
+        "text_color_b": "#ffffff"
+      }
+    }
+  },
+  "order": [
+    "intro",
+    "big_banner_PTdMXF",
+    "gap_zPk7iy",
+    "product_promos_pDQmcN",
+    "gap_Lq7DzT",
+    "22a59a63-5a74-47a0-8f03-eec5e802c120",
+    "gap_pGGmAe",
+    "product_carousel_UKHFAh",
+    "gap_3LVjbE",
+    "product_promo_large_RgWaTQ",
+    "a355abff-5c8f-43b0-ad9b-3a81fb94f3a3",
+    "split_hero_mCtDde"
+  ]
+}
