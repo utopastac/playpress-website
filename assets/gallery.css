@@ -50,16 +50,31 @@ div[is="gallery"] {
         }
       }
 
-      & .gallery-thumbs {
-        display: flex;
-        flex-wrap: wrap;
-        gap: var(--space-1);
-        margin-top: var(--space-1-5);
+      &:has(.gallery-thumbs) {
+        display: grid;
+        grid-template-columns: 8.8rem minmax(0, 1fr);
+        gap: var(--space-1-5);
+        align-items: start;
+
+        & > .gallery-stage {
+          grid-column: 2;
+          grid-row: 1;
+        }
+
+        & .gallery-thumbs {
+          grid-column: 1;
+          grid-row: 1;
+          display: flex;
+          flex-direction: column;
+          gap: var(--space-1);
+          margin-top: 0;
+        }
       }
 
       & .gallery-thumb {
-        width: 8.8rem;
+        width: 100%;
         height: auto;
+        flex-shrink: 0;
         aspect-ratio: 4 / 3;
         padding: 0;
         border: 2px solid transparent;
