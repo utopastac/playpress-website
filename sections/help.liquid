@@ -1,0 +1,307 @@
+{{ 'help.css' | asset_url | stylesheet_tag }}
+
+<div is="help">
+  {%- if section.settings.show_guarantee -%}
+    <div class="help-guarantee">
+      <span class="help-guarantee__badge" aria-hidden="true">
+        <span class="icon check-mark"></span>
+      </span>
+      <div class="help-guarantee__copy">
+        {%- if section.settings.guarantee_heading != blank -%}
+          <h2>{{ section.settings.guarantee_heading | escape }}</h2>
+        {%- endif -%}
+        {%- if section.settings.guarantee_text != blank -%}
+          <p>{{ section.settings.guarantee_text | escape }}</p>
+        {%- endif -%}
+      </div>
+      {%- if section.settings.guarantee_link_label != blank and section.settings.guarantee_link_url != blank -%}
+        <a class="help-guarantee__link" href="{{ section.settings.guarantee_link_url }}">
+          {{ section.settings.guarantee_link_label | escape }}
+          <span class="icon arrow-right" aria-hidden="true"></span>
+        </a>
+      {%- endif -%}
+    </div>
+  {%- endif -%}
+
+  {%- assign topic_blocks = section.blocks | where: 'type', 'topic' -%}
+  {%- assign faq_blocks = section.blocks | where: 'type', 'faq_item' -%}
+
+  {%- if topic_blocks.size > 0 -%}
+    <nav class="help-topics" aria-label="Help topics">
+      {%- for block in topic_blocks -%}
+        {%- assign anchor_id = block.settings.topic_id | default: block.id | handleize -%}
+        <a class="help-topic-card" href="#help-{{ anchor_id }}" {{ block.shopify_attributes }}>
+          <span class="help-topic-card__icon" aria-hidden="true">
+            <span class="icon {{ block.settings.icon | default: 'document' }}"></span>
+          </span>
+          <h3>{{ block.settings.title | escape }}</h3>
+          {%- if block.settings.summary != blank -%}
+            <p>{{ block.settings.summary | escape }}</p>
+          {%- endif -%}
+        </a>
+      {%- endfor -%}
+    </nav>
+
+    <div class="help-groups">
+      {%- for block in topic_blocks -%}
+        {%- assign anchor_id = block.settings.topic_id | default: block.id | handleize -%}
+        {%- assign match_id = block.settings.topic_id | strip | downcase -%}
+        <section class="help-group" id="help-{{ anchor_id }}" aria-labelledby="help-heading-{{ anchor_id }}">
+          <div class="help-group__header">
+            <h2 id="help-heading-{{ anchor_id }}">{{ block.settings.title | escape }}</h2>
+            {%- if block.settings.description != blank -%}
+              <p>{{ block.settings.description | escape }}</p>
+            {%- endif -%}
+            {%- if block.settings.link_label != blank and block.settings.link_url != blank -%}
+              <a class="help-group__link" href="{{ block.settings.link_url }}">
+                {{ block.settings.link_label | escape }}
+                <span class="icon arrow-right" aria-hidden="true"></span>
+              </a>
+            {%- endif -%}
+          </div>
+
+          <div class="help-group__items">
+            {%- assign item_count = 0 -%}
+            {%- for faq in faq_blocks -%}
+              {%- assign faq_group = faq.settings.topic_id | strip | downcase -%}
+              {%- if faq_group == match_id -%}
+                {%- assign item_count = item_count | plus: 1 -%}
+                <details
+                  class="help-item"
+                  {% if faq.settings.open_by_default %}open{% endif %}
+                  {{ faq.shopify_attributes }}
+                >
+                  <summary>
+                    <span>{{ faq.settings.question | escape }}</span>
+                    <span class="icon chevron-down" aria-hidden="true"></span>
+                  </summary>
+                  <div class="help-item__answer">
+                    {{ faq.settings.answer }}
+                  </div>
+                </details>
+              {%- endif -%}
+            {%- endfor -%}
+            {%- if item_count == 0 and request.design_mode -%}
+              <p class="help-group__empty">Add a “Question & answer” block with topic ID “{{ block.settings.topic_id | escape }}”.</p>
+            {%- endif -%}
+          </div>
+        </section>
+      {%- endfor -%}
+    </div>
+  {%- endif -%}
+
+  {%- if section.settings.show_cta -%}
+    <div class="help-cta">
+      <div class="help-cta__copy">
+        {%- if section.settings.cta_heading != blank -%}
+          <h2 class="heading-s">{{ section.settings.cta_heading | escape }}</h2>
+        {%- endif -%}
+        {%- if section.settings.cta_text != blank -%}
+          <p>{{ section.settings.cta_text | escape }}</p>
+        {%- endif -%}
+        {%- if section.settings.cta_email != blank -%}
+          <p class="help-cta__email">
+            Or email us: <a class="text-to-copy" href="mailto:{{ section.settings.cta_email | escape }}">{{ section.settings.cta_email | escape }}</a><span class="copy-text">Copy</span>
+          </p>
+        {%- endif -%}
+      </div>
+      {%- if section.settings.cta_button_label != blank and section.settings.cta_button_url != blank -%}
+        <a is="button" href="{{ section.settings.cta_button_url }}">
+          {{ section.settings.cta_button_label | escape }}
+          <span class="icon arrow-right" aria-hidden="true"></span>
+        </a>
+      {%- endif -%}
+    </div>
+  {%- endif -%}
+</div>
+
+{% schema %}
+{
+  "name": "Help centre",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Returns guarantee banner"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_guarantee",
+      "label": "Show returns guarantee banner",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "guarantee_heading",
+      "label": "Heading",
+      "default": "No-quibble returns"
+    },
+    {
+      "type": "textarea",
+      "id": "guarantee_text",
+      "label": "Text",
+      "default": "Changed your mind? Return any unopened set to us for a full refund, for any reason."
+    },
+    {
+      "type": "text",
+      "id": "guarantee_link_label",
+      "label": "Link label",
+      "default": "How to return"
+    },
+    {
+      "type": "url",
+      "id": "guarantee_link_url",
+      "label": "Link URL"
+    },
+    {
+      "type": "header",
+      "content": "Bottom contact card"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_cta",
+      "label": "Show contact CTA",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "cta_heading",
+      "label": "Heading",
+      "default": "Still need a hand?"
+    },
+    {
+      "type": "textarea",
+      "id": "cta_text",
+      "label": "Text",
+      "default": "We're a small, friendly team in Sussex — drop us a note and we'll get back to you as quickly as we can."
+    },
+    {
+      "type": "text",
+      "id": "cta_email",
+      "label": "Email address",
+      "default": "team@playpresstoys.com"
+    },
+    {
+      "type": "text",
+      "id": "cta_button_label",
+      "label": "Button label",
+      "default": "Contact us"
+    },
+    {
+      "type": "url",
+      "id": "cta_button_url",
+      "label": "Button URL"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "topic",
+      "name": "Topic",
+      "settings": [
+        {
+          "type": "text",
+          "id": "topic_id",
+          "label": "Topic ID",
+          "info": "Short lowercase key (e.g. returns, delivery, issues). Match this on each Question & answer block.",
+          "default": "returns"
+        },
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon",
+          "options": [
+            { "value": "check", "label": "Check circle" },
+            { "value": "delivery", "label": "Delivery truck" },
+            { "value": "document", "label": "Document" },
+            { "value": "instructions", "label": "Instructions" },
+            { "value": "star", "label": "Star" }
+          ],
+          "default": "check"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Returns & refunds"
+        },
+        {
+          "type": "text",
+          "id": "summary",
+          "label": "Card summary",
+          "default": "Full refund on any unopened set."
+        },
+        {
+          "type": "textarea",
+          "id": "description",
+          "label": "Section description"
+        },
+        {
+          "type": "text",
+          "id": "link_label",
+          "label": "Optional link label"
+        },
+        {
+          "type": "url",
+          "id": "link_url",
+          "label": "Optional link URL"
+        }
+      ]
+    },
+    {
+      "type": "faq_item",
+      "name": "Question & answer",
+      "settings": [
+        {
+          "type": "text",
+          "id": "topic_id",
+          "label": "Topic ID",
+          "info": "Must match a Topic block's Topic ID.",
+          "default": "returns"
+        },
+        {
+          "type": "text",
+          "id": "question",
+          "label": "Question",
+          "default": "How do I return a set?"
+        },
+        {
+          "type": "richtext",
+          "id": "answer",
+          "label": "Answer",
+          "default": "<p>Email us with your order number and we will talk you through sending your unopened set back for a full refund.</p>"
+        },
+        {
+          "type": "checkbox",
+          "id": "open_by_default",
+          "label": "Open by default",
+          "default": false
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Help centre",
+      "blocks": [
+        {
+          "type": "topic",
+          "settings": {
+            "topic_id": "returns",
+            "icon": "check",
+            "title": "Returns & refunds",
+            "summary": "Full refund on any unopened set, for any reason."
+          }
+        },
+        {
+          "type": "faq_item",
+          "settings": {
+            "topic_id": "returns",
+            "question": "What is your returns policy?",
+            "answer": "<p>If a set is returned to us unopened, we will refund you in full for any reason.</p>",
+            "open_by_default": true
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -352,10 +352,15 @@ nav[is="menu"] {
             gap: var(--space-0-5);
             margin-top: var(--space-1-5);
             font-family: var(--font-body);
-            font-size: var(--text-body-4);
+            font-size: var(--text-body-3);
             font-weight: var(--weight-medium);
             color: var(--color-blue-1000);
             text-decoration: none;
+
+            & .icon {
+              width: var(--space-2);
+              height: var(--space-2);
+            }
 
             &:hover {
               text-decoration: underline;

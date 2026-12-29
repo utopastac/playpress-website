@@ -72,12 +72,24 @@
               "page": "",
               "link_url": "shopify://pages/delivery"
             }
+          },
+          "search_sugg_help": {
+            "type": "search_suggestion",
+            "settings": {
+              "title": "Help & returns",
+              "subtitle": "Full refunds, damaged sets & FAQs",
+              "product": "",
+              "collection": "",
+              "page": "",
+              "link_url": "shopify://pages/help"
+            }
           }
         },
         "block_order": [
           "search_sugg_shop",
           "search_sugg_new_sets",
-          "search_sugg_delivery"
+          "search_sugg_delivery",
+          "search_sugg_help"
         ],
         "settings": {
           "main_linklist": "main-menu",

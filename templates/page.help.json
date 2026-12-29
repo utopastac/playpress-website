@@ -1,0 +1,220 @@
+{
+  "sections": {
+    "intro": {
+      "type": "intro",
+      "settings": {
+        "heading": "Help & returns",
+        "text": "Quick answers on returns, delivery, missing pieces and orders.",
+        "link_text": "",
+        "link_url": "",
+        "show_delivery_info": false
+      }
+    },
+    "help_main": {
+      "type": "help",
+      "blocks": {
+        "topic_returns": {
+          "type": "topic",
+          "settings": {
+            "topic_id": "returns",
+            "icon": "check",
+            "title": "Returns & refunds",
+            "summary": "Full refund on any unopened set, for any reason.",
+            "description": "Our policy is simple: if a set comes back to us unopened, we'll refund you in full — no questions asked.",
+            "link_label": "",
+            "link_url": ""
+          }
+        },
+        "topic_delivery": {
+          "type": "topic",
+          "settings": {
+            "topic_id": "delivery",
+            "icon": "delivery",
+            "title": "Delivery & tracking",
+            "summary": "Free UK delivery over £10 with Royal Mail Tracked.",
+            "description": "Orders placed before 4pm on working days are dispatched the same day.",
+            "link_label": "Full delivery details",
+            "link_url": "shopify://pages/delivery"
+          }
+        },
+        "topic_issues": {
+          "type": "topic",
+          "settings": {
+            "topic_id": "issues",
+            "icon": "document",
+            "title": "Missing or damaged",
+            "summary": "Something bent or missing? We'll put it right.",
+            "description": "Pop-out board sets are tough, but if anything arrives damaged or short of a piece, let us know and we'll sort it quickly.",
+            "link_label": "",
+            "link_url": ""
+          }
+        },
+        "topic_orders": {
+          "type": "topic",
+          "settings": {
+            "topic_id": "orders",
+            "icon": "star",
+            "title": "Orders, gifts & instructions",
+            "summary": "Changing orders, gifts, party bags and assembly.",
+            "description": "Helpful info before and after you order — including where to find building guides.",
+            "link_label": "",
+            "link_url": ""
+          }
+        },
+        "faq_returns_policy": {
+          "type": "faq_item",
+          "settings": {
+            "topic_id": "returns",
+            "question": "What is your returns policy?",
+            "answer": "<p>It's very straightforward: we will refund anyone, for any reason, in full if a set is returned to us <strong>unopened</strong>. Whether you bought a duplicate gift or simply changed your mind, we've got you covered.</p>",
+            "open_by_default": true
+          }
+        },
+        "faq_returns_how": {
+          "type": "faq_item",
+          "settings": {
+            "topic_id": "returns",
+            "question": "How do I send a set back?",
+            "answer": "<ol><li>Get in touch via our <a href=\"/pages/contact\">contact form</a> or email <a href=\"mailto:team@playpresstoys.com\">team@playpresstoys.com</a> with your order number.</li><li>We'll reply with the return address and any details you need.</li><li>Pop the unopened set back in the post (we recommend keeping proof of postage).</li></ol>",
+            "open_by_default": false
+          }
+        },
+        "faq_returns_timing": {
+          "type": "faq_item",
+          "settings": {
+            "topic_id": "returns",
+            "question": "When will I receive my refund?",
+            "answer": "<p>As soon as your unopened set arrives back at our studio, we'll process a full refund to your original payment method. It typically takes <strong>3–5 working days</strong> to show up in your bank account depending on your card provider.</p>",
+            "open_by_default": false
+          }
+        },
+        "faq_returns_opened": {
+          "type": "faq_item",
+          "settings": {
+            "topic_id": "returns",
+            "question": "What if I've already opened the set and there's a problem?",
+            "answer": "<p>If a set has been opened and something is faulty, damaged or missing, please email us with your order number and a quick photo. We'll happily send a replacement or sort out a refund.</p>",
+            "open_by_default": false
+          }
+        },
+        "faq_delivery_speed": {
+          "type": "faq_item",
+          "settings": {
+            "topic_id": "delivery",
+            "question": "How long does delivery take?",
+            "answer": "<p>UK orders placed before <strong>4pm</strong> are dispatched the same working day via Royal Mail 1st Class Tracked and usually arrive in <strong>1–2 working days</strong>. Rest of the world orders normally arrive within <strong>5–10 working days</strong>.</p>",
+            "open_by_default": false
+          }
+        },
+        "faq_delivery_cost": {
+          "type": "faq_item",
+          "settings": {
+            "topic_id": "delivery",
+            "question": "How much is delivery?",
+            "answer": "<p>UK delivery is <strong>free on orders of £10 or more</strong> (and £2.50 under £10). See our <a href=\"/pages/delivery\">delivery page</a> for international shipping rates.</p>",
+            "open_by_default": false
+          }
+        },
+        "faq_delivery_late": {
+          "type": "faq_item",
+          "settings": {
+            "topic_id": "delivery",
+            "question": "My parcel hasn't arrived yet — what should I do?",
+            "answer": "<p>Check your dispatch email for your Royal Mail tracking link first. If it looks stuck or is more than a couple of working days overdue, send us your order number and we'll chase it up straight away.</p>",
+            "open_by_default": false
+          }
+        },
+        "faq_issues_damaged": {
+          "type": "faq_item",
+          "settings": {
+            "topic_id": "issues",
+            "question": "My order arrived damaged or bent",
+            "answer": "<p>We're really sorry about that! Please email <a href=\"mailto:team@playpresstoys.com\">team@playpresstoys.com</a> with your order number and a quick photo of the damage (and packaging if it's obvious) so we can get a replacement sent out right away.</p>",
+            "open_by_default": false
+          }
+        },
+        "faq_issues_missing": {
+          "type": "faq_item",
+          "settings": {
+            "topic_id": "issues",
+            "question": "A piece is missing from my set",
+            "answer": "<p>First double-check the flat boards in case a small piece popped loose inside the box. If something is genuinely missing, tell us which set and piece you need (a quick photo of the board helps) and we'll pop a replacement in the post.</p>",
+            "open_by_default": false
+          }
+        },
+        "faq_issues_wrong": {
+          "type": "faq_item",
+          "settings": {
+            "topic_id": "issues",
+            "question": "I received the wrong item",
+            "answer": "<p>Drop us a message with your order number and what arrived — we'll send the right set out as quickly as possible and make it easy to sort out the extra one.</p>",
+            "open_by_default": false
+          }
+        },
+        "faq_orders_change": {
+          "type": "faq_item",
+          "settings": {
+            "topic_id": "orders",
+            "question": "Can I change or cancel my order?",
+            "answer": "<p>Because we dispatch orders placed before 4pm the same day, please contact us as soon as possible. If your parcel hasn't left the studio yet we can usually update or cancel it; if it has, you can still return it unopened for a full refund.</p>",
+            "open_by_default": false
+          }
+        },
+        "faq_orders_instructions": {
+          "type": "faq_item",
+          "settings": {
+            "topic_id": "orders",
+            "question": "Where can I find building instructions?",
+            "answer": "<p>Many sets include downloadable PDF building instructions directly on their product page — look for the <strong>Building instructions</strong> row beneath the description. If you can't find yours, email us and we'll send it over.</p>",
+            "open_by_default": false
+          }
+        },
+        "faq_orders_bulk": {
+          "type": "faq_item",
+          "settings": {
+            "topic_id": "orders",
+            "question": "Do you offer party bags or bulk discounts?",
+            "answer": "<p>Yes! You can mix and match mini sets with automatic discounts in our <a href=\"/pages/party-bag-builder\">Party bag builder</a>, or get in touch for larger events, schools and stockist enquiries.</p>",
+            "open_by_default": false
+          }
+        }
+      },
+      "block_order": [
+        "topic_returns",
+        "topic_delivery",
+        "topic_issues",
+        "topic_orders",
+        "faq_returns_policy",
+        "faq_returns_how",
+        "faq_returns_timing",
+        "faq_returns_opened",
+        "faq_delivery_speed",
+        "faq_delivery_cost",
+        "faq_delivery_late",
+        "faq_issues_damaged",
+        "faq_issues_missing",
+        "faq_issues_wrong",
+        "faq_orders_change",
+        "faq_orders_instructions",
+        "faq_orders_bulk"
+      ],
+      "settings": {
+        "show_guarantee": true,
+        "guarantee_heading": "No-quibble returns",
+        "guarantee_text": "Changed your mind? Send any unopened set back to us for a full refund, for any reason.",
+        "guarantee_link_label": "How to return",
+        "guarantee_link_url": "#help-returns",
+        "show_cta": true,
+        "cta_heading": "Still need a hand?",
+        "cta_text": "We're a small, friendly team in Sussex — drop us a note and we'll get back to you as quickly as we can.",
+        "cta_email": "team@playpresstoys.com",
+        "cta_button_label": "Contact us",
+        "cta_button_url": "shopify://pages/contact"
+      }
+    }
+  },
+  "order": [
+    "intro",
+    "help_main"
+  ]
+}

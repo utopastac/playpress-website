@@ -97,6 +97,45 @@ div[is="delivery"] {
         border: none;
       }
     }
+
+    & .delivery-returns-note {
+      margin-top: var(--space-2-5);
+      padding-top: var(--space-2);
+      border-top: 1px solid var(--color-blue-100);
+      font-size: var(--text-body-4);
+      line-height: var(--leading-body);
+      color: var(--color-text-subtle);
+
+      & strong {
+        color: var(--color-grey-1200);
+      }
+
+      & a {
+        display: inline-flex;
+        align-items: center;
+        gap: var(--space-0-5);
+        margin-inline-start: var(--space-0-75);
+        font-family: var(--font-heading);
+        font-weight: var(--weight-bold);
+        color: var(--color-blue-1000);
+        white-space: nowrap;
+
+        & .icon {
+          width: var(--space-1-75);
+          height: var(--space-1-75);
+          background: currentColor;
+          transition: transform var(--duration-fast) var(--ease-standard);
+        }
+
+        &:hover {
+          text-decoration: underline;
+
+          & .icon {
+            transform: translateX(var(--space-0-25));
+          }
+        }
+      }
+    }
   }
 
   &.active {

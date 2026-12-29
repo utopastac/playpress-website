@@ -1,6 +1,10 @@
 {{ 'contact.css' | asset_url | stylesheet_tag }}
 
 <div is="contact">
+  <div class="contact-help-banner">
+    <p><strong>Looking for a quick answer?</strong> Check our Help &amp; returns page for info on full refunds on unopened sets, delivery and missing pieces.</p>
+    <a href="/pages/help">Help &amp; returns<span class="icon arrow-right" aria-hidden="true"></span></a>
+  </div>
   <div class="contact-intro">
     <div>
       <h3>Stocking & manufacture</h3>
@@ -22,35 +26,99 @@
       {{ form.errors | default_errors }}
       <div class="intro">
         {% if form.posted_successfully? %}
-          <h2 class="heading-s">✓ Message sent </h2>
-          <p>Thank you for your message! We will get back to you as soon as possible.</p>
+          <div class="contact-success" role="status">
+            <span class="icon check" aria-hidden="true"></span>
+            <div>
+              <h2 class="heading-s">Message sent</h2>
+              <p>Thank you for your message! We will get back to you as soon as possible.</p>
+            </div>
+          </div>
         {% else %}
           <h2 class="heading-s">Send us a message</h2>
           <p>Contact us with this form and we will get back to you as soon as possible!</p>
         {% endif %}
       </div>
-      <div class="first-name">
-        <label for="first-name">Name</label>
-        <input type="text" name="contact[first_name]" id="first-name" />
+      <div class="contact-form__row">
+        <div class="contact-form__field">
+          <label for="first-name">Name</label>
+          <input type="text" name="contact[first_name]" id="first-name" autocomplete="name" placeholder="Your name" />
+        </div>
+        <div class="contact-form__field">
+          <label for="email">Email</label>
+          <input type="email" name="contact[email]" id="email" autocomplete="email" placeholder="you@example.com" required />
+        </div>
       </div>
-      <div class="email">
-        <label for="email">Email</label>
-        <input type="email" name="contact[email]" id="email" />
-      </div>
-      <div class="message">
+      <div class="contact-form__field">
         <label for="message">Message</label>
-        <textarea name="contact[body]" id="message"></textarea>
+        <textarea name="contact[body]" id="message" rows="6" placeholder="How can we help?" required></textarea>
       </div>
       <div class="submit">
-        <input type="submit" value="Send" />
+        <button type="submit" is="button">Send message<span class="icon arrow-right" aria-hidden="true"></span></button>
       </div>
     {% endform %}
-    <div class="studio">
-      <img src="{{ 'contact.jpg' | asset_url }}" width="200" height="200" alt="A child playing with the Zog playset" />
-      <h2 class="heading-s">Our studio</h2>
-      <p>Our design studio is based in Sussex. Come and visit and find out how we work!</p>
-      <a href="https://goo.gl/maps/ULwqC4KRPB12vddb8">View on Google</a>
-    </div>
+    <aside class="studio" aria-labelledby="contact-studio-heading">
+      <div class="studio__media">
+        {%- if section.settings.studio_image != blank -%}
+          <img
+            src="{{ section.settings.studio_image | image_url: width: 900 }}"
+            width="900"
+            height="600"
+            alt="{{ section.settings.studio_image.alt | default: 'Inside the Playpress design studio' | escape }}"
+            loading="lazy"
+          />
+        {%- else -%}
+          <img
+            src="{{ 'contact.jpg' | asset_url }}"
+            width="900"
+            height="600"
+            alt="A child playing with the Zog playset"
+            loading="lazy"
+          />
+        {%- endif -%}
+      </div>
+      <div class="studio__body">
+        <h2 class="heading-s" id="contact-studio-heading">{{ section.settings.studio_heading | default: 'Our studio' | escape }}</h2>
+        {%- if section.settings.studio_text != blank -%}
+          <p class="studio__text">{{ section.settings.studio_text | escape }}</p>
+        {%- endif -%}
+
+        <dl class="studio__details">
+          {%- if section.settings.studio_location != blank -%}
+            <div>
+              <dt>Location</dt>
+              <dd>{{ section.settings.studio_location | escape }}</dd>
+            </div>
+          {%- endif -%}
+          {%- if section.settings.studio_hours != blank -%}
+            <div>
+              <dt>Hours</dt>
+              <dd>{{ section.settings.studio_hours | escape }}</dd>
+            </div>
+          {%- endif -%}
+          {%- if section.settings.studio_email != blank -%}
+            <div>
+              <dt>Email</dt>
+              <dd>
+                <a class="text-to-copy" href="mailto:{{ section.settings.studio_email | escape }}">{{ section.settings.studio_email | escape }}</a><span class="copy-text">Copy</span>
+              </dd>
+            </div>
+          {%- endif -%}
+        </dl>
+
+        {%- assign studio_map_url = section.settings.studio_map_url | default: 'https://goo.gl/maps/ULwqC4KRPB12vddb8' -%}
+        {%- if studio_map_url != blank -%}
+          <a
+            class="studio__map-link"
+            href="{{ studio_map_url }}"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {{ section.settings.studio_map_label | default: 'Open in Google Maps' | escape }}
+            <span class="icon arrow-right" aria-hidden="true"></span>
+          </a>
+        {%- endif -%}
+      </div>
+    </aside>
   </div>
 </div>
 
@@ -58,6 +126,57 @@
 {
   "name": "Contact",
   "settings": [
+    {
+      "type": "header",
+      "content": "Studio card"
+    },
+    {
+      "type": "image_picker",
+      "id": "studio_image",
+      "label": "Studio image"
+    },
+    {
+      "type": "text",
+      "id": "studio_heading",
+      "label": "Heading",
+      "default": "Our studio"
+    },
+    {
+      "type": "textarea",
+      "id": "studio_text",
+      "label": "Description",
+      "default": "Every Playpress set is designed right here in Sussex. Come and visit and see how we work!"
+    },
+    {
+      "type": "text",
+      "id": "studio_location",
+      "label": "Location",
+      "default": "Sussex, United Kingdom"
+    },
+    {
+      "type": "text",
+      "id": "studio_hours",
+      "label": "Opening hours",
+      "info": "Optional — leave blank to hide."
+    },
+    {
+      "type": "text",
+      "id": "studio_email",
+      "label": "Email address",
+      "default": "team@playpresstoys.com"
+    },
+    {
+      "type": "text",
+      "id": "studio_map_label",
+      "label": "Map link label",
+      "default": "Open in Google Maps"
+    },
+    {
+      "type": "url",
+      "id": "studio_map_url",
+      "label": "Map link URL",
+      "info": "Defaults to the Playpress studio Google Maps link if left blank."
+    }
   ],
   "presets": [
     {
