@@ -174,7 +174,7 @@
           "settings": {
             "topic_id": "orders",
             "question": "Where can I find building instructions?",
-            "answer": "<p>Many sets include downloadable PDF building instructions directly on their product page — look for the <strong>Building instructions</strong> row beneath the description. If you can't find yours, email us and we'll send it over.</p>",
+            "answer": "<p>Many sets include downloadable PDF building instructions directly on their product page — look for the <strong>Building instructions</strong> row beneath the description. All set instructions are available <a href=\"/pages/instructions\" title=\"Instructions\">here</a>. If you can't find yours, email us and we'll send it over.</p>",
             "open_by_default": false
           }
         },
