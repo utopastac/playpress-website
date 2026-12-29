@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "intro": {
@@ -21,8 +30,8 @@
             "title": "Returns & refunds",
             "summary": "Full refund on any unopened set, for any reason.",
             "description": "Our policy is simple: if a set comes back to us unopened, we'll refund you in full — no questions asked.",
-            "link_label": "",
-            "link_url": ""
+            "link_label": "Returns",
+            "link_url": "shopify://pages/returns"
           }
         },
         "topic_delivery": {
