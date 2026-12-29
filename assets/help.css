@@ -162,8 +162,8 @@ div[is="help"] {
     }
 
     & p {
-      font-size: var(--text-body-4);
-      line-height: var(--leading-snug);
+      font-size: var(--text-body-3);
+      line-height: var(--leading-body);
       color: var(--color-text-subtle);
     }
   }
