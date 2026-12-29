@@ -88,12 +88,12 @@
   /* Party bag tier badge palette */
   --color-tier-1-bg: #e3f2fd;
   --color-tier-1-text: #1565c0;
-  --color-tier-2-bg: #fff3e0;
-  --color-tier-2-text: #c95e00;
+  --color-tier-2-bg: #f3e5f5;
+  --color-tier-2-text: #7b1fa2;
   --color-tier-3-bg: #e8f5e9;
   --color-tier-3-text: #1b5e20;
-  --color-tier-4-bg: #f3e5f5;
-  --color-tier-4-text: #6a1b9a;
+  --color-tier-4-bg: #fce4ec;
+  --color-tier-4-text: #b81b56;
 
   /* Banner ambient effect tints */
   --color-sunbeam-a: rgb(255 247 214 / 0.24);

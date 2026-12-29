@@ -391,6 +391,36 @@ section[is="party-bag-builder"] {
     border: 1px solid color-mix(in srgb, var(--color-blue-1000) 15%, transparent);
     border-radius: var(--radius-s);
     overflow: hidden;
+    transition: background-color var(--duration-base) var(--ease-standard), border-color var(--duration-base) var(--ease-standard);
+
+    &:has([data-active-tier="1"]) {
+      --tier-accent: var(--color-tier-1-text);
+      --tier-bg: var(--color-tier-1-bg);
+    }
+
+    &:has([data-active-tier="2"]) {
+      --tier-accent: var(--color-tier-2-text);
+      --tier-bg: var(--color-tier-2-bg);
+    }
+
+    &:has([data-active-tier="3"]) {
+      --tier-accent: var(--color-tier-3-text);
+      --tier-bg: var(--color-tier-3-bg);
+    }
+
+    &:has([data-active-tier="4"]) {
+      --tier-accent: var(--color-tier-4-text);
+      --tier-bg: var(--color-tier-4-bg);
+    }
+
+    &:has([data-active-tier]) {
+      background: color-mix(in srgb, var(--tier-bg) 45%, var(--color-white));
+      border-color: color-mix(in srgb, var(--tier-accent) 25%, transparent);
+
+      & .party-bag-builder__card-section:not(:last-child) {
+        border-bottom-color: color-mix(in srgb, var(--tier-accent) 16%, transparent);
+      }
+    }
   }
 
   & .party-bag-builder__card-section {
@@ -550,7 +580,7 @@ section[is="party-bag-builder"] {
       }
 
       &.is-discount td {
-        color: var(--color-green-1000);
+        color: var(--tier-accent, var(--color-green-1000));
         font-weight: var(--weight-bold);
       }
 
