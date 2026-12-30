@@ -1,0 +1,67 @@
+{%- liquid
+  assign ctx = context | default: 'page'
+  assign is_drawer = false
+  if ctx == 'drawer'
+    assign is_drawer = true
+  endif
+  assign subtotal_val = subtotal_cents | default: cart.original_total_price
+  assign discount_val = discount_cents | default: cart.total_discount
+  assign total_val = total_cents | default: cart.total_price
+  assign show_info = show_shipping_info | default: true
+  assign hide_subtotal = hide_subtotal | default: false
+  assign hide_shipping = hide_shipping | default: false
+-%}
+<div class="cart-summary">
+  <div class="cart-summary__discount">
+    {%- if is_drawer -%}
+      {% render 'cart-discount', id_prefix: 'drawer-' %}
+    {%- else -%}
+      {% render 'cart-discount' %}
+    {%- endif -%}
+  </div>
+
+  <dl class="cart-summary__totals">
+    <div
+      class="cart-summary__row"
+      {% unless is_drawer %}id="cart-subtotal-row"{% endunless %}
+      {% if hide_subtotal %} hidden{% endif %}
+    >
+      <dt>Subtotal</dt>
+      <dd{% if is_drawer %} id="cart-drawer-subtotal"{% else %} class="subtotal-price"{% endif %}>{{ subtotal_val | money }}</dd>
+    </div>
+
+    <div
+      class="cart-summary__row is-discount"
+      id="{% if is_drawer %}cart-drawer-discount-row{% else %}cart-discount-row{% endif %}"
+      {% unless discount_val > 0 %} hidden{% endunless %}
+    >
+      <dt id="{% if is_drawer %}cart-drawer-discount-label{% else %}cart-discount-label{% endif %}">Discount</dt>
+      <dd{% if is_drawer %} id="cart-drawer-discount"{% else %} class="discount-price"{% endif %}>−{{ discount_val | money }}</dd>
+    </div>
+
+    <div
+      class="cart-summary__row"
+      id="{% if is_drawer %}cart-drawer-shipping-row{% else %}cart-shipping-row{% endif %}"
+      {% if hide_shipping %} hidden{% endif %}
+    >
+      <dt class="cart-summary__shipping-label">
+        Estimated UK shipping
+        {%- if show_info -%}
+          <button
+            type="button"
+            class="cart-summary__shipping-info"
+            data-open-delivery-modal
+            aria-label="Delivery information"
+            title="Delivery information"
+          >?</button>
+        {%- endif -%}
+      </dt>
+      <dd{% if is_drawer %} id="cart-drawer-shipping"{% else %} class="shipping-price"{% endif %}>{{ shipping_display }}</dd>
+    </div>
+
+    <div class="cart-summary__row is-total">
+      <dt>Total</dt>
+      <dd{% if is_drawer %} id="cart-drawer-total"{% else %} class="total-price"{% endif %}>{{ total_val | money }}</dd>
+    </div>
+  </dl>
+</div>

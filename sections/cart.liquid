@@ -102,7 +102,7 @@
                         <div class="cart-item-offers"{% if auto_offer_titles == '' %} hidden{% endif %}>
                           {%- for offer_title in offer_list -%}
                             {%- if offer_title != blank -%}
-                              <span class="cart-offer-pill">{{ offer_title | escape }}</span>
+                              <span class="cart-offer-pill" title="{{ offer_title | escape }}">{{ offer_title | escape }}</span>
                             {%- endif -%}
                           {%- endfor -%}
                         </div>
@@ -189,10 +189,6 @@
       <div is="checkout">
           <div is="checkout-wrapper">
             <div class="cart-checkout-section">
-              {% render 'cart-discount' %}
-            </div>
-
-            <div class="cart-checkout-section">
               {%- if postage_met -%}
                 {%- assign postage_progress = 100 -%}
               {%- else -%}
@@ -236,7 +232,7 @@
               >
                 {%- capture postage_msg -%}
                   {%- if postage_met -%}
-                    You've unlocked free UK delivery
+                    You’ve unlocked free UK delivery!
                   {%- else -%}
                     Add {{ postage_remaining | money }} more for free UK delivery
                   {%- endif -%}
@@ -285,26 +281,23 @@
             </div>
 
             <div class="cart-checkout-section">
-              <table class="cart-totals">
-                <tbody>
-                  <tr class="cart-totals__row cart-totals__subtotal" id="cart-subtotal-row"{% if cart.item_count == 0 %} hidden{% endif %}>
-                    <th scope="row">Subtotal</th>
-                    <td class="subtotal-price">{{ cart.total_price | money }}</td>
-                  </tr>
-                  <tr class="cart-totals__row cart-totals__discount" id="cart-discount-row" hidden>
-                    <th scope="row" id="cart-discount-label">Discount</th>
-                    <td class="discount-price"></td>
-                  </tr>
-                  <tr class="cart-totals__row cart-totals__shipping" id="cart-shipping-row"{% if cart.item_count == 0 %} hidden{% endif %}>
-                    <th scope="row">Estimated UK shipping</th>
-                    <td class="shipping-price">{{ estimated_shipping_display }}</td>
-                  </tr>
-                  <tr class="cart-totals__row cart-totals__total">
-                    <th scope="row">Total</th>
-                    <td class="total-price">{%- if cart.item_count == 0 -%}{{ 0 | money }}{%- else -%}{{ cart_total_with_shipping | money }}{%- endif -%}</td>
-                  </tr>
-                </tbody>
-              </table>
+              {%- assign page_hide_subtotal = false -%}
+              {%- assign page_hide_shipping = false -%}
+              {%- assign page_total_cents = cart_total_with_shipping -%}
+              {%- if cart.item_count == 0 -%}
+                {%- assign page_hide_subtotal = true -%}
+                {%- assign page_hide_shipping = true -%}
+                {%- assign page_total_cents = 0 -%}
+              {%- endif -%}
+              {% render 'cart-summary',
+                context: 'page',
+                subtotal_cents: cart.original_total_price,
+                discount_cents: cart.total_discount,
+                shipping_display: estimated_shipping_display,
+                total_cents: page_total_cents,
+                hide_subtotal: page_hide_subtotal,
+                hide_shipping: page_hide_shipping
+              %}
               <button type="button" id="checkout-button"{% if cart.item_count == 0 %} disabled{% endif %}>Proceed to checkout<div class="icon arrow-right"></div></button>
               {%- if additional_checkout_buttons -%}
                 <form action="{{ routes.cart_url }}" method="post" class="cart-express-checkout" id="cart-express-checkout"{% if cart.item_count == 0 %} hidden{% endif %}>

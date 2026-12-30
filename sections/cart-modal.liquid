@@ -162,35 +162,18 @@
     </div>
 
     <footer class="cart-drawer__footer" id="cart-drawer-footer">
-      <div class="cart-drawer__discount">
-        {% render 'cart-discount', id_prefix: 'drawer-' %}
-      </div>
-      <div class="cart-drawer__totals">
-        <div class="cart-drawer__totals-row">
-          <span>Subtotal</span>
-          <span id="cart-drawer-subtotal">{{ cart.original_total_price | money }}</span>
-        </div>
-        <div class="cart-drawer__totals-row is-discount" id="cart-drawer-discount-row"{% unless cart.total_discount > 0 %} hidden{% endunless %}>
-          <span id="cart-drawer-discount-label">Discount</span>
-          <span id="cart-drawer-discount">−{{ cart.total_discount | money }}</span>
-        </div>
-        <div class="cart-drawer__totals-row" id="cart-drawer-shipping-row"{% if cart.total_price >= free_delivery_threshold_cents %} hidden{% endif %}>
-          <span class="cart-drawer__shipping-label">
-            Estimated UK shipping
-            <a
-              href="{{ settings.delivery_bar_link_url | default: '/pages/delivery' }}"
-              class="cart-drawer__shipping-info"
-              aria-label="Delivery information"
-              title="Delivery information"
-            >?</a>
-          </span>
-          <span id="cart-drawer-shipping">{{ uk_charge_below }}</span>
-        </div>
-        <div class="cart-drawer__totals-row is-total">
-          <span>Total</span>
-          <span id="cart-drawer-total">{{ cart.total_price | money }}</span>
-        </div>
-      </div>
+      {%- assign drawer_hide_shipping = false -%}
+      {%- if cart.total_price >= free_delivery_threshold_cents -%}
+        {%- assign drawer_hide_shipping = true -%}
+      {%- endif -%}
+      {% render 'cart-summary',
+        context: 'drawer',
+        subtotal_cents: cart.original_total_price,
+        discount_cents: cart.total_discount,
+        shipping_display: uk_charge_below,
+        total_cents: cart.total_price,
+        hide_shipping: drawer_hide_shipping
+      %}
       <div class="cart-drawer__actions">
         <a href="/checkout" id="cart-modal-checkout-link" is="button">Checkout<div class="icon arrow-right"></div></a>
       </div>
@@ -229,7 +212,7 @@
     <div class="bundle-picker__backdrop" data-picker-close></div>
     <div class="bundle-picker__panel" role="dialog" aria-modal="true" aria-labelledby="topup-picker-title">
       <header class="bundle-picker__header">
-        <h2 id="topup-picker-title" class="heading-s">Pick a gift to unlock free delivery</h2>
+        <h2 id="topup-picker-title" class="heading-s">Pick a set to unlock free delivery</h2>
         <button type="button" class="bundle-picker__close" data-picker-close aria-label="Close">
           <div class="icon close" aria-hidden="true"></div>
         </button>
@@ -244,3 +227,45 @@
     </div>
   </div>
 {%- endif -%}
+
+<div
+  class="bundle-picker"
+  id="delivery-info-modal"
+  aria-hidden="true"
+  data-postage-threshold="{{ free_delivery_threshold_cents }}"
+  data-postage-charge="{{ uk_charge_below | escape }}"
+  data-postage-threshold-label="£{{ free_delivery_threshold }}"
+>
+  <div class="bundle-picker__backdrop" data-picker-close></div>
+  <div class="bundle-picker__panel delivery-modal__panel" role="dialog" aria-modal="true" aria-labelledby="delivery-modal-title">
+    <header class="bundle-picker__header delivery-modal__header">
+      <div class="delivery-modal__heading">
+        <span class="delivery-modal__title-row">
+          <span class="icon delivery" aria-hidden="true"></span>
+          <h2 id="delivery-modal-title">Delivery information</h2>
+        </span>
+        <p class="delivery-modal__subline" data-postage-subline>
+          {%- if cart.total_price >= free_delivery_threshold_cents -%}
+            Free UK delivery unlocked | Royal Mail 1st Class Tracked
+          {%- else -%}
+            UK delivery {{ uk_charge_below }} | Free for orders over £{{ free_delivery_threshold }}
+          {%- endif -%}
+        </p>
+      </div>
+      <button type="button" class="bundle-picker__close" data-picker-close aria-label="Close">
+        <div class="icon close" aria-hidden="true"></div>
+      </button>
+    </header>
+    <div class="delivery-modal__body">
+      {%- assign modal_postage_met = false -%}
+      {%- if cart.total_price >= free_delivery_threshold_cents -%}
+        {%- assign modal_postage_met = true -%}
+      {%- endif -%}
+      {% render 'delivery-details',
+        free_delivery_threshold: free_delivery_threshold,
+        uk_charge_below: uk_charge_below,
+        postage_met: modal_postage_met
+      %}
+    </div>
+  </div>
+</div>

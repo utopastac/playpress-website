@@ -112,7 +112,7 @@
     }
 
     & .price-discounted {
-      color: var(--color-offer-ink);
+      color: var(--color-offer-text);
     }
 
     @media (width >= 770px) {

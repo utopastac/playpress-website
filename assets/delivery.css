@@ -15,7 +15,7 @@ div[is="delivery"] {
   & header {
     display: flex;
     justify-content: space-between;
-    align-items: center;
+    align-items: flex-start;
     padding: var(--space-2);
     color: var(--color-blue-1000);
     cursor: pointer;
@@ -23,6 +23,10 @@ div[is="delivery"] {
     margin-bottom: 0;
     font-size: var(--text-body-3);
     line-height: var(--leading-snug);
+
+    & #delivery-icon {
+      flex-shrink: 0;
+    }
 
     & .delivery-summary {
       display: flex;

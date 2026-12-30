@@ -44,6 +44,7 @@ window.addEventListener('load', () => {
   const drawerCheckoutLinkEl = document.querySelector('#cart-modal-checkout-link');
   const bundlePickerEl = document.querySelector('#bundle-picker-modal');
   const topupPickerEl = document.querySelector('#topup-picker-modal');
+  const deliveryModalEl = document.querySelector('#delivery-info-modal');
   let activePickerEl = null;
   let drawerDiscountCode = '';
 
@@ -143,6 +144,12 @@ window.addEventListener('load', () => {
     if (e.target.closest('[data-open-topup-picker]')) {
       e.preventDefault();
       openPickerModal(topupPickerEl);
+      return;
+    }
+
+    if (e.target.closest('[data-open-delivery-modal]')) {
+      e.preventDefault();
+      openPickerModal(deliveryModalEl);
       return;
     }
 
@@ -432,6 +439,18 @@ window.addEventListener('load', () => {
           : `Free UK delivery on orders over ${postageThresholdLabel}`;
       }
     }
+    if (deliveryModalEl) {
+      const chargeLabel = deliveryModalEl.dataset.postageCharge || ukShippingLabel;
+      const thresholdLabel = deliveryModalEl.dataset.postageThresholdLabel || postageThresholdLabel;
+      const ukChargeEl = deliveryModalEl.querySelector('[data-postage-uk-charge]');
+      const sublineEl = deliveryModalEl.querySelector('[data-postage-subline]');
+      if (ukChargeEl) { ukChargeEl.textContent = met ? 'Free' : chargeLabel; }
+      if (sublineEl) {
+        sublineEl.textContent = met
+          ? 'Free UK delivery unlocked | Royal Mail 1st Class Tracked'
+          : `UK delivery ${chargeLabel} | Free for orders over ${thresholdLabel}`;
+      }
+    }
 
     if (drawerSuggestEl) {
       const remaining = Math.max(0, postageThresholdCents - (cart.total_price ?? 0));
@@ -516,7 +535,10 @@ window.addEventListener('load', () => {
           const offers = item.auto_discounts ?? [];
           if (offers.length > 0) {
             offersEl.innerHTML = offers
-              .map((title) => `<span class="cart-drawer__offer-pill">${escapeRecentHtml(title)}</span>`)
+              .map((title) => {
+                const escaped = escapeRecentHtml(title);
+                return `<span class="cart-drawer__offer-pill" title="${escaped}">${escaped}</span>`;
+              })
               .join('');
             offersEl.hidden = false;
           } else {
@@ -627,6 +649,37 @@ window.addEventListener('load', () => {
     if (type === 'error') { drawerDiscountMsgEl.classList.add('cart-discount__message--error'); }
   }
 
+  function getDrawerDiscountErrorMessage(cart, code) {
+    const normalized = code.trim().toLowerCase();
+    const entry = (cart?.discount_codes ?? []).find(
+      (d) => d?.code?.toLowerCase() === normalized,
+    );
+    if (entry?.message) { return entry.message; }
+
+    const autoTitles = [];
+    (cart?.cart_level_discount_applications ?? []).forEach((app) => {
+      if (app?.type !== 'discount_code' && app?.title && !autoTitles.includes(app.title)) {
+        autoTitles.push(app.title);
+      }
+    });
+    (cart?.items ?? []).forEach((item) => {
+      extractAutoDiscountTitles(item).forEach((title) => {
+        if (!autoTitles.includes(title)) { autoTitles.push(title); }
+      });
+    });
+
+    if (entry?.applicable === true) {
+      if (autoTitles.length > 0) {
+        return `“${code}” is valid, but can’t be combined with ${autoTitles[0]}.`;
+      }
+      return `“${code}” couldn’t be applied to these items. Check if it’s a shipping discount at checkout.`;
+    }
+    if (autoTitles.length > 0) {
+      return `This code may be invalid, ineligible, or can’t be combined with ${autoTitles[0]}.`;
+    }
+    return `“${code}” couldn’t be applied. Check the code, minimum spend, or item eligibility.`;
+  }
+
   function isDrawerDiscountApplied(cart, code, beforeCart) {
     const normalized = code.trim().toLowerCase();
     const inCart = cart.cart_level_discount_applications?.some(
@@ -675,7 +728,7 @@ window.addEventListener('load', () => {
       } else {
         drawerDiscountCode = '';
         updateDrawerDiscountChip('');
-        showDrawerDiscountMessage('Enter a valid discount code', 'error');
+        showDrawerDiscountMessage(getDrawerDiscountErrorMessage(cart, trimmed), 'error');
       }
     } catch (err) {
       console.error('Drawer discount apply failed:', err);

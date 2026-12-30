@@ -183,7 +183,10 @@ window.addEventListener('load', () => {
     const offers = item.auto_discounts ?? extractAutoDiscountTitles(item);
     if (offers.length > 0) {
       offersEl.innerHTML = offers
-        .map((title) => `<span class="cart-offer-pill">${escapeOfferHtml(title)}</span>`)
+        .map((title) => {
+          const escaped = escapeOfferHtml(title);
+          return `<span class="cart-offer-pill" title="${escaped}">${escaped}</span>`;
+        })
         .join('');
       offersEl.hidden = false;
     } else {
@@ -474,7 +477,7 @@ window.addEventListener('load', () => {
       } else {
         appliedDiscountCode = '';
         updateDiscountChip('');
-        showDiscountMessage('Enter a valid discount code', 'error');
+        showDiscountMessage(getDiscountErrorMessage(cart, trimmed), 'error');
       }
     } catch (err) {
       appliedDiscountCode = '';
@@ -564,6 +567,37 @@ window.addEventListener('load', () => {
     });
   }
 
+  function getDiscountErrorMessage(cart, code) {
+    const normalized = code.trim().toLowerCase();
+    const entry = (cart?.discount_codes ?? []).find(
+      (d) => d?.code?.toLowerCase() === normalized,
+    );
+    if (entry?.message) { return entry.message; }
+
+    const autoTitles = [];
+    (cart?.cart_level_discount_applications ?? []).forEach((app) => {
+      if (app?.type !== 'discount_code' && app?.title && !autoTitles.includes(app.title)) {
+        autoTitles.push(app.title);
+      }
+    });
+    (cart?.items ?? []).forEach((item) => {
+      extractAutoDiscountTitles(item).forEach((title) => {
+        if (!autoTitles.includes(title)) { autoTitles.push(title); }
+      });
+    });
+
+    if (entry?.applicable === true) {
+      if (autoTitles.length > 0) {
+        return `“${code}” is valid, but can’t be combined with ${autoTitles[0]}.`;
+      }
+      return `“${code}” couldn’t be applied to these items. Check if it’s a shipping discount at checkout.`;
+    }
+    if (autoTitles.length > 0) {
+      return `This code may be invalid, ineligible, or can’t be combined with ${autoTitles[0]}.`;
+    }
+    return `“${code}” couldn’t be applied. Check the code, minimum spend, or item eligibility.`;
+  }
+
   function isDiscountApplied(cart, code, beforeCart) {
     const normalizedCode = code.trim().toLowerCase();
 
@@ -579,9 +613,7 @@ window.addEventListener('load', () => {
       && cart.total_price < beforeCart.total_price
       && cart.total_discount > beforeCart.total_discount;
 
-    return inCartApplications || inLineApplications || totalReduced || (
-      cart.total_discount > 0 && cart.total_price < cart.original_total_price
-    );
+    return Boolean(inCartApplications || inLineApplications || totalReduced);
   }
 
   function updateCartSummary(cart, animatingOutEl = null) {
@@ -691,7 +723,6 @@ window.addEventListener('load', () => {
     const message = document.querySelector('#cart-postage-message');
     const bar = document.querySelector('#cart-postage-bar');
     const barFill = document.querySelector('#cart-postage-bar-fill');
-    const delivery = document.querySelector('#delivery');
 
     postage?.classList.toggle('cart-postage--met', met);
     postage?.classList.toggle('cart-postage--under', !met);
@@ -703,7 +734,7 @@ window.addEventListener('load', () => {
 
     if (message) {
       message.textContent = met
-        ? "You've unlocked free UK delivery"
+        ? 'You’ve unlocked free UK delivery!'
         : `Add ${formatMoney(remaining, format)} more for free UK delivery`;
     }
 
@@ -724,25 +755,25 @@ window.addEventListener('load', () => {
       }
     }
 
-    if (!delivery) { return; }
+    document.querySelectorAll('#delivery, #delivery-info-modal').forEach((el) => {
+      el.classList.toggle('postage-met', met);
+      el.classList.toggle('postage-under', !met);
 
-    delivery.classList.toggle('postage-met', met);
-    delivery.classList.toggle('postage-under', !met);
+      const charge = el.querySelector('[data-postage-uk-charge]');
+      const chargeLabel = el.dataset.postageCharge || ukShippingLabel;
 
-    const charge = delivery.querySelector('[data-postage-uk-charge]');
-    const chargeLabel = delivery.dataset.postageCharge || ukShippingLabel;
+      if (charge) {
+        charge.textContent = met ? 'Free' : chargeLabel;
+      }
 
-    if (charge) {
-      charge.textContent = met ? 'Free' : chargeLabel;
-    }
-
-    const subline = delivery.querySelector('[data-postage-subline]');
-    if (subline) {
-      const thresholdLabel = delivery.dataset.postageThresholdLabel || '£10';
-      subline.textContent = met
-        ? 'Free UK delivery unlocked | Royal Mail 1st Class Tracked'
-        : `UK delivery ${chargeLabel} | Free for orders over ${thresholdLabel}`;
-    }
+      const subline = el.querySelector('[data-postage-subline]');
+      if (subline) {
+        const thresholdLabel = el.dataset.postageThresholdLabel || '£10';
+        subline.textContent = met
+          ? 'Free UK delivery unlocked | Royal Mail 1st Class Tracked'
+          : `UK delivery ${chargeLabel} | Free for orders over ${thresholdLabel}`;
+      }
+    });
   }
 
   function toggleDiscountForm(forceOpen) {
