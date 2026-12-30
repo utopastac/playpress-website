@@ -24,6 +24,11 @@
       </div>
     </header>
 
+    {%- if section.settings.use_native_filters -%}
+      {%- assign search_clear_url = routes.search_url | append: '?q=' | append: escaped_terms -%}
+      {% render 'storefront-filters', results: search, form_action: routes.search_url, clear_url: search_clear_url %}
+    {%- endif -%}
+
     {%- paginate search.results by 24 -%}
       {%- assign has_products = false -%}
       {%- assign has_pages = false -%}
@@ -127,6 +132,14 @@
   "enabled_on": {
     "templates": ["search"]
   },
-  "settings": []
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "use_native_filters",
+      "label": "Use Shopify Search & Discovery filters",
+      "default": false,
+      "info": "Shows native search.filters configured in Shopify's Search & Discovery app."
+    }
+  ]
 }
 {% endschema %}

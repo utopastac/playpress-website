@@ -1,0 +1,55 @@
+<div class="theme-block-callout{% if block.settings.tinted %} is-tinted{% endif %}" {{ block.shopify_attributes }}>
+  {%- if block.settings.heading != blank -%}
+    <h3>{{ block.settings.heading | escape }}</h3>
+  {%- endif -%}
+  {%- if block.settings.text != blank -%}
+    {{ block.settings.text }}
+  {%- endif -%}
+  {%- if block.settings.link_label != blank and block.settings.link_url != blank -%}
+    <a class="link-arrow" href="{{ block.settings.link_url }}">
+      {{ block.settings.link_label | escape }}
+      <span class="icon arrow-right" aria-hidden="true"></span>
+    </a>
+  {%- endif -%}
+</div>
+
+{% schema %}
+{
+  "name": "Callout",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Good to know"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Text",
+      "default": "<p>Add a short helpful note or highlight.</p>"
+    },
+    {
+      "type": "text",
+      "id": "link_label",
+      "label": "Link label"
+    },
+    {
+      "type": "url",
+      "id": "link_url",
+      "label": "Link URL"
+    },
+    {
+      "type": "checkbox",
+      "id": "tinted",
+      "label": "Soft blue tint",
+      "default": true
+    }
+  ],
+  "presets": [
+    {
+      "name": "Callout"
+    }
+  ]
+}
+{% endschema %}

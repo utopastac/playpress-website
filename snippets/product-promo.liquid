@@ -1,27 +1,33 @@
 <div is="product-promo" class="product-item" data-id="{{ product.variants.first.id }}" data-date="{{ product.created_at | date: '%Y-%m-%d' }}" data-collections="{{ product.collections | map: 'handle' | join: ',' }}" data-is-new="{% if product.metafields.product.is_new == true %}true{% else %}false{% endif %}" data-award-winning="{% if product.metafields.custom.award.value != blank and product.metafields.custom.award.value.award_status != blank %}true{% else %}false{% endif %}" data-travel-sized="{% if product.tags contains 'mini' %}true{% else %}false{% endif %}"{% if product.metafields.product.age_range != blank %} data-age-range="{{ product.metafields.product.age_range | strip }}"{% endif %}{% if product.metafields.product.pieces != blank %} data-pieces="{{ product.metafields.product.pieces | strip }}"{% endif %}>
   <a href="{{ product.url }}" class="product-promo__media">
     <div class="image">
-      <img
-        alt="{{ product.featured_image.alt | default: product.title | escape }}"
-        src="{{ product.featured_media | image_url: width: 600 }}"
-        srcset="{{ product.featured_media | image_url: width: 300 }} 300w, {{ product.featured_media | image_url: width: 450 }} 450w, {{ product.featured_media | image_url: width: 600 }} 600w, {{ product.featured_media | image_url: width: 900 }} 900w"
-        sizes="(max-width: 769px) 48vw, 25vw"
-        class="image-1"
-        loading="lazy"
-        width="600"
-        height="400"
-      />
-      {% for media in product.media offset:1 limit: 1%}
-        <img
-          src="{{ media | image_url: width: 600 }}"
-          srcset="{{ media | image_url: width: 300 }} 300w, {{ media | image_url: width: 450 }} 450w, {{ media | image_url: width: 600 }} 600w, {{ media | image_url: width: 900 }} 900w"
-          sizes="(max-width: 769px) 48vw, 25vw"
-          alt="{{ media.alt | default: product.title | escape }}"
-          class="image-2"
-          loading="lazy"
-          width="600"
-          height="400"
-        >
+      {%- assign primary_alt = product.featured_image.alt | default: product.title | escape -%}
+      {{
+        product.featured_media
+        | image_url: width: 900
+        | image_tag:
+          widths: '300, 450, 600, 900',
+          sizes: '(max-width: 769px) 48vw, 25vw',
+          alt: primary_alt,
+          class: 'image-1',
+          loading: 'lazy',
+          width: 600,
+          height: 400
+      }}
+      {% for media in product.media offset:1 limit: 1 %}
+        {%- assign secondary_alt = media.alt | default: product.title | escape -%}
+        {{
+          media
+          | image_url: width: 900
+          | image_tag:
+            widths: '300, 450, 600, 900',
+            sizes: '(max-width: 769px) 48vw, 25vw',
+            alt: secondary_alt,
+            class: 'image-2',
+            loading: 'lazy',
+            width: 600,
+            height: 400
+        }}
       {% endfor %}
       {%- if product.metafields.product.age_range != blank -%}
         <div class="age-watermark" aria-label="Ages {{ product.metafields.product.age_range | strip }}">

@@ -1,0 +1,106 @@
+{%- if results.filters.size > 0 -%}
+  {{ 'storefront-filters.css' | asset_url | stylesheet_tag }}
+  <form class="storefront-filters" method="get" action="{{ form_action | default: results.url | default: routes.search_url }}">
+    {%- if results.terms != blank -%}
+      <input type="hidden" name="q" value="{{ results.terms | escape }}" />
+    {%- endif -%}
+    {%- if results.sort_by != blank -%}
+      <input type="hidden" name="sort_by" value="{{ results.sort_by | escape }}" />
+    {%- endif -%}
+
+    <div class="storefront-filters__row">
+      {%- for filter in results.filters -%}
+        <details class="storefront-filters__group">
+          <summary class="storefront-filters__summary">
+            <span>{{ filter.label | escape }}</span>
+            {%- if filter.active_values.size > 0 -%}
+              <span class="storefront-filters__count">{{ filter.active_values.size }}</span>
+            {%- endif -%}
+            <span class="icon chevron-down" aria-hidden="true"></span>
+          </summary>
+          <div class="storefront-filters__panel">
+            {%- case filter.type -%}
+              {%- when 'list', 'boolean' -%}
+                <ul class="storefront-filters__list">
+                  {%- for value in filter.values -%}
+                    <li>
+                      <label class="storefront-filters__option{% if value.count == 0 and value.active == false %} is-disabled{% endif %}">
+                        <input
+                          type="checkbox"
+                          name="{{ value.param_name }}"
+                          value="{{ value.value | escape }}"
+                          {% if value.active %}checked{% endif %}
+                          {% if value.count == 0 and value.active == false %}disabled{% endif %}
+                        />
+                        <span>{{ value.label | escape }}</span>
+                        <span class="storefront-filters__option-count">{{ value.count }}</span>
+                      </label>
+                    </li>
+                  {%- endfor -%}
+                </ul>
+              {%- when 'price_range' -%}
+                <div class="storefront-filters__price">
+                  <label>
+                    <span>Min ({{ cart.currency.symbol }})</span>
+                    <input
+                      type="number"
+                      name="{{ filter.min_value.param_name }}"
+                      {% if filter.min_value.value %}value="{{ filter.min_value.value | money_without_currency | replace: ',', '' }}"{% endif %}
+                      min="0"
+                      max="{{ filter.range_max | money_without_currency | replace: ',', '' }}"
+                      step="1"
+                      placeholder="0"
+                    />
+                  </label>
+                  <label>
+                    <span>Max ({{ cart.currency.symbol }})</span>
+                    <input
+                      type="number"
+                      name="{{ filter.max_value.param_name }}"
+                      {% if filter.max_value.value %}value="{{ filter.max_value.value | money_without_currency | replace: ',', '' }}"{% endif %}
+                      min="0"
+                      max="{{ filter.range_max | money_without_currency | replace: ',', '' }}"
+                      step="1"
+                      placeholder="{{ filter.range_max | money_without_currency | replace: ',', '' }}"
+                    />
+                  </label>
+                </div>
+            {%- endcase -%}
+            <button type="submit" class="storefront-filters__apply">Apply</button>
+          </div>
+        </details>
+      {%- endfor -%}
+    </div>
+
+    {%- assign has_active = false -%}
+    {%- for filter in results.filters -%}
+      {%- if filter.active_values.size > 0 or filter.min_value.value != nil or filter.max_value.value != nil -%}
+        {%- assign has_active = true -%}
+      {%- endif -%}
+    {%- endfor -%}
+
+    {%- if has_active -%}
+      <div class="storefront-filters__active">
+        {%- for filter in results.filters -%}
+          {%- for value in filter.active_values -%}
+            <a class="storefront-filters__chip" href="{{ value.url_to_remove }}">
+              <span>{{ filter.label | escape }}: {{ value.label | escape }}</span>
+              <span class="icon close-sm" aria-hidden="true"></span>
+            </a>
+          {%- endfor -%}
+          {%- if filter.type == 'price_range' -%}
+            {%- if filter.min_value.value != nil or filter.max_value.value != nil -%}
+              <a class="storefront-filters__chip" href="{{ filter.url_to_remove }}">
+                <span>
+                  {{ filter.min_value.value | default: 0 | money }}–{{ filter.max_value.value | default: filter.range_max | money }}
+                </span>
+                <span class="icon close-sm" aria-hidden="true"></span>
+              </a>
+            {%- endif -%}
+          {%- endif -%}
+        {%- endfor -%}
+        <a class="storefront-filters__clear" href="{{ clear_url | default: results.url | default: routes.search_url }}">Clear all</a>
+      </div>
+    {%- endif -%}
+  </form>
+{%- endif -%}

@@ -156,6 +156,11 @@
                 <button type="submit" class="add-to-cart">
                   Add to bag
                 </button>
+                {%- if section.settings.show_dynamic_checkout -%}
+                  <div class="product-dynamic-checkout">
+                    {{ form | payment_button }}
+                  </div>
+                {%- endif -%}
               {%- else -%}
                 <p>Sold Out</p>
               {%- endif -%}
@@ -207,10 +212,16 @@
         
         <div id="expanding-content">
 
+          {% assign custom_reviews = product.metafields.custom.reviews.value %}
+          {% assign review_source = custom_reviews | default: metaobjects.review.values %}
+          {% assign uses_product_reviews = false %}
+          {% if custom_reviews != blank %}
+            {% assign uses_product_reviews = true %}
+          {% endif %}
           {% assign review_count = 0 %}
           {% assign review_stars_total = 0 %}
-          {% for review in metaobjects.review.values %}
-            {%- if product == review.product.value -%}
+          {% for review in review_source %}
+            {%- if uses_product_reviews or product == review.product.value -%}
               {% assign review_count = review_count | plus: 1 %}
               {% assign review_stars_total = review_stars_total | plus: review.stars %}
             {%- endif -%}
@@ -232,8 +243,8 @@
                 <div class="icon chevron-down" id="reviews-icon"></div>
               </header>
               <div id="reviews-content" class="content">
-                {% for review in metaobjects.review.values %}
-                  {%- if product == review.product.value -%}
+                {% for review in review_source %}
+                  {%- if uses_product_reviews or product == review.product.value -%}
                     <article class="review">
                       <div>
                         <div class="stars">
@@ -324,7 +335,12 @@
 
         {% render 'universal-features-mini' %}
 
-        
+        {%- for block in section.blocks -%}
+          {%- case block.type -%}
+            {%- when '@app' -%}
+              {% render block %}
+          {%- endcase -%}
+        {%- endfor -%}
 
         {% comment %} {% render 'sharing' %} {% endcomment %}
       </div><!--End product content> -->
@@ -411,6 +427,18 @@
       "label": "Full width layout",
       "default": false,
       "info": "Expands the gallery to the full viewport width on desktop while keeping the buy box at a comfortable width. Override per product with metafield custom.full_width_gallery (true/false)."
+    },
+    {
+      "type": "checkbox",
+      "id": "show_dynamic_checkout",
+      "label": "Show dynamic checkout button",
+      "default": true,
+      "info": "Displays accelerated checkout options (Shop Pay, Apple Pay, Google Pay) below Add to bag."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "@app"
     }
   ]
 }

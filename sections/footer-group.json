@@ -1,0 +1,37 @@
+{
+  "name": "Footer",
+  "type": "footer",
+  "sections": {
+    "footer": {
+      "type": "footer",
+      "blocks": {
+        "37a6bace-d661-4e31-8d14-d2e2bc702b28": {
+          "type": "text",
+          "settings": {
+            "link_text": "Playpress on Facebook",
+            "link_url": "https://www.facebook.com/playpresstoys",
+            "link_icon": "facebook"
+          }
+        },
+        "ae9027c8-354f-465d-a160-03b0cc0d1bb5": {
+          "type": "text",
+          "settings": {
+            "link_text": "Playpress on Instagram",
+            "link_url": "https://instagram.com/playpresstoys",
+            "link_icon": "instagram"
+          }
+        }
+      },
+      "block_order": [
+        "37a6bace-d661-4e31-8d14-d2e2bc702b28",
+        "ae9027c8-354f-465d-a160-03b0cc0d1bb5"
+      ],
+      "settings": {
+        "footer_linklist": "footer"
+      }
+    }
+  },
+  "order": [
+    "footer"
+  ]
+}

@@ -327,14 +327,12 @@ window.sparkOptions = {
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5866HJRX"
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
-    {% section 'skip' %}
-    {% section 'header' %}
-    {% section 'delivery-bar' %}
+    {% sections 'header-group' %}
     <main id="main" data-money-format='{{ shop.money_format }}'>
       {% section 'breadcrumbs' %}
       {{ content_for_layout }}
     </main>
-    {% section 'footer' %}
-    {% section 'cart-modal' %}
+    {% sections 'footer-group' %}
+    {% sections 'overlay-group' %}
   </body>
 </html>

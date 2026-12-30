@@ -15,17 +15,21 @@
         </div>
       {%- endif -%}
       
-      <img
-        src="{{ section.settings.image | image_url: width: 1600 }}"
-        srcset="{{ section.settings.image | image_url: width: 600 }} 600w, {{ section.settings.image | image_url: width: 1000 }} 1000w, {{ section.settings.image | image_url: width: 1600 }} 1600w, {{ section.settings.image | image_url: width: 2048 }} 2048w"
-        sizes="(max-width: 769px) 100vw, 55vw"
-        alt="{{ section.settings.image.alt | default: section.settings.heading | escape }}"
-        is="in-action"
-        loading="eager"
-        fetchpriority="high"
-        width="1200"
-        height="800"
-        />
+      {%- assign hero_alt = section.settings.image.alt | default: section.settings.heading | escape -%}
+      {%- if section.settings.image != blank -%}
+        {{
+          section.settings.image
+          | image_url: width: 2048
+          | image_tag:
+            widths: '600, 1000, 1600, 2048',
+            sizes: '(max-width: 769px) 100vw, 55vw',
+            alt: hero_alt,
+            loading: 'eager',
+            fetchpriority: 'high',
+            width: 1200,
+            height: 800
+        }}
+      {%- endif -%}
       {% render 'hero-content', section: section %}
     </div>
   </a>

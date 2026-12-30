@@ -1,10 +1,18 @@
 {%- liquid
+  assign custom_reviews = product.metafields.custom.reviews.value
+  assign review_source = custom_reviews | default: metaobjects.review.values
+  assign uses_product_reviews = false
+  if custom_reviews != blank
+    assign uses_product_reviews = true
+  endif
   assign review_count = 0
   assign rating_sum = 0.0
-  for review in metaobjects.review.values
-    if product == review.product.value and review.stars != blank
-      assign review_count = review_count | plus: 1
-      assign rating_sum = rating_sum | plus: review.stars
+  for review in review_source
+    if review.stars != blank
+      if uses_product_reviews or product == review.product.value
+        assign review_count = review_count | plus: 1
+        assign rating_sum = rating_sum | plus: review.stars
+      endif
     endif
   endfor
   if review_count > 0
@@ -56,24 +64,26 @@
   },
   "review": [
     {%- assign emitted_reviews = 0 -%}
-    {%- for review in metaobjects.review.values -%}
-      {%- if product == review.product.value and review.stars != blank -%}
-        {%- if emitted_reviews > 0 -%},{%- endif -%}
-        {%- assign emitted_reviews = emitted_reviews | plus: 1 -%}
-        {
-          "@type": "Review",
-          "author": {
-            "@type": "Person",
-            "name": {{ review.name | default: 'Customer' | json }}
-          },
-          "reviewRating": {
-            "@type": "Rating",
-            "ratingValue": {{ review.stars }},
-            "bestRating": 5,
-            "worstRating": 1
-          },
-          "reviewBody": {{ review.body | strip_html | json }}
-        }
+    {%- for review in review_source -%}
+      {%- if review.stars != blank -%}
+        {%- if uses_product_reviews or product == review.product.value -%}
+          {%- if emitted_reviews > 0 -%},{%- endif -%}
+          {%- assign emitted_reviews = emitted_reviews | plus: 1 -%}
+          {
+            "@type": "Review",
+            "author": {
+              "@type": "Person",
+              "name": {{ review.name | default: 'Customer' | json }}
+            },
+            "reviewRating": {
+              "@type": "Rating",
+              "ratingValue": {{ review.stars }},
+              "bestRating": 5,
+              "worstRating": 1
+            },
+            "reviewBody": {{ review.body | strip_html | json }}
+          }
+        {%- endif -%}
       {%- endif -%}
     {%- endfor -%}
   ],

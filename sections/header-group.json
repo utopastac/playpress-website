@@ -1,0 +1,92 @@
+{
+  "name": "Header",
+  "type": "header",
+  "sections": {
+    "skip": {
+      "type": "skip",
+      "settings": {}
+    },
+    "header": {
+      "type": "header",
+      "blocks": {
+        "search_sugg_shop": {
+          "type": "search_suggestion",
+          "settings": {
+            "title": "Shop all products",
+            "subtitle": "Browse the full range",
+            "product": "",
+            "collection": "",
+            "page": "",
+            "link_url": "shopify://pages/shop"
+          }
+        },
+        "search_sugg_new_sets": {
+          "type": "search_suggestion",
+          "settings": {
+            "title": "",
+            "subtitle": "",
+            "product": "",
+            "collection": "new-sets",
+            "page": "",
+            "link_url": ""
+          }
+        },
+        "search_sugg_delivery": {
+          "type": "search_suggestion",
+          "settings": {
+            "title": "Delivery",
+            "subtitle": "Free UK delivery & shipping info",
+            "product": "",
+            "collection": "",
+            "page": "",
+            "link_url": "shopify://pages/delivery"
+          }
+        },
+        "search_sugg_help": {
+          "type": "search_suggestion",
+          "settings": {
+            "title": "Help & returns",
+            "subtitle": "Full refunds, damaged sets & FAQs",
+            "product": "",
+            "collection": "",
+            "page": "",
+            "link_url": "shopify://pages/help"
+          }
+        }
+      },
+      "block_order": [
+        "search_sugg_shop",
+        "search_sugg_new_sets",
+        "search_sugg_delivery",
+        "search_sugg_help"
+      ],
+      "settings": {
+        "main_linklist": "main-menu",
+        "enable_search": true,
+        "search_placeholder": "Search products…",
+        "enable_mobile_shop_menu": true,
+        "shop_promo_enable": true,
+        "shop_promo_image": "shopify://shop_images/mini-sets.jpg",
+        "shop_promo_layout": "stacked",
+        "shop_promo_title": "Buy 2 sets, get a 3rd 50% off",
+        "shop_promo_subtitle": "Mix & match your favourites",
+        "shop_promo_theme": "navy",
+        "shop_promo_url": "",
+        "shop_age_menu": "",
+        "shop_price_menu": "",
+        "shop_bestsellers_heading": "Best sellers",
+        "shop_bestsellers_collection": "",
+        "shop_bestsellers_limit": 5
+      }
+    },
+    "delivery-bar": {
+      "type": "delivery-bar",
+      "settings": {}
+    }
+  },
+  "order": [
+    "skip",
+    "header",
+    "delivery-bar"
+  ]
+}

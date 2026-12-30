@@ -3,6 +3,10 @@
 <div is="shop">
   {% render 'section-header', title: collection.title, text: collection.description, large: true, center: true %}
 
+  {%- if section.settings.use_native_filters -%}
+    {% render 'storefront-filters', results: collection, form_action: collection.url, clear_url: collection.url %}
+  {%- endif -%}
+
   {%- assign use_dynamic_grid = true -%}
   {%- if section.settings.dynamic_grid == false -%}
     {%- assign use_dynamic_grid = false -%}
@@ -44,6 +48,13 @@
       "id": "show_filtering_options",
       "label": "Show Filter options",
       "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "use_native_filters",
+      "label": "Use Shopify Search & Discovery filters",
+      "default": false,
+      "info": "Shows native collection.filters configured in Shopify's Search & Discovery app (age range, price, availability, etc.)."
     },
     {
       "type": "text",

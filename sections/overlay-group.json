@@ -1,0 +1,13 @@
+{
+  "name": "Overlays",
+  "type": "custom.overlay",
+  "sections": {
+    "cart-modal": {
+      "type": "cart-modal",
+      "settings": {}
+    }
+  },
+  "order": [
+    "cart-modal"
+  ]
+}

@@ -37,107 +37,6 @@
     "favicon": "shopify://shop_images/favicon.png",
     "type_header_font": "helvetica_n7",
     "sections": {
-      "header": {
-        "type": "header",
-        "blocks": {
-          "search_sugg_shop": {
-            "type": "search_suggestion",
-            "settings": {
-              "title": "Shop all products",
-              "subtitle": "Browse the full range",
-              "product": "",
-              "collection": "",
-              "page": "",
-              "link_url": "shopify://pages/shop"
-            }
-          },
-          "search_sugg_new_sets": {
-            "type": "search_suggestion",
-            "settings": {
-              "title": "",
-              "subtitle": "",
-              "product": "",
-              "collection": "new-sets",
-              "page": "",
-              "link_url": ""
-            }
-          },
-          "search_sugg_delivery": {
-            "type": "search_suggestion",
-            "settings": {
-              "title": "Delivery",
-              "subtitle": "Free UK delivery & shipping info",
-              "product": "",
-              "collection": "",
-              "page": "",
-              "link_url": "shopify://pages/delivery"
-            }
-          },
-          "search_sugg_help": {
-            "type": "search_suggestion",
-            "settings": {
-              "title": "Help & returns",
-              "subtitle": "Full refunds, damaged sets & FAQs",
-              "product": "",
-              "collection": "",
-              "page": "",
-              "link_url": "shopify://pages/help"
-            }
-          }
-        },
-        "block_order": [
-          "search_sugg_shop",
-          "search_sugg_new_sets",
-          "search_sugg_delivery",
-          "search_sugg_help"
-        ],
-        "settings": {
-          "main_linklist": "main-menu",
-          "enable_search": true,
-          "search_placeholder": "Search products…",
-          "enable_mobile_shop_menu": true,
-          "shop_promo_enable": true,
-          "shop_promo_image": "shopify://shop_images/mini-sets.jpg",
-          "shop_promo_layout": "stacked",
-          "shop_promo_title": "Buy 2 sets, get a 3rd 50% off",
-          "shop_promo_subtitle": "Mix & match your favourites",
-          "shop_promo_theme": "navy",
-          "shop_promo_url": "",
-          "shop_age_menu": "",
-          "shop_price_menu": "",
-          "shop_bestsellers_heading": "Best sellers",
-          "shop_bestsellers_collection": "",
-          "shop_bestsellers_limit": 5
-        }
-      },
-      "footer": {
-        "type": "footer",
-        "blocks": {
-          "37a6bace-d661-4e31-8d14-d2e2bc702b28": {
-            "type": "text",
-            "settings": {
-              "link_text": "Playpress on Facebook",
-              "link_url": "https://www.facebook.com/playpresstoys",
-              "link_icon": "facebook"
-            }
-          },
-          "ae9027c8-354f-465d-a160-03b0cc0d1bb5": {
-            "type": "text",
-            "settings": {
-              "link_text": "Playpress on Instagram",
-              "link_url": "https://instagram.com/playpresstoys",
-              "link_icon": "instagram"
-            }
-          }
-        },
-        "block_order": [
-          "37a6bace-d661-4e31-8d14-d2e2bc702b28",
-          "ae9027c8-354f-465d-a160-03b0cc0d1bb5"
-        ],
-        "settings": {
-          "footer_linklist": "footer"
-        }
-      },
       "breadcrumbs": {
         "type": "breadcrumbs",
         "settings": {}
@@ -146,20 +45,12 @@
         "type": "collections",
         "settings": {}
       },
-      "skip": {
-        "type": "skip",
-        "settings": {}
-      },
       "product-recommendations": {
         "type": "product-recommendations",
         "settings": {}
       },
       "about-brand": {
         "type": "about-brand",
-        "settings": {}
-      },
-      "delivery-bar": {
-        "type": "delivery-bar",
         "settings": {}
       },
       "warning-banner": {
@@ -171,10 +62,6 @@
           "link_url": "",
           "show_banner": false
         }
-      },
-      "cart-modal": {
-        "type": "cart-modal",
-        "settings": {}
       }
     },
     "content_for_index": [],
