@@ -66,12 +66,12 @@
   --color-green-1000: #2d8872;
   --color-green-1000-10: rgb(45 136 114 / 0.1);
 
-  /* Offer / promo green */
-  --color-offer-bg: #e7f8ee;
-  --color-offer-bg-hover: #d3f2e0;
-  --color-offer-border: #7ad9a4;
-  --color-offer-accent: #098741;
-  --color-offer-ink: #0a4d28;
+  /* Offer / promo green (matches --color-new-bg / --color-new-text) */
+  --color-offer-bg: #e7ffef;
+  --color-offer-bg-hover: #cfffe0;
+  --color-offer-border: #86ffae;
+  --color-offer-accent: #86ffae;
+  --color-offer-ink: #005b13;
   --color-teal-1000: #0c7489;
   --color-magenta-1000: #c92358;
   --color-magenta-1000-15: rgb(201 35 88 / 0.15);

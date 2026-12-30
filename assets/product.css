@@ -488,7 +488,7 @@ div[is="product"] {
       padding: var(--space-1) var(--space-1-5);
       border-radius: 0;
       background: var(--color-offer-accent);
-      color: var(--color-white);
+      color: var(--color-offer-ink);
       font-family: var(--font-heading);
       font-size: var(--text-body-4);
       font-weight: var(--weight-bold);
@@ -513,7 +513,7 @@ div[is="product"] {
       align-self: center;
       width: var(--space-2-5);
       height: var(--space-2-5);
-      background-color: var(--color-offer-accent);
+      background-color: var(--color-offer-ink);
       transition: transform var(--duration-fast) var(--ease-standard);
     }
   }
