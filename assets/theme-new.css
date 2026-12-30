@@ -432,6 +432,8 @@ button[is="outline-button"] {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  position: relative;
+  overflow: hidden;
   cursor: pointer;
   font-family: var(--font-body);
   font-size: var(--text-body-4);
@@ -511,6 +513,12 @@ button[type="submit"],
   to {
     transform: rotate(360deg);
   }
+}
+
+.button-loading,
+.button-added {
+  position: relative;
+  overflow: hidden;
 }
 
 .button-loading > *,
@@ -1137,6 +1145,35 @@ button.add-to-cart .icon.add-to-cart__plus {
   transition: width var(--duration-normal) var(--ease-standard);
 }
 
+.cart-item-offers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-0-5);
+  margin-top: var(--space-0-5);
+
+  &[hidden] {
+    display: none;
+  }
+}
+
+.cart-offer-pill {
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  padding: 0.2rem var(--space-0-75);
+  border: 1px solid var(--color-offer-border);
+  border-radius: var(--radius-pill);
+  background: var(--color-offer-bg);
+  color: var(--color-offer-ink);
+  font-family: var(--font-heading);
+  font-size: var(--text-micro);
+  font-weight: var(--weight-regular);
+  line-height: 1.25;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
 .cart-discount {
   margin-bottom: 0;
 
@@ -1219,6 +1256,8 @@ button.add-to-cart .icon.add-to-cart__plus {
 
     & button[is="outline-button"] {
       flex-shrink: 0;
+      position: relative;
+      overflow: hidden;
       height: auto;
       background: var(--color-white);
       border-color: var(--color-blue-300);

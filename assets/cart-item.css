@@ -54,13 +54,18 @@
 
   & .image {
     width: 10rem;
+    aspect-ratio: 6 / 5;
     flex-shrink: 0;
-    margin: var(--space-1) var(--space-1) var(--space-1) 0;
+    margin: var(--space-1) var(--space-1-5) var(--space-1) 0;
+    border-radius: var(--radius-xs);
+    overflow: hidden;
+    background: var(--color-grey-100);
 
     & img {
       width: 100%;
-      height: auto;
-      border-radius: var(--radius-xs);
+      height: 100%;
+      object-fit: contain;
+      border-radius: 0;
     }
   }
 
@@ -102,7 +107,12 @@
     white-space: nowrap;
 
     & .price-original {
-      font-size: var(--text-body-3);
+      font-size: var(--text-body-4);
+      color: var(--color-grey-500);
+    }
+
+    & .price-discounted {
+      color: var(--color-offer-ink);
     }
 
     @media (width >= 770px) {

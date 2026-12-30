@@ -16,7 +16,9 @@ window.addEventListener('load', () => {
   const drawerCountEl = document.querySelector('#cart-drawer-count');
   const drawerSubtotalEl = document.querySelector('#cart-drawer-subtotal');
   const drawerDiscountRowEl = document.querySelector('#cart-drawer-discount-row');
+  const drawerDiscountLabelEl = document.querySelector('#cart-drawer-discount-label');
   const drawerDiscountEl = document.querySelector('#cart-drawer-discount');
+  const drawerShippingRowEl = document.querySelector('#cart-drawer-shipping-row');
   const drawerShippingEl = document.querySelector('#cart-drawer-shipping');
   const drawerTotalEl = document.querySelector('#cart-drawer-total');
   const drawerPostageEl = document.querySelector('#cart-drawer-postage');
@@ -272,23 +274,39 @@ window.addEventListener('load', () => {
     }
   }
 
+  function extractAutoDiscountTitles(item) {
+    const titles = [];
+    (item?.line_level_discount_allocations ?? []).forEach((alloc) => {
+      const app = alloc?.discount_application;
+      if (app?.type !== 'discount_code' && app?.title && !titles.includes(app.title)) {
+        titles.push(app.title);
+      }
+    });
+    return titles;
+  }
+
   function groupCartItems(items) {
     const byVariant = new Map();
     (items ?? []).forEach((item) => {
       const variantKey = String(item.variant_id);
       const finalPrice = item.final_line_price ?? item.line_price ?? 0;
       const originalPrice = item.original_line_price ?? finalPrice;
+      const autoTitles = extractAutoDiscountTitles(item);
       const existing = byVariant.get(variantKey);
       if (existing) {
         existing.quantity += item.quantity;
         existing.final_line_price += finalPrice;
         existing.original_line_price += originalPrice;
         existing.lines.push({ key: item.key, quantity: item.quantity });
+        autoTitles.forEach((t) => {
+          if (!existing.auto_discounts.includes(t)) { existing.auto_discounts.push(t); }
+        });
       } else {
         byVariant.set(variantKey, {
           ...item,
           final_line_price: finalPrice,
           original_line_price: originalPrice,
+          auto_discounts: autoTitles,
           lines: [{ key: item.key, quantity: item.quantity }],
         });
       }
@@ -381,10 +399,20 @@ window.addEventListener('load', () => {
     if (drawerTitleWrapEl) { drawerTitleWrapEl.classList.toggle('has-items', itemCount > 0); }
     if (drawerSubtotalEl) { drawerSubtotalEl.textContent = window.formatMoney(subtotalCents, format); }
     if (drawerDiscountRowEl) { drawerDiscountRowEl.hidden = totalDiscount <= 0; }
+    if (drawerDiscountLabelEl) {
+      const cartAutoTitles = (cart.cart_level_discount_applications ?? [])
+        .filter((app) => app?.type !== 'discount_code' && app?.title)
+        .map((app) => app.title);
+      const uniqueTitles = Array.from(new Set(cartAutoTitles));
+      drawerDiscountLabelEl.textContent = uniqueTitles.length > 0
+        ? `Discount · ${uniqueTitles.join(', ')}`
+        : 'Discount';
+    }
     if (drawerDiscountEl && totalDiscount > 0) {
       drawerDiscountEl.textContent = `−${window.formatMoney(totalDiscount, format)}`;
     }
-    if (drawerShippingEl) { drawerShippingEl.textContent = met ? 'Free' : ukShippingLabel; }
+    if (drawerShippingRowEl) { drawerShippingRowEl.hidden = met; }
+    if (drawerShippingEl) { drawerShippingEl.textContent = ukShippingLabel; }
     if (drawerTotalEl) { drawerTotalEl.textContent = window.formatMoney(totalWithShipping, format); }
 
     const pct = Math.min(100, Math.round(((cart.total_price ?? 0) / postageThresholdCents) * 100));
@@ -470,6 +498,7 @@ window.addEventListener('load', () => {
         const imgLink = li.querySelector('.image a');
         const img = li.querySelector('.image img');
         const titleLink = li.querySelector('.title a');
+        const offersEl = li.querySelector('.cart-drawer__item-offers');
         const qtyInput = li.querySelector('.quantity input');
         const priceEl = li.querySelector('.price');
         const removeBtn = li.querySelector('.remove-item');
@@ -482,6 +511,18 @@ window.addEventListener('load', () => {
         if (titleLink) {
           titleLink.href = item.url || '#';
           titleLink.textContent = item.product_title || '';
+        }
+        if (offersEl) {
+          const offers = item.auto_discounts ?? [];
+          if (offers.length > 0) {
+            offersEl.innerHTML = offers
+              .map((title) => `<span class="cart-drawer__offer-pill">${escapeRecentHtml(title)}</span>`)
+              .join('');
+            offersEl.hidden = false;
+          } else {
+            offersEl.innerHTML = '';
+            offersEl.hidden = true;
+          }
         }
         if (qtyInput) { qtyInput.value = String(item.quantity); }
         if (priceEl) {
@@ -567,7 +608,10 @@ window.addEventListener('load', () => {
   }
 
   function setDrawerDiscountLoading(isLoading) {
-    if (drawerDiscountApplyEl) { drawerDiscountApplyEl.disabled = isLoading; }
+    if (drawerDiscountApplyEl) {
+      drawerDiscountApplyEl.disabled = isLoading;
+      drawerDiscountApplyEl.classList.toggle('button-loading', isLoading);
+    }
     if (drawerDiscountInputEl) { drawerDiscountInputEl.disabled = isLoading; }
   }
 

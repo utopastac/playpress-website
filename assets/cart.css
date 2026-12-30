@@ -72,6 +72,11 @@ div[is="cart"] {
         padding-top: var(--space-2);
       }
 
+      &:first-child .cart-discount__toggle {
+        font-weight: var(--weight-medium);
+        color: var(--color-text-subtle);
+      }
+
       &:nth-child(2) {
         margin-inline: calc(-1 * var(--space-3));
         padding-inline: var(--space-3);
@@ -113,10 +118,13 @@ div[is="cart"] {
       &.cart-postage--met {
         & .cart-postage__check {
           display: block;
+          width: var(--space-3);
+          height: var(--space-3);
+          background-color: var(--color-offer-ink);
         }
 
         & .cart-postage__message {
-          color: var(--color-green-1000);
+          color: var(--color-offer-ink);
         }
 
         & .cart-postage__bar {
@@ -304,7 +312,8 @@ div[is="cart"] {
 
       & .cart-totals__discount {
         & .discount-price {
-          color: var(--color-green-1000);
+          color: var(--color-offer-ink);
+          font-weight: var(--weight-bold);
         }
       }
 

@@ -158,23 +158,62 @@ window.addEventListener('load', () => {
     }
   }
 
+  function extractAutoDiscountTitles(item) {
+    const titles = [];
+    (item?.line_level_discount_allocations ?? []).forEach((alloc) => {
+      const app = alloc?.discount_application;
+      if (app?.type !== 'discount_code' && app?.title && !titles.includes(app.title)) {
+        titles.push(app.title);
+      }
+    });
+    return titles;
+  }
+
+  function escapeOfferHtml(str) {
+    return String(str ?? '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function renderLineOffers(el, item) {
+    const offersEl = el.querySelector('.cart-item-offers');
+    if (!offersEl) { return; }
+    const offers = item.auto_discounts ?? extractAutoDiscountTitles(item);
+    if (offers.length > 0) {
+      offersEl.innerHTML = offers
+        .map((title) => `<span class="cart-offer-pill">${escapeOfferHtml(title)}</span>`)
+        .join('');
+      offersEl.hidden = false;
+    } else {
+      offersEl.innerHTML = '';
+      offersEl.hidden = true;
+    }
+  }
+
   function groupCartItems(items) {
     const byVariant = new Map();
     (items ?? []).forEach((item) => {
       const variantKey = String(item.variant_id);
       const finalPrice = item.final_line_price ?? item.line_price ?? 0;
       const originalPrice = item.original_line_price ?? finalPrice;
+      const autoTitles = extractAutoDiscountTitles(item);
       const existing = byVariant.get(variantKey);
       if (existing) {
         existing.quantity += item.quantity;
         existing.final_line_price += finalPrice;
         existing.original_line_price += originalPrice;
         existing.lines.push({ key: item.key, quantity: item.quantity });
+        autoTitles.forEach((t) => {
+          if (!existing.auto_discounts.includes(t)) { existing.auto_discounts.push(t); }
+        });
       } else {
         byVariant.set(variantKey, {
           ...item,
           final_line_price: finalPrice,
           original_line_price: originalPrice,
+          auto_discounts: autoTitles,
           lines: [{ key: item.key, quantity: item.quantity }],
         });
       }
@@ -225,6 +264,7 @@ window.addEventListener('load', () => {
         }
         const priceEl = el.querySelector('.price');
         renderLinePrice(priceEl, group, format);
+        renderLineOffers(el, group);
         return;
       }
 
@@ -253,6 +293,7 @@ window.addEventListener('load', () => {
       image.src = item.image ?? '';
       image.alt = item.product_title ?? '';
     }
+    renderLineOffers(el, item);
     if (titleLink) {
       titleLink.href = item.url;
       titleLink.textContent = item.product_title ?? '';
@@ -553,9 +594,21 @@ window.addEventListener('load', () => {
     syncCartItems(cart, animatingOutEl);
 
     const discountRow = document.querySelector('#cart-discount-row');
+    const discountLabelEl = document.querySelector('#cart-discount-label');
     const subtotalEl = document.querySelector('.subtotal-price');
     const discountEl = document.querySelector('.discount-price');
     const shippingEl = document.querySelector('.shipping-price');
+
+    if (discountLabelEl) {
+      const autoTitles = Array.from(new Set(
+        (cart.cart_level_discount_applications ?? [])
+          .filter((app) => app?.type !== 'discount_code' && app?.title)
+          .map((app) => app.title),
+      ));
+      discountLabelEl.textContent = autoTitles.length > 0
+        ? `Discount · ${autoTitles.join(', ')}`
+        : 'Discount';
+    }
 
     if (subtotalEl) {
       subtotalEl.textContent = formatMoney(
@@ -735,7 +788,10 @@ window.addEventListener('load', () => {
   function setDiscountLoading(isLoading) {
     const applyBtn = document.querySelector('#discount-apply');
     const input = document.querySelector('#discount-code');
-    if (applyBtn) { applyBtn.disabled = isLoading; }
+    if (applyBtn) {
+      applyBtn.disabled = isLoading;
+      applyBtn.classList.toggle('button-loading', isLoading);
+    }
     if (input) { input.disabled = isLoading; }
   }
 

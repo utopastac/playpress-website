@@ -60,9 +60,12 @@
         </span>
         <h2 id="cart-drawer-title" is="label">Your bag</h2>
       </div>
-      <button type="button" id="cart-modal-close" aria-label="Close bag">
-        <div class="icon close" aria-hidden="true"></div>
-      </button>
+      <div class="cart-drawer__header-actions">
+        <a href="/cart" id="cart-modal-cart-link" class="cart-drawer__view-bag">View bag</a>
+        <button type="button" id="cart-modal-close" aria-label="Close bag">
+          <div class="icon close" aria-hidden="true"></div>
+        </button>
+      </div>
     </header>
 
     {%- assign topup_col = settings.cart_easy_add_collection | default: collections['under-10'] | default: collections['under-11'] | default: collections['mini-sets'] -%}
@@ -136,6 +139,7 @@
           <div class="info">
             <div class="title">
               <a href=""></a>
+              <div class="cart-drawer__item-offers" hidden></div>
             </div>
             <div class="meta">
               {% render 'cart-quantity-control', value: 1 %}
@@ -167,10 +171,10 @@
           <span id="cart-drawer-subtotal">{{ cart.original_total_price | money }}</span>
         </div>
         <div class="cart-drawer__totals-row is-discount" id="cart-drawer-discount-row"{% unless cart.total_discount > 0 %} hidden{% endunless %}>
-          <span>Discount</span>
+          <span id="cart-drawer-discount-label">Discount</span>
           <span id="cart-drawer-discount">−{{ cart.total_discount | money }}</span>
         </div>
-        <div class="cart-drawer__totals-row">
+        <div class="cart-drawer__totals-row" id="cart-drawer-shipping-row"{% if cart.total_price >= free_delivery_threshold_cents %} hidden{% endif %}>
           <span class="cart-drawer__shipping-label">
             Estimated UK shipping
             <a
@@ -180,7 +184,7 @@
               title="Delivery information"
             >?</a>
           </span>
-          <span id="cart-drawer-shipping">{% if cart.total_price >= free_delivery_threshold_cents %}Free{% else %}{{ uk_charge_below }}{% endif %}</span>
+          <span id="cart-drawer-shipping">{{ uk_charge_below }}</span>
         </div>
         <div class="cart-drawer__totals-row is-total">
           <span>Total</span>
@@ -188,7 +192,6 @@
         </div>
       </div>
       <div class="cart-drawer__actions">
-        <a href="/cart" id="cart-modal-cart-link">View bag</a>
         <a href="/checkout" id="cart-modal-checkout-link" is="button">Checkout<div class="icon arrow-right"></div></a>
       </div>
       {%- if additional_checkout_buttons -%}

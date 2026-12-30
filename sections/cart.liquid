@@ -85,6 +85,27 @@
                     <div class="info">
                       <div class="title">
                         <a href="{{ item.url | within: collections.all }}">{{ item.product.title }}</a>
+                        {%- assign auto_offer_titles = '' -%}
+                        {%- for sibling in cart.items -%}
+                          {%- if sibling.variant_id == item.variant_id -%}
+                            {%- for alloc in sibling.line_level_discount_allocations -%}
+                              {%- if alloc.discount_application.type != 'discount_code' and alloc.discount_application.title != blank -%}
+                                {%- assign offer_tok = '||' | append: alloc.discount_application.title | append: '||' -%}
+                                {%- unless auto_offer_titles contains offer_tok -%}
+                                  {%- assign auto_offer_titles = auto_offer_titles | append: offer_tok -%}
+                                {%- endunless -%}
+                              {%- endif -%}
+                            {%- endfor -%}
+                          {%- endif -%}
+                        {%- endfor -%}
+                        {%- assign offer_list = auto_offer_titles | split: '||' -%}
+                        <div class="cart-item-offers"{% if auto_offer_titles == '' %} hidden{% endif %}>
+                          {%- for offer_title in offer_list -%}
+                            {%- if offer_title != blank -%}
+                              <span class="cart-offer-pill">{{ offer_title | escape }}</span>
+                            {%- endif -%}
+                          {%- endfor -%}
+                        </div>
                       </div>
                       <div class="meta">
                         {% render 'cart-quantity-control', id: item.id, value: grouped_qty %}
@@ -117,6 +138,7 @@
                 <div class="info">
                   <div class="title">
                     <a href=""></a>
+                    <div class="cart-item-offers" hidden></div>
                   </div>
                   <div class="meta">
                     {% render 'cart-quantity-control', value: 1 %}
@@ -270,7 +292,7 @@
                     <td class="subtotal-price">{{ cart.total_price | money }}</td>
                   </tr>
                   <tr class="cart-totals__row cart-totals__discount" id="cart-discount-row" hidden>
-                    <th scope="row">Discount</th>
+                    <th scope="row" id="cart-discount-label">Discount</th>
                     <td class="discount-price"></td>
                   </tr>
                   <tr class="cart-totals__row cart-totals__shipping" id="cart-shipping-row"{% if cart.item_count == 0 %} hidden{% endif %}>
