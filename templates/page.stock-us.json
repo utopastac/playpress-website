@@ -28,10 +28,11 @@
         "subtext": "We love shops buying from us directly, but all our products are also available with Faire",
         "link_text": "Shop with Faire",
         "link_url": "shopify://pages/faire",
-        "image": "shopify://shop_images/faire.jpg",
+        "image": "shopify://shop_images/Faire_d851c6a8-f066-4cb4-817c-a8a1f0d45c9d.jpg",
         "bg_color": "#1b1b1b",
         "text_color": "#ffffff",
-        "layout": "left"
+        "layout": "left",
+        "overlay_effect": "none"
       }
     },
     "gap_MMXTVB": {
