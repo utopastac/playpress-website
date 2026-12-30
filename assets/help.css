@@ -250,7 +250,14 @@ div[is="help"] {
   & .help-group__items {
     display: flex;
     flex-direction: column;
-    gap: var(--space-1-5);
+    gap: 0;
+
+    &:has(.help-item) {
+      background: var(--color-white);
+      border: 1px solid var(--color-blue-100);
+      border-radius: var(--radius-card);
+      overflow: hidden;
+    }
   }
 
   & .help-group__empty {
@@ -262,18 +269,15 @@ div[is="help"] {
   }
 
   & .help-item {
-    background: var(--color-white);
-    border: 1px solid var(--color-blue-100);
-    border-radius: var(--radius-card);
-    overflow: hidden;
-    transition: border-color var(--duration-fast) var(--ease-standard);
+    border-top: 1px solid var(--color-blue-100);
+    transition: background-color var(--duration-fast) var(--ease-standard);
 
-    &:hover {
-      border-color: var(--color-blue-300);
+    &:first-child {
+      border-top: none;
     }
 
     &[open] {
-      border-color: var(--color-blue-300);
+      background: var(--color-blue-50);
 
       & summary .icon.chevron-down {
         transform: rotate(180deg);
@@ -289,10 +293,15 @@ div[is="help"] {
       gap: var(--space-2);
       padding: var(--space-2) var(--space-2-5);
       font-family: var(--font-heading);
-      font-size: var(--text-body-2);
-      font-weight: var(--weight-bold);
+      font-size: var(--text-body-1);
+      font-weight: var(--weight-medium);
       line-height: var(--leading-snug);
       color: var(--color-grey-1200);
+      transition: background-color var(--duration-fast) var(--ease-standard);
+
+      &:hover {
+        background: var(--color-blue-50);
+      }
 
       &::-webkit-details-marker {
         display: none;
@@ -301,7 +310,6 @@ div[is="help"] {
       &:focus-visible {
         outline: none;
         box-shadow: inset 0 0 0 2px var(--color-blue-1000);
-        border-radius: var(--radius-card);
       }
 
       & .icon.chevron-down {
