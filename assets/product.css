@@ -462,17 +462,18 @@ div[is="product"] {
     gap: var(--space-1-5);
     margin: 0 0 var(--space-2);
     padding: 0 var(--space-1-5) 0 0;
-    background: var(--color-blue-50);
-    border: 1px solid color-mix(in srgb, var(--color-blue-1000) 20%, transparent);
+    background: var(--color-offer-bg);
+    border: 1px solid var(--color-offer-border);
     border-radius: var(--radius-xs);
     overflow: hidden;
     text-decoration: none;
-    color: var(--color-text);
-    transition: background-color var(--duration-fast) var(--ease-standard);
+    color: var(--color-offer-ink);
+    transition: background-color var(--duration-fast) var(--ease-standard), border-color var(--duration-fast) var(--ease-standard);
 
     @media (hover: hover) and (pointer: fine) {
       &:hover {
-        background: var(--color-blue-100);
+        background: var(--color-offer-bg-hover);
+        border-color: var(--color-offer-accent);
 
         & .product-bundle-callout__arrow {
           transform: translateX(0.3rem);
@@ -486,8 +487,8 @@ div[is="product"] {
       align-items: center;
       padding: var(--space-1) var(--space-1-5);
       border-radius: 0;
-      background: var(--color-yolk-1000);
-      color: var(--color-blue-1000);
+      background: var(--color-offer-accent);
+      color: var(--color-white);
       font-family: var(--font-heading);
       font-size: var(--text-body-4);
       font-weight: var(--weight-bold);
@@ -512,7 +513,7 @@ div[is="product"] {
       align-self: center;
       width: var(--space-2-5);
       height: var(--space-2-5);
-      background-color: var(--color-blue-1000);
+      background-color: var(--color-offer-accent);
       transition: transform var(--duration-fast) var(--ease-standard);
     }
   }
