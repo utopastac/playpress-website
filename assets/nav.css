@@ -54,7 +54,7 @@ nav[is="menu"] {
         &.dropdown--shop {
           left: -6rem;
           z-index: var(--z-main-menu);
-          padding: var(--space-2-5);
+          padding: 0 var(--space-2-5);
           max-width: calc(100vw - 3.2rem);
 
           & .dropdown__backdrop,
@@ -99,6 +99,10 @@ nav[is="menu"] {
             margin: 0;
             padding: 0;
 
+            @media (width >= 770px) {
+              padding-block: var(--space-2-5);
+            }
+
             & li {
               width: auto;
             }
@@ -110,6 +114,10 @@ nav[is="menu"] {
             display: flex;
             flex-direction: column;
             gap: var(--space-3);
+
+            @media (width >= 770px) {
+              padding-block: var(--space-2-5);
+            }
           }
 
           & .dropdown__promo {
@@ -272,6 +280,7 @@ nav[is="menu"] {
             @media (width >= 1080px) {
               display: flex;
               flex-direction: column;
+              padding-block: var(--space-2-5);
               padding-inline-start: var(--space-3);
               border-inline-start: 1px solid var(--color-border);
             }
