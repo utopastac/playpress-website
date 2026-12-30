@@ -143,29 +143,29 @@
           </header>
 
           <div data-spark="b2c-only">
-          <div class="product-buy-row">
-            <p is="product-price">{{ product.price | money }}</p>
-            {% form 'product', product %}
-              <select name="id" hidden>
-                {%- for variant in product.variants -%}
-                  <option selected="selected" value="{{ variant.id }}"></option>
-                {%- endfor -%}
-              </select>
+          {% form 'product', product, class: 'product-buy-form' %}
+            <select name="id" hidden>
+              {%- for variant in product.variants -%}
+                <option selected="selected" value="{{ variant.id }}"></option>
+              {%- endfor -%}
+            </select>
+            <div class="product-buy-row">
+              <p is="product-price">{{ product.price | money }}</p>
               {%- if product.available -%}
                 <input min="1" type="number" id="quantity" name="quantity" value="1"/>
                 <button type="submit" class="add-to-cart">
                   Add to bag
                 </button>
-                {%- if section.settings.show_dynamic_checkout -%}
-                  <div class="product-dynamic-checkout">
-                    {{ form | payment_button }}
-                  </div>
-                {%- endif -%}
               {%- else -%}
                 <p>Sold Out</p>
               {%- endif -%}
-            {% endform %}
-          </div>
+            </div>
+            {%- if product.available and section.settings.show_dynamic_checkout -%}
+              <div class="product-dynamic-checkout">
+                {{ form | payment_button }}
+              </div>
+            {%- endif -%}
+          {% endform %}
           {%- if product.available -%}
             <p class="product-dispatch-note">
               <span class="icon delivery" aria-hidden="true"></span>

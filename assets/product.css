@@ -343,39 +343,70 @@ div[is="product"] {
     margin-top: 0;
   }
 
-  & .product-buy-row {
+  & form.product-buy-form {
     display: flex;
-    flex-wrap: wrap;
-    align-items: center;
+    flex-direction: column;
     gap: var(--space-1-5);
     margin-bottom: var(--space-2);
+  }
+
+  & .product-buy-row {
+    display: flex;
+    align-items: center;
+    gap: var(--space-1);
+    margin-bottom: 0;
 
     & p[is="product-price"] {
-      padding-inline-end: 0;
+      padding-inline-end: var(--space-0-5);
       margin: 0;
       flex: 0 0 auto;
     }
 
-    & form {
-      flex: 1 1 20rem;
-      flex-wrap: wrap;
-      margin-bottom: 0;
+    & #quantity {
+      width: var(--space-8);
+      height: var(--space-7);
+      flex: 0 0 auto;
     }
 
-    & .product-dynamic-checkout {
-      flex: 1 0 100%;
-      margin-top: var(--space-0-5);
+    & button[type="submit"] {
+      flex: 1;
+      height: var(--space-7);
+      margin: 0;
+    }
 
-      & .shopify-payment-button__button {
-        border-radius: var(--btn-radius);
-        min-height: var(--btn-height);
-        font-family: var(--font-heading);
-        font-weight: var(--weight-bold);
+    & > p:not([is="product-price"]) {
+      flex: 1;
+      margin: 0;
+    }
+  }
+
+  & .product-dynamic-checkout {
+    width: 100%;
+
+    & .shopify-payment-button__button {
+      border-radius: var(--btn-radius);
+      min-height: var(--space-7);
+      font-family: var(--font-heading);
+      font-weight: var(--weight-bold);
+    }
+
+    & .shopify-payment-button__more-options {
+      margin-top: var(--space-1);
+      color: var(--color-text-muted);
+      font-family: var(--font-heading);
+      font-size: var(--text-body-4);
+      text-decoration: none;
+
+      @media (hover: hover) and (pointer: fine) {
+        &:hover {
+          color: var(--color-blue-1000);
+          text-decoration: underline;
+        }
       }
     }
   }
 
-  & form {
+  & form:not(.product-buy-form) {
     display: flex;
     margin-bottom: var(--space-2);
 
@@ -436,13 +467,14 @@ div[is="product"] {
 
   & .product-bundle-callout {
     display: flex;
-    align-items: center;
-    gap: var(--space-1);
+    align-items: stretch;
+    gap: var(--space-1-5);
     margin: 0 0 var(--space-2);
-    padding: var(--space-1) var(--space-1-5);
+    padding: 0 var(--space-1-5) 0 0;
     background: var(--color-blue-50);
     border: 1px solid color-mix(in srgb, var(--color-blue-1000) 20%, transparent);
     border-radius: var(--radius-xs);
+    overflow: hidden;
     text-decoration: none;
     color: var(--color-text);
     transition: background-color var(--duration-fast) var(--ease-standard);
@@ -459,8 +491,10 @@ div[is="product"] {
 
     & .product-bundle-callout__badge {
       flex-shrink: 0;
-      padding: var(--space-0-25) var(--space-0-75);
-      border-radius: var(--radius-pill);
+      display: inline-flex;
+      align-items: center;
+      padding: var(--space-1) var(--space-1-5);
+      border-radius: 0;
       background: var(--color-yolk-1000);
       color: var(--color-blue-1000);
       font-family: var(--font-heading);
@@ -473,7 +507,10 @@ div[is="product"] {
 
     & .product-bundle-callout__text {
       flex: 1 1 auto;
+      display: flex;
+      align-items: center;
       min-width: 0;
+      padding-block: var(--space-1);
       font-size: var(--text-body-3);
       font-weight: var(--weight-medium);
       line-height: var(--leading-snug);
@@ -481,6 +518,7 @@ div[is="product"] {
 
     & .product-bundle-callout__arrow {
       flex-shrink: 0;
+      align-self: center;
       width: var(--space-2-5);
       height: var(--space-2-5);
       background-color: var(--color-blue-1000);
