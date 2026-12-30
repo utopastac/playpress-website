@@ -12,6 +12,7 @@ window.addEventListener('load', () => {
   const drawerRecentEl = document.querySelector('#cart-drawer-recent');
   const drawerRecentListEl = document.querySelector('#cart-drawer-recent-list');
   const drawerFooterEl = document.querySelector('#cart-drawer-footer');
+  const drawerTitleWrapEl = document.querySelector('#cart-drawer-title-wrap');
   const drawerCountEl = document.querySelector('#cart-drawer-count');
   const drawerSubtotalEl = document.querySelector('#cart-drawer-subtotal');
   const drawerDiscountRowEl = document.querySelector('#cart-drawer-discount-row');
@@ -29,9 +30,20 @@ window.addEventListener('load', () => {
   const drawerSuggestAddBtn = document.querySelector('#cart-drawer-suggest-add');
   const drawerUnderTenEl = document.querySelector('#cart-drawer-under-ten');
   const drawerBundleNudgeEl = document.querySelector('#cart-drawer-bundle-nudge');
+  const drawerDiscountRootEl = document.querySelector('#drawer-cart-discount');
+  const drawerDiscountToggleEl = document.querySelector('#drawer-discount-toggle');
+  const drawerDiscountFormEl = document.querySelector('#drawer-discount-form');
+  const drawerDiscountInputEl = document.querySelector('#drawer-discount-code');
+  const drawerDiscountApplyEl = document.querySelector('#drawer-discount-apply');
+  const drawerDiscountChipsEl = document.querySelector('#drawer-discount-chips');
+  const drawerDiscountChipLabelEl = document.querySelector('#drawer-discount-chip-label');
+  const drawerDiscountChipRemoveEl = document.querySelector('#drawer-discount-chip-remove');
+  const drawerDiscountMsgEl = document.querySelector('#drawer-discount-message');
+  const drawerCheckoutLinkEl = document.querySelector('#cart-modal-checkout-link');
   const bundlePickerEl = document.querySelector('#bundle-picker-modal');
   const topupPickerEl = document.querySelector('#topup-picker-modal');
   let activePickerEl = null;
+  let drawerDiscountCode = '';
 
   let miniProducts = [];
   try {
@@ -43,6 +55,7 @@ window.addEventListener('load', () => {
   const cartAddUrl = '/cart/add.js';
   const cartUpdateUrl = '/cart/update.js';
   const cartChangeUrl = cartModal?.dataset.cartChangeUrl ?? '/cart/change.js';
+  const discountRoot = `${window.Shopify?.routes?.root ?? '/'}discount/`;
   let drawerGroups = new Map();
   const postageThresholdCents = Number(cartModal?.dataset.postageThreshold) || 1000;
   const postageThresholdLabel = cartModal?.dataset.postageThresholdLabel || '£10';
@@ -51,6 +64,25 @@ window.addEventListener('load', () => {
 
   cartModalClose?.addEventListener('click', hideModal);
   cartBackdrop?.addEventListener('click', hideModal);
+
+  drawerDiscountToggleEl?.addEventListener('click', () => {
+    toggleDrawerDiscountForm();
+  });
+
+  drawerDiscountApplyEl?.addEventListener('click', () => {
+    applyDrawerDiscount(drawerDiscountInputEl?.value ?? '');
+  });
+
+  drawerDiscountInputEl?.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      applyDrawerDiscount(e.currentTarget.value ?? '');
+    }
+  });
+
+  drawerDiscountChipRemoveEl?.addEventListener('click', () => {
+    removeDrawerDiscount();
+  });
 
   const headerCartLink = document.querySelector('#cart a');
   headerCartLink?.addEventListener('click', (e) => {
@@ -344,7 +376,9 @@ window.addEventListener('load', () => {
       ? (cart.original_total_price ?? (cart.total_price ?? 0) + totalDiscount)
       : (cart.total_price ?? 0);
 
-    if (drawerCountEl) { drawerCountEl.textContent = String(cart.item_count ?? 0); }
+    const itemCount = Number(cart.item_count ?? 0);
+    if (drawerCountEl) { drawerCountEl.textContent = String(itemCount); }
+    if (drawerTitleWrapEl) { drawerTitleWrapEl.classList.toggle('has-items', itemCount > 0); }
     if (drawerSubtotalEl) { drawerSubtotalEl.textContent = window.formatMoney(subtotalCents, format); }
     if (drawerDiscountRowEl) { drawerDiscountRowEl.hidden = totalDiscount <= 0; }
     if (drawerDiscountEl && totalDiscount > 0) {
@@ -470,7 +504,170 @@ window.addEventListener('load', () => {
     const isEmpty = !cart.items || cart.items.length === 0;
     if (drawerEmptyEl) { drawerEmptyEl.hidden = !isEmpty; }
     if (drawerFooterEl) { drawerFooterEl.hidden = isEmpty; }
+    syncDrawerDiscountChip(cart);
     if (isEmpty) { renderEmptyRecent(); }
+  }
+
+  function extractDrawerManualCode(cart) {
+    if (window.PlaypressCartUtils?.extractManualDiscountCode) {
+      return window.PlaypressCartUtils.extractManualDiscountCode(cart);
+    }
+    const cartMatch = cart.cart_level_discount_applications?.find(
+      (app) => app.type === 'discount_code' && app.title,
+    );
+    if (cartMatch?.title) { return cartMatch.title; }
+    const lineMatch = (cart.items || [])
+      .flatMap((item) => item.line_level_discount_allocations || [])
+      .map((alloc) => alloc.discount_application)
+      .find((app) => app?.type === 'discount_code' && app.title);
+    return lineMatch?.title || '';
+  }
+
+  function syncDrawerDiscountChip(cart) {
+    const manualCode = extractDrawerManualCode(cart);
+    drawerDiscountCode = manualCode || '';
+    updateDrawerDiscountChip(drawerDiscountCode);
+  }
+
+  function toggleDrawerDiscountForm(forceOpen) {
+    if (!drawerDiscountToggleEl || !drawerDiscountFormEl) { return; }
+    const open = forceOpen === true
+      ? true
+      : forceOpen === false
+        ? false
+        : drawerDiscountFormEl.hasAttribute('hidden');
+    if (open) {
+      drawerDiscountFormEl.removeAttribute('hidden');
+      drawerDiscountRootEl?.classList.add('cart-discount--open');
+      drawerDiscountToggleEl.setAttribute('aria-expanded', 'true');
+      drawerDiscountInputEl?.focus();
+    } else {
+      drawerDiscountFormEl.setAttribute('hidden', '');
+      drawerDiscountRootEl?.classList.remove('cart-discount--open');
+      drawerDiscountToggleEl.setAttribute('aria-expanded', 'false');
+    }
+  }
+
+  function updateDrawerDiscountChip(code) {
+    if (code) {
+      if (drawerDiscountChipLabelEl) { drawerDiscountChipLabelEl.textContent = code; }
+      drawerDiscountChipsEl?.removeAttribute('hidden');
+      if (drawerDiscountInputEl) { drawerDiscountInputEl.value = ''; }
+      if (drawerCheckoutLinkEl) {
+        drawerCheckoutLinkEl.href = `${discountRoot}${encodeURIComponent(code)}?redirect=${encodeURIComponent('/checkout')}`;
+      }
+      toggleDrawerDiscountForm(false);
+    } else {
+      drawerDiscountChipsEl?.setAttribute('hidden', '');
+      if (drawerDiscountChipLabelEl) { drawerDiscountChipLabelEl.textContent = ''; }
+      if (drawerCheckoutLinkEl) {
+        drawerCheckoutLinkEl.href = '/checkout';
+      }
+    }
+  }
+
+  function setDrawerDiscountLoading(isLoading) {
+    if (drawerDiscountApplyEl) { drawerDiscountApplyEl.disabled = isLoading; }
+    if (drawerDiscountInputEl) { drawerDiscountInputEl.disabled = isLoading; }
+  }
+
+  function showDrawerDiscountMessage(message, type) {
+    if (!drawerDiscountMsgEl) { return; }
+    drawerDiscountMsgEl.textContent = message;
+    drawerDiscountMsgEl.classList.remove('cart-discount__message--error');
+    if (!message) {
+      drawerDiscountMsgEl.setAttribute('hidden', '');
+      return;
+    }
+    drawerDiscountMsgEl.removeAttribute('hidden');
+    if (type === 'error') { drawerDiscountMsgEl.classList.add('cart-discount__message--error'); }
+  }
+
+  function isDrawerDiscountApplied(cart, code, beforeCart) {
+    const normalized = code.trim().toLowerCase();
+    const inCart = cart.cart_level_discount_applications?.some(
+      (app) => app.title?.toLowerCase() === normalized,
+    );
+    const inLine = cart.items?.some(
+      (item) => item.discounts?.some((d) => d.title?.toLowerCase() === normalized),
+    );
+    const totalReduced = beforeCart
+      && cart.total_price < beforeCart.total_price
+      && cart.total_discount > beforeCart.total_discount;
+    return Boolean(inCart || inLine || totalReduced);
+  }
+
+  async function applyDrawerDiscount(code) {
+    const trimmed = code.trim();
+    if (!trimmed) {
+      showDrawerDiscountMessage('Enter a discount code', 'error');
+      return;
+    }
+    showDrawerDiscountMessage('', '');
+    setDrawerDiscountLoading(true);
+    try {
+      const beforeCart = await fetch(cartUrl, { headers: { Accept: 'application/json' } })
+        .then((res) => { if (!res.ok) { throw new Error('Cart fetch failed'); } return res.json(); });
+
+      await fetch(`${discountRoot}${encodeURIComponent(trimmed)}`, {
+        method: 'GET',
+        redirect: 'manual',
+        credentials: 'same-origin',
+      });
+
+      const updateRes = await fetch(cartUpdateUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({ discount: trimmed }),
+      });
+      if (!updateRes.ok) { throw new Error('Discount update failed'); }
+      const cart = await updateRes.json();
+
+      if (isDrawerDiscountApplied(cart, trimmed, beforeCart)) {
+        drawerDiscountCode = trimmed;
+        updateHeaderPrices(cart);
+        renderDrawer(cart);
+        showDrawerDiscountMessage('', '');
+      } else {
+        drawerDiscountCode = '';
+        updateDrawerDiscountChip('');
+        showDrawerDiscountMessage('Enter a valid discount code', 'error');
+      }
+    } catch (err) {
+      console.error('Drawer discount apply failed:', err);
+      drawerDiscountCode = '';
+      updateDrawerDiscountChip('');
+      showDrawerDiscountMessage('Something went wrong. Please try again.', 'error');
+    } finally {
+      setDrawerDiscountLoading(false);
+    }
+  }
+
+  async function removeDrawerDiscount() {
+    showDrawerDiscountMessage('', '');
+    setDrawerDiscountLoading(true);
+    try {
+      await fetch(`${discountRoot}none`, {
+        method: 'GET',
+        redirect: 'manual',
+        credentials: 'same-origin',
+      });
+      const updateRes = await fetch(cartUpdateUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({ discount: '' }),
+      });
+      if (!updateRes.ok) { throw new Error('Discount removal failed'); }
+      drawerDiscountCode = '';
+      const cart = await updateRes.json();
+      updateHeaderPrices(cart);
+      renderDrawer(cart);
+      if (drawerDiscountInputEl) { drawerDiscountInputEl.value = ''; }
+    } catch (err) {
+      console.error('Drawer discount remove failed:', err);
+    } finally {
+      setDrawerDiscountLoading(false);
+    }
   }
 
   function escapeRecentHtml(str) {

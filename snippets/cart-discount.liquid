@@ -1,0 +1,32 @@
+{%- assign p = id_prefix | default: '' -%}
+<div class="cart-discount" id="{{ p }}cart-discount">
+  <button
+    type="button"
+    class="cart-discount__toggle"
+    id="{{ p }}discount-toggle"
+    aria-expanded="false"
+    aria-controls="{{ p }}discount-form"
+  >
+    Have a discount code?
+    <span class="cart-discount__toggle-mark" aria-hidden="true"><span class="icon plus-sm"></span></span>
+  </button>
+  <div id="{{ p }}discount-form" class="cart-discount__form" hidden>
+    <div class="cart-discount__row">
+      <input
+        type="text"
+        id="{{ p }}discount-code"
+        name="discount"
+        autocomplete="off"
+        placeholder="Discount code"
+      />
+      <button type="button" id="{{ p }}discount-apply" is="outline-button">Apply</button>
+    </div>
+  </div>
+  <div class="cart-discount__chips" id="{{ p }}discount-chips" hidden>
+    <span class="cart-discount__chip">
+      <span class="cart-discount__chip-label" id="{{ p }}discount-chip-label"></span>
+      <button type="button" class="cart-discount__chip-remove" id="{{ p }}discount-chip-remove" aria-label="Remove discount"><span class="icon close-sm" aria-hidden="true"></span></button>
+    </span>
+  </div>
+  <p class="cart-discount__message" id="{{ p }}discount-message" role="status" aria-live="polite" hidden></p>
+</div>
