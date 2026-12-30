@@ -11,8 +11,10 @@ section[is="warning-banner"] {
     margin: 0 auto;
     transition: scale var(--duration-base) var(--ease-standard);
 
-    &:hover {
-      scale: 1.03;
+    @media (hover: hover) and (pointer: fine) {
+      &:hover {
+        scale: 1.03;
+      }
     }
 
     & .cta-label {

@@ -1,0 +1,25 @@
+{%- if collection != blank and collection.products_count > 0 -%}
+  <button
+    type="button"
+    class="cart-topup-card"
+    id="{{ button_id }}"
+    data-open-topup-picker{% if hidden %} hidden{% endif %}
+  >
+    <span class="cart-topup-card__thumbs" aria-hidden="true">
+      {%- for p in collection.products limit: 3 -%}
+        <img
+          src="{{ p.featured_media | image_url: width: 160 }}"
+          alt=""
+          width="80"
+          height="54"
+          loading="lazy"
+        />
+      {%- endfor -%}
+    </span>
+    <span class="cart-topup-card__info">
+      <span class="cart-topup-card__title">Pick a gift under £10</span>
+      <span class="cart-topup-card__meta">Sets from £6</span>
+    </span>
+    <span class="cart-topup-card__cta">Browse<span class="icon arrow-right-sm" aria-hidden="true"></span></span>
+  </button>
+{%- endif -%}

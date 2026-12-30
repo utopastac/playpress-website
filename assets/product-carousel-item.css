@@ -41,28 +41,32 @@
     border-radius: var(--radius-card);
   }
 
-  &:hover {
-    scale: 1.02;
-    transform: rotate(3deg);
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      scale: 1.02;
+      transform: rotate(3deg);
 
-    & img.image-2 {
-      display: block;
-      position: absolute;
-      inset: 0.6rem;
-      width: calc(100% - 1.2rem);
-      height: calc(100% - 1.2rem);
-      object-fit: cover;
-      opacity: 0;
-      transition: opacity var(--duration-fast) var(--ease-standard);
+      & img.image-2 {
+        display: block;
+        position: absolute;
+        inset: 0.6rem;
+        width: calc(100% - 1.2rem);
+        height: calc(100% - 1.2rem);
+        object-fit: cover;
+        opacity: 0;
+        transition: opacity var(--duration-fast) var(--ease-standard);
 
-      &.is-loaded {
-        opacity: 1;
+        &.is-loaded {
+          opacity: 1;
+        }
       }
     }
   }
 
-  & a:hover {
-    text-decoration: underline;
+  @media (hover: hover) and (pointer: fine) {
+    & a:hover {
+      text-decoration: underline;
+    }
   }
 
   & .content {
@@ -121,16 +125,10 @@
         display: none;
       }
 
-      & .add-to-cart__plus {
-        display: block;
-        width: var(--space-2-5);
-        height: var(--space-2-5);
-        margin: 0;
-        background-color: currentColor;
-      }
-
-      &:hover {
-        opacity: 0.9;
+      @media (hover: hover) and (pointer: fine) {
+        &:hover {
+          opacity: 0.9;
+        }
       }
     }
 
@@ -189,10 +187,12 @@
     }
   }
 
-  &:hover img.image-2 {
-    inset: 0;
-    width: 100%;
-    height: 100%;
+  @media (hover: hover) and (pointer: fine) {
+    &:hover img.image-2 {
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
   }
 
   & .content {

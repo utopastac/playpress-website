@@ -27,8 +27,10 @@ div[is="social-sharing"] {
       padding: var(--space-1);
       color: var(--color-blue-1000);
 
-      &:hover {
-        filter: brightness(1.1);
+      @media (hover: hover) and (pointer: fine) {
+        &:hover {
+          filter: brightness(1.1);
+        }
       }
 
       & > svg {

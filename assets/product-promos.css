@@ -225,9 +225,11 @@ div[is="product-promos"] {
     transition: background-color var(--duration-base) var(--ease-standard),
                 color var(--duration-base) var(--ease-standard);
 
-    &:hover {
-      color: var(--color-blue-1000);
-      background-color: var(--color-blue-50);
+    @media (hover: hover) and (pointer: fine) {
+      &:hover {
+        color: var(--color-blue-1000);
+        background-color: var(--color-blue-50);
+      }
     }
 
     &:focus-visible {
@@ -264,7 +266,13 @@ div[is="product-promos"] {
   white-space: nowrap;
   transition: border-color var(--duration-base);
 
-  &:hover,
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      outline: none;
+      border-color: var(--color-blue-1000);
+    }
+  }
+
   &:focus {
     outline: none;
     border-color: var(--color-blue-1000);
@@ -288,7 +296,7 @@ div[is="product-promos"] {
 }
 
 .sort-toggle-button {
-  & .sort-label  { color: var(--color-text-muted); }
+  & .sort-label { color: var(--color-text-muted); }
   & .sort-selected { color: var(--color-grey-1000); }
 
   & .sort-arrow {
@@ -371,7 +379,14 @@ div[is="product-promos"] {
       transition: opacity var(--duration-fast) var(--ease-standard);
     }
 
-    &:hover,
+    @media (hover: hover) and (pointer: fine) {
+      &:hover {
+        outline: none;
+        background: var(--color-blue-50);
+        color: var(--color-blue-1000);
+      }
+    }
+
     &:focus-visible {
       outline: none;
       background: var(--color-blue-50);
@@ -387,7 +402,12 @@ div[is="product-promos"] {
         opacity: 1;
       }
 
-      &:hover,
+      @media (hover: hover) and (pointer: fine) {
+        &:hover {
+          background: var(--color-blue-100);
+        }
+      }
+
       &:focus-visible {
         background: var(--color-blue-100);
       }
@@ -648,7 +668,14 @@ body:has(.product-layout-wrapper.is-full-width) {
       box-shadow: none;
       transition: background-color var(--duration-base), color var(--duration-base);
 
-      &:hover,
+      @media (hover: hover) and (pointer: fine) {
+        &:hover {
+          outline: none;
+          background-color: var(--color-blue-1000);
+          color: var(--color-white);
+        }
+      }
+
       &:focus {
         outline: none;
         background-color: var(--color-blue-1000);

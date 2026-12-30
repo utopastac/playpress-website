@@ -18,23 +18,25 @@
     pointer-events: none;
   }
 
-  &:hover {
-    & .bundle-card__image img.image-1 {
-      scale: 1.05;
-    }
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      & .bundle-card__image img.image-1 {
+        scale: 1.05;
+      }
 
-    & .bundle-card__image img.image-2 {
-      display: block;
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      opacity: 0;
-      transition: opacity var(--duration-fast) var(--ease-standard);
+      & .bundle-card__image img.image-2 {
+        display: block;
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        opacity: 0;
+        transition: opacity var(--duration-fast) var(--ease-standard);
 
-      &.is-loaded {
-        opacity: 1;
+        &.is-loaded {
+          opacity: 1;
+        }
       }
     }
   }
@@ -45,8 +47,10 @@
   text-decoration: none;
   color: inherit;
 
-  &:hover h3 {
-    text-decoration: underline;
+  @media (hover: hover) and (pointer: fine) {
+    &:hover h3 {
+      text-decoration: underline;
+    }
   }
 }
 
@@ -71,23 +75,6 @@
     &.image-2 {
       display: none;
     }
-  }
-
-  & .age-watermark {
-    position: absolute;
-    top: 0;
-    right: 0;
-    z-index: var(--z-raised);
-    padding: var(--space-0-5) var(--space-1);
-    border-radius: 0 0 0 var(--radius-xs);
-    background: var(--color-white);
-    color: var(--color-grey-1000);
-    font-family: var(--font-heading);
-    font-size: var(--text-body-4);
-    font-weight: var(--weight-bold);
-    line-height: var(--leading-snug);
-    pointer-events: none;
-    user-select: none;
   }
 }
 
@@ -156,9 +143,11 @@
   cursor: pointer;
   box-shadow: none;
 
-  &:hover:not(:disabled) {
-    background: var(--color-blue-1000);
-    color: var(--color-white);
+  @media (hover: hover) and (pointer: fine) {
+    &:hover:not(:disabled) {
+      background: var(--color-blue-1000);
+      color: var(--color-white);
+    }
   }
 
   &:disabled {
@@ -203,8 +192,10 @@
   cursor: pointer;
   box-shadow: none;
 
-  &:hover:not(:disabled) {
-    background: var(--color-white-15);
+  @media (hover: hover) and (pointer: fine) {
+    &:hover:not(:disabled) {
+      background: var(--color-white-15);
+    }
   }
 
   &:disabled {

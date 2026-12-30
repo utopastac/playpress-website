@@ -242,11 +242,10 @@ section[is="mini-bundle-builder"] {
     justify-content: center;
     box-shadow: var(--shadow-chip);
 
-    & .icon.check {
+    & .icon.check-mark {
       width: 1.2rem;
       height: 1.2rem;
       margin: 0;
-      mask-image: var(--icon-check-mark);
       background-color: var(--color-white);
     }
   }
@@ -306,8 +305,10 @@ section[is="mini-bundle-builder"] {
         background-color: var(--color-white);
       }
 
-      &:hover {
-        background: var(--color-red-1000);
+      @media (hover: hover) and (pointer: fine) {
+        &:hover {
+          background: var(--color-red-1000);
+        }
       }
     }
   }
@@ -471,8 +472,10 @@ section[is="mini-bundle-builder"] {
     cursor: pointer;
     box-shadow: none;
 
-    &:hover {
-      background: var(--color-blue-100);
+    @media (hover: hover) and (pointer: fine) {
+      &:hover {
+        background: var(--color-blue-100);
+      }
     }
 
     & .icon {
@@ -622,11 +625,13 @@ section[is="mini-bundle-builder"] {
     color: var(--color-blue-1000);
     text-decoration: none;
 
-    &:hover {
-      text-decoration: underline;
+    @media (hover: hover) and (pointer: fine) {
+      &:hover {
+        text-decoration: underline;
 
-      & .icon {
-        transform: translateX(0.2rem);
+        & .icon {
+          transform: translateX(0.2rem);
+        }
       }
     }
   }

@@ -17,23 +17,6 @@
       height: 100%;
       object-fit: cover;
     }
-
-    & .age-watermark {
-      position: absolute;
-      top: 0;
-      right: 0;
-      z-index: var(--z-raised);
-      padding: var(--space-0-5) var(--space-1);
-      border-radius: 0 0 0 var(--radius-xs);
-      background: var(--color-white);
-      color: var(--color-grey-1000);
-      font-family: var(--font-heading);
-      font-size: var(--text-body-4);
-      font-weight: var(--weight-bold);
-      line-height: var(--leading-snug);
-      pointer-events: none;
-      user-select: none;
-    }
   }
 
   & .product-badges {
@@ -111,15 +94,13 @@
         display: none;
       }
 
-      & .add-to-cart__plus {
-        display: block;
-        width: var(--space-2-5);
-        height: var(--space-2-5);
-        margin: 0;
-        background-color: currentColor;
+      @media (hover: hover) and (pointer: fine) {
+        &:hover {
+          background-color: var(--color-blue-1000);
+          color: var(--color-white);
+        }
       }
 
-      &:hover,
       &:active {
         background-color: var(--color-blue-1000);
         color: var(--color-white);
@@ -145,23 +126,25 @@
     }
   }
 
-  &:hover {
-    & .image {
-      scale: 1.05;
-    }
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      & .image {
+        scale: 1.05;
+      }
 
-    & img.image-2 {
-      display: block;
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      opacity: 0;
-      transition: opacity var(--duration-fast) var(--ease-standard);
+      & img.image-2 {
+        display: block;
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        opacity: 0;
+        transition: opacity var(--duration-fast) var(--ease-standard);
 
-      &.is-loaded {
-        opacity: 1;
+        &.is-loaded {
+          opacity: 1;
+        }
       }
     }
   }
@@ -178,8 +161,10 @@
     }
   }
 
-  & a:hover {
-    text-decoration: underline;
+  @media (hover: hover) and (pointer: fine) {
+    & a:hover {
+      text-decoration: underline;
+    }
   }
 
   & .content {

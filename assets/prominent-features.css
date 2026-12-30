@@ -8,8 +8,10 @@ article[is="prominent-feature"] {
       transition: transform var(--duration-normal) var(--ease-standard);
     }
 
-    &:hover img {
-      transform: scale(1.04);
+    @media (hover: hover) and (pointer: fine) {
+      &:hover img {
+        transform: scale(1.04);
+      }
     }
   }
 
@@ -52,8 +54,8 @@ div[is="prominent-features"] > div {
   @media (width >= 770px) {
     grid-template-columns: repeat(2, minmax(34rem, 48rem));
 
-    &.one   { grid-template-columns: repeat(1, minmax(30rem, 48rem)); }
+    &.one { grid-template-columns: repeat(1, minmax(30rem, 48rem)); }
     &.three { grid-template-columns: repeat(3, 1fr); }
-    &.four  { grid-template-columns: repeat(4, 1fr); }
+    &.four { grid-template-columns: repeat(4, 1fr); }
   }
 }

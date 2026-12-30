@@ -40,8 +40,10 @@ ul[is="breadcrumbs"] {
       text-decoration: none;
       white-space: nowrap;
 
-      &:hover {
-        text-decoration: underline;
+      @media (hover: hover) and (pointer: fine) {
+        &:hover {
+          text-decoration: underline;
+        }
       }
     }
 

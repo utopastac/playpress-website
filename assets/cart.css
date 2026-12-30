@@ -93,20 +93,6 @@ div[is="cart"] {
       gap: var(--space-1);
       margin-top: 0;
 
-      & .cart-postage__status {
-        display: flex;
-        align-items: center;
-        gap: var(--space-1-5);
-      }
-
-      & .cart-postage__check {
-        display: none;
-        flex-shrink: 0;
-        width: var(--space-2-5);
-        height: var(--space-2-5);
-        background: var(--color-green-1000);
-      }
-
       & .cart-postage__message {
         flex: 1;
         min-width: 0;
@@ -121,16 +107,7 @@ div[is="cart"] {
         flex: 0 0 20%;
         width: 20%;
         height: var(--space-1);
-        border-radius: var(--radius-pill);
         background: color-mix(in srgb, var(--color-blue-1000) 20%, transparent);
-        overflow: hidden;
-      }
-
-      & .cart-postage__bar-fill {
-        height: 100%;
-        border-radius: inherit;
-        background: var(--color-blue-1000);
-        transition: width var(--duration-normal) var(--ease-standard);
       }
 
       &.cart-postage--met {
@@ -201,8 +178,10 @@ div[is="cart"] {
         text-overflow: ellipsis;
         white-space: nowrap;
 
-        &:hover {
-          text-decoration: underline;
+        @media (hover: hover) and (pointer: fine) {
+          &:hover {
+            text-decoration: underline;
+          }
         }
       }
 
@@ -242,9 +221,11 @@ div[is="cart"] {
         white-space: nowrap;
         cursor: pointer;
 
-        &:hover {
-          background-color: var(--color-blue-1000);
-          color: var(--color-white);
+        @media (hover: hover) and (pointer: fine) {
+          &:hover {
+            background-color: var(--color-blue-1000);
+            color: var(--color-white);
+          }
         }
       }
     }
@@ -288,8 +269,10 @@ div[is="cart"] {
         cursor: pointer;
         box-shadow: none;
 
-        &:hover {
-          text-decoration: underline;
+        @media (hover: hover) and (pointer: fine) {
+          &:hover {
+            text-decoration: underline;
+          }
         }
       }
     }
@@ -318,14 +301,16 @@ div[is="cart"] {
         cursor: pointer;
         transition: background-color var(--duration-fast) var(--ease-standard);
 
-        &:hover {
-          background: color-mix(in srgb, var(--color-blue-1000) 7%, transparent);
-          text-decoration: none;
-          box-shadow: none;
+        @media (hover: hover) and (pointer: fine) {
+          &:hover {
+            background: color-mix(in srgb, var(--color-blue-1000) 7%, transparent);
+            text-decoration: none;
+            box-shadow: none;
 
-          & .cart-discount__toggle-mark {
-            background: var(--color-blue-1000);
-            color: var(--color-white);
+            & .cart-discount__toggle-mark {
+              background: var(--color-blue-1000);
+              color: var(--color-white);
+            }
           }
         }
       }
@@ -379,8 +364,10 @@ div[is="cart"] {
           border-color: var(--color-blue-300);
           align-self: stretch;
 
-          &:hover {
-            background: var(--color-blue-50);
+          @media (hover: hover) and (pointer: fine) {
+            &:hover {
+              background: var(--color-blue-50);
+            }
           }
         }
       }
@@ -424,8 +411,10 @@ div[is="cart"] {
         line-height: 1;
         color: var(--color-text-muted);
 
-        &:hover {
-          color: var(--color-text);
+        @media (hover: hover) and (pointer: fine) {
+          &:hover {
+            color: var(--color-text);
+          }
         }
       }
 
@@ -645,8 +634,10 @@ button[is="command"] {
   white-space: nowrap;
   box-shadow: none;
 
-  &:hover {
-    background-color: var(--color-blue-1000);
-    color: var(--color-white);
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      background-color: var(--color-blue-1000);
+      color: var(--color-white);
+    }
   }
 }

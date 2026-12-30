@@ -9,6 +9,8 @@ window.addEventListener('load', () => {
   const drawerItemsEl = document.querySelector('#cart-drawer-items');
   const drawerItemTemplate = document.querySelector('#cart-drawer-item-template');
   const drawerEmptyEl = document.querySelector('#cart-drawer-empty');
+  const drawerRecentEl = document.querySelector('#cart-drawer-recent');
+  const drawerRecentListEl = document.querySelector('#cart-drawer-recent-list');
   const drawerFooterEl = document.querySelector('#cart-drawer-footer');
   const drawerCountEl = document.querySelector('#cart-drawer-count');
   const drawerSubtotalEl = document.querySelector('#cart-drawer-subtotal');
@@ -468,6 +470,58 @@ window.addEventListener('load', () => {
     const isEmpty = !cart.items || cart.items.length === 0;
     if (drawerEmptyEl) { drawerEmptyEl.hidden = !isEmpty; }
     if (drawerFooterEl) { drawerFooterEl.hidden = isEmpty; }
+    if (isEmpty) { renderEmptyRecent(); }
+  }
+
+  function escapeRecentHtml(str) {
+    return String(str ?? '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function renderEmptyRecent() {
+    if (!drawerRecentEl || !drawerRecentListEl) { return; }
+    let stored = [];
+    try {
+      stored = JSON.parse(window.localStorage.getItem('playpress_recently_viewed') || '[]');
+      if (!Array.isArray(stored)) { stored = []; }
+    } catch {
+      stored = [];
+    }
+
+    const items = stored
+      .filter((item) => item && item.handle && item.url && item.image)
+      .slice(0, 4);
+
+    if (items.length === 0) {
+      drawerRecentEl.hidden = true;
+      drawerRecentListEl.innerHTML = '';
+      return;
+    }
+
+    const format = document.querySelector('[data-money-format]')?.getAttribute('data-money-format') ?? '£{{amount}}';
+    drawerRecentListEl.innerHTML = items.map((item) => {
+      const title = escapeRecentHtml(item.title);
+      const url = escapeRecentHtml(item.url);
+      const img = escapeRecentHtml(item.image);
+      const price = escapeRecentHtml(window.formatMoney(item.price, format));
+      const canAdd = item.available !== false && Number(item.variantId) > 0;
+      return `
+        <li class="cart-drawer__recent-item product-item" data-id="${escapeRecentHtml(item.variantId)}">
+          <a class="cart-drawer__recent-link" href="${url}">
+            <img class="cart-drawer__recent-img" src="${img}" alt="" width="112" height="84" loading="lazy" />
+            <span class="cart-drawer__recent-info">
+              <span class="cart-drawer__recent-title">${title}</span>
+              <span class="cart-drawer__recent-price">${price}</span>
+            </span>
+          </a>
+          ${canAdd ? `<button type="button" class="cart-drawer__recent-add add-to-cart" aria-label="Add ${title} to bag"><span class="icon plus-sm" aria-hidden="true"></span>Add</button>` : ''}
+        </li>
+      `;
+    }).join('');
+    drawerRecentEl.hidden = false;
   }
 
   function openModal() {

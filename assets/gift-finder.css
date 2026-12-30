@@ -98,9 +98,11 @@ section[is="gift-finder"] {
     touch-action: manipulation;
     transition: background-color var(--duration-fast) var(--ease-standard), border-color var(--duration-fast) var(--ease-standard), color var(--duration-fast) var(--ease-standard);
 
-    &:hover {
-      background: var(--color-blue-50);
-      border-color: var(--color-blue-1000);
+    @media (hover: hover) and (pointer: fine) {
+      &:hover {
+        background: var(--color-blue-50);
+        border-color: var(--color-blue-1000);
+      }
     }
 
     &.is-active {
@@ -128,8 +130,10 @@ section[is="gift-finder"] {
     color: var(--color-blue-1000);
     cursor: pointer;
 
-    &:hover {
-      text-decoration: underline;
+    @media (hover: hover) and (pointer: fine) {
+      &:hover {
+        text-decoration: underline;
+      }
     }
 
     &[hidden] {
@@ -172,12 +176,16 @@ section[is="gift-finder"] {
       background: linear-gradient(135deg, var(--color-white) 0%, var(--color-gold-100) 100%);
       padding: var(--space-2);
 
-      &:hover .bundle-card__image img.image-2 {
-        display: none;
+      @media (hover: hover) and (pointer: fine) {
+        &:hover .bundle-card__image img.image-2 {
+          display: none;
+        }
       }
 
-      &:hover .bundle-card__image img.image-1 {
-        scale: 1;
+      @media (hover: hover) and (pointer: fine) {
+        &:hover .bundle-card__image img.image-1 {
+          scale: 1;
+        }
       }
 
       & .gift-finder__media {
@@ -213,7 +221,13 @@ section[is="gift-finder"] {
           display: block;
         }
 
-        &:hover,
+        @media (hover: hover) and (pointer: fine) {
+          &:hover {
+            opacity: 1;
+            border-color: var(--color-gold-800);
+          }
+        }
+
         &.is-active {
           opacity: 1;
           border-color: var(--color-gold-800);
@@ -265,8 +279,10 @@ section[is="gift-finder"] {
         background: var(--color-blue-1000);
         color: var(--color-white);
 
-        &:hover:not(:disabled) {
-          background: var(--color-blue-1200);
+        @media (hover: hover) and (pointer: fine) {
+          &:hover:not(:disabled) {
+            background: var(--color-blue-1200);
+          }
         }
       }
 

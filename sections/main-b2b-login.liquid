@@ -354,8 +354,10 @@ color: {{ section.settings.base_link_color }};
 text-decoration: none
 }
 
-.b2b-link-text:hover {
-text-decoration: underline
+@media (hover: hover) and (pointer: fine) {
+  .b2b-link-text:hover {
+  text-decoration: underline
+  }
 }
 
 /* Input Fields */
@@ -374,9 +376,10 @@ display: block;
 margin: 0
 }
 
-.b2b-input:hover {
-border-color: {{ section.settings.input_border_hover_color }};
-
+@media (hover: hover) and (pointer: fine) {
+  .b2b-input:hover {
+  border-color: {{ section.settings.input_border_hover_color }};
+  }
 }
 
 .b2b-input:focus {
@@ -418,9 +421,11 @@ background-color: {{ section.settings.button_color }} !important;
 color: {{ section.settings.button_font_color }} !important;
 }
 
-.b2b-btn-primary:hover {
-background-color: {{ section.settings.button_hover_color }} !important;
-text-decoration: none;
+@media (hover: hover) and (pointer: fine) {
+  .b2b-btn-primary:hover {
+  background-color: {{ section.settings.button_hover_color }} !important;
+  text-decoration: none;
+  }
 }
 
 .b2b-btn-secondary {
@@ -429,9 +434,11 @@ color: {{ section.settings.button_secondary_font_color }} !important;
 border: 1px solid {{ section.settings.button_secondary_border_color }};
 }
 
-.b2b-btn-secondary:hover {
-background-color: {{ section.settings.button_secondary_hover_color }};
-text-decoration: none;
+@media (hover: hover) and (pointer: fine) {
+  .b2b-btn-secondary:hover {
+  background-color: {{ section.settings.button_secondary_hover_color }};
+  text-decoration: none;
+  }
 }
 
 /* Messages */
@@ -520,8 +527,12 @@ transition: all .2s;
 color: {{ section.settings.base_link_color }};
 }
 
-.b2b-faq-question:hover,
-.b2b-faq-question.active:hover,
+@media (hover: hover) and (pointer: fine) {
+  .b2b-faq-question:hover,
+  .b2b-faq-question.active:hover {
+  color: {{ section.settings.base_link_color }};
+  }
+}
 .b2b-faq-item.active .b2b-faq-question {
 color: {{ section.settings.base_link_color }};
 } 
@@ -570,9 +581,11 @@ color: {{ section.settings.base_link_color }};
 text-decoration: none
 }
 
-.b2b-faq-answer a:hover {
-text-decoration: underline;
-color: {{ section.settings.base_link_color }};
+@media (hover: hover) and (pointer: fine) {
+  .b2b-faq-answer a:hover {
+  text-decoration: underline;
+  color: {{ section.settings.base_link_color }};
+  }
 }  
 
 /* Explore more page */

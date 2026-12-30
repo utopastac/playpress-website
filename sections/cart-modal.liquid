@@ -64,33 +64,19 @@
 
     {%- assign topup_col = settings.cart_easy_add_collection | default: collections['under-10'] | default: collections['under-11'] | default: collections['mini-sets'] -%}
     <div class="cart-drawer__postage" id="cart-drawer-postage">
-      <div class="cart-drawer__postage-status">
-        <div class="icon check cart-drawer__postage-check" aria-hidden="true"></div>
-        <p class="cart-drawer__postage-text" id="cart-drawer-postage-text"></p>
-        <div class="cart-drawer__postage-bar" aria-hidden="true">
-          <span class="cart-drawer__postage-fill" id="cart-drawer-postage-fill" style="width: 0%;"></span>
-        </div>
-      </div>
-      {%- if topup_col != blank and topup_col.products_count > 0 -%}
-        <button type="button" class="cart-topup-card" id="cart-drawer-under-ten" data-open-topup-picker hidden>
-          <span class="cart-topup-card__thumbs" aria-hidden="true">
-            {%- for p in topup_col.products limit: 3 -%}
-              <img
-                src="{{ p.featured_media | image_url: width: 160 }}"
-                alt=""
-                width="80"
-                height="54"
-                loading="lazy"
-              />
-            {%- endfor -%}
-          </span>
-          <span class="cart-topup-card__info">
-            <span class="cart-topup-card__title">Pick a gift under £10</span>
-            <span class="cart-topup-card__meta">Sets from £6</span>
-          </span>
-          <span class="cart-topup-card__cta">Browse<span class="icon arrow-right-sm" aria-hidden="true"></span></span>
-        </button>
-      {%- endif -%}
+      {% render 'cart-postage-bar',
+        status_class: 'cart-drawer__postage-status',
+        check_class: 'cart-drawer__postage-check',
+        text_class: 'cart-drawer__postage-text',
+        text_id: 'cart-drawer-postage-text',
+        bar_class: 'cart-drawer__postage-bar',
+        fill_class: 'cart-drawer__postage-fill',
+        fill_id: 'cart-drawer-postage-fill',
+        progress: 0,
+        message: '',
+        is_live: false
+      %}
+      {% render 'cart-topup-card', collection: topup_col, button_id: 'cart-drawer-under-ten', hidden: true %}
     </div>
 
     {%- assign bundle_eligible_col = settings.mini_bundle_collection | default: collections['bundle-eligible'] -%}
@@ -161,6 +147,10 @@
       <div id="cart-drawer-empty" class="cart-drawer__empty" hidden>
         <p>Your bag is currently empty.</p>
         <a href="/pages/shop" is="button">Browse playsets<div class="icon arrow-right"></div></a>
+        <div class="cart-drawer__recent" id="cart-drawer-recent" hidden>
+          <p class="cart-drawer__recent-heading">Recently viewed</p>
+          <ul class="cart-drawer__recent-list" id="cart-drawer-recent-list"></ul>
+        </div>
       </div>
     </div>
 

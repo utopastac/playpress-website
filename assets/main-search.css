@@ -39,8 +39,10 @@ div[is="search-page"] {
     background: var(--color-blue-100);
     transition: background-color var(--duration-base);
 
-    &:hover {
-      background: var(--color-blue-200);
+    @media (hover: hover) and (pointer: fine) {
+      &:hover {
+        background: var(--color-blue-200);
+      }
     }
   }
 }
@@ -67,8 +69,10 @@ div[is="search-page"] {
     color: var(--color-blue-1000);
     text-decoration: none;
 
-    &:hover {
-      background: var(--color-blue-100);
+    @media (hover: hover) and (pointer: fine) {
+      &:hover {
+        background: var(--color-blue-100);
+      }
     }
   }
 

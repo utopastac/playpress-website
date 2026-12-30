@@ -7,8 +7,10 @@ article[is="accordion-item"] {
   margin-bottom: var(--space-1);
   transition: scale var(--duration-slow);
 
-  &:hover {
-    scale: 1.03;
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      scale: 1.03;
+    }
   }
 
   & header {
@@ -58,7 +60,7 @@ article[is="accordion-item"] {
     }
 
     & .minus { display: block; }
-    & .plus  { display: none; }
+    & .plus { display: none; }
   }
 
   @media (width >= 770px) {

@@ -238,8 +238,10 @@ body.new-year-mode footer[is="footer"] {
     box-shadow: none;
     transition: transform var(--duration-base) var(--ease-bounce);
 
-    &:hover {
-      transform: scale(1.12) rotate(-6deg);
+    @media (hover: hover) and (pointer: fine) {
+      &:hover {
+        transform: scale(1.12) rotate(-6deg);
+      }
     }
 
     &:active {

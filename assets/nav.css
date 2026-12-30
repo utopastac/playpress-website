@@ -33,8 +33,10 @@ nav[is="menu"] {
           color: var(--color-blue-1200);
           opacity: 0.7;
 
-          &:hover {
-            opacity: 1;
+          @media (hover: hover) and (pointer: fine) {
+            &:hover {
+              opacity: 1;
+            }
           }
         }
 
@@ -156,13 +158,15 @@ nav[is="menu"] {
               }
             }
 
-            &:hover {
-              transform: translateY(-2px);
-              box-shadow: var(--shadow-1);
-              text-decoration: none;
+            @media (hover: hover) and (pointer: fine) {
+              &:hover {
+                transform: translateY(-2px);
+                box-shadow: var(--shadow-1);
+                text-decoration: none;
 
-              & .dropdown__promo-arrow {
-                transform: translateX(0.3rem);
+                & .dropdown__promo-arrow {
+                  transform: translateX(0.3rem);
+                }
               }
             }
           }
@@ -245,10 +249,12 @@ nav[is="menu"] {
             text-decoration: none;
             transition: background-color var(--duration-fast) var(--ease-standard), transform var(--duration-fast) var(--ease-standard);
 
-            &:hover {
-              background: var(--color-blue-100);
-              transform: translateY(-1px);
-              text-decoration: none;
+            @media (hover: hover) and (pointer: fine) {
+              &:hover {
+                background: var(--color-blue-100);
+                transform: translateY(-1px);
+                text-decoration: none;
+              }
             }
           }
 
@@ -301,12 +307,14 @@ nav[is="menu"] {
             color: var(--color-text);
             transition: background-color var(--duration-fast) var(--ease-standard);
 
-            &:hover {
-              background: var(--color-blue-50);
-              text-decoration: none;
+            @media (hover: hover) and (pointer: fine) {
+              &:hover {
+                background: var(--color-blue-50);
+                text-decoration: none;
 
-              & .dropdown__product-title {
-                color: var(--color-blue-1000);
+                & .dropdown__product-title {
+                  color: var(--color-blue-1000);
+                }
               }
             }
 
@@ -362,11 +370,13 @@ nav[is="menu"] {
               height: var(--space-2);
             }
 
-            &:hover {
-              text-decoration: underline;
+            @media (hover: hover) and (pointer: fine) {
+              &:hover {
+                text-decoration: underline;
 
-              & .icon {
-                transform: translateX(0.2rem);
+                & .icon {
+                  transform: translateX(0.2rem);
+                }
               }
             }
           }
@@ -456,8 +466,10 @@ nav[is="menu"] {
               cursor: pointer;
               box-shadow: none;
 
-              &:hover {
-                background: var(--color-blue-100);
+              @media (hover: hover) and (pointer: fine) {
+                &:hover {
+                  background: var(--color-blue-100);
+                }
               }
 
               & .icon {
@@ -561,8 +573,10 @@ nav[is="menu"] {
         font-weight: var(--weight-bold);
         line-height: var(--leading-body);
 
-        &:hover {
-          background-color: var(--color-blue-1200);
+        @media (hover: hover) and (pointer: fine) {
+          &:hover {
+            background-color: var(--color-blue-1200);
+          }
         }
 
         & .nav__chevron {
@@ -593,15 +607,19 @@ nav[is="menu"] {
         & > a {
           padding-inline: 0;
 
-          &:hover {
-            background-color: var(--color-blue-1000);
+          @media (hover: hover) and (pointer: fine) {
+            &:hover {
+              background-color: var(--color-blue-1000);
+            }
           }
         }
       }
 
       @media (width >= 770px) {
-        &:hover .dropdown {
-          display: block;
+        @media (hover: hover) and (pointer: fine) {
+          &:hover .dropdown {
+            display: block;
+          }
         }
       }
     }

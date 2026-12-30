@@ -30,29 +30,7 @@ div[is="contact"] {
 
     & a {
       flex-shrink: 0;
-      display: inline-flex;
-      align-items: center;
-      gap: var(--space-0-75);
-      font-family: var(--font-heading);
-      font-size: var(--text-body-3);
-      font-weight: var(--weight-bold);
-      color: var(--color-blue-1000);
       white-space: nowrap;
-
-      & .icon {
-        width: var(--space-2);
-        height: var(--space-2);
-        background: currentColor;
-        transition: transform var(--duration-fast) var(--ease-standard);
-      }
-
-      &:hover {
-        text-decoration: underline;
-
-        & .icon {
-          transform: translateX(var(--space-0-5));
-        }
-      }
     }
   }
 
@@ -228,30 +206,8 @@ div[is="contact"] {
     }
 
     & .studio__map-link {
-      display: inline-flex;
-      align-items: center;
-      gap: var(--space-0-75);
       align-self: flex-start;
       margin-top: var(--space-0-5);
-      font-family: var(--font-heading);
-      font-size: var(--text-body-3);
-      font-weight: var(--weight-bold);
-      color: var(--color-blue-1000);
-
-      & .icon {
-        width: var(--space-2);
-        height: var(--space-2);
-        background: currentColor;
-        transition: transform var(--duration-fast) var(--ease-standard);
-      }
-
-      &:hover {
-        text-decoration: underline;
-
-        & .icon {
-          transform: translateX(var(--space-0-5));
-        }
-      }
     }
 
     & .contact-form__row {
@@ -298,8 +254,10 @@ div[is="contact"] {
         color: var(--color-text-placeholder);
       }
 
-      &:hover {
-        border-color: var(--color-blue-800);
+      @media (hover: hover) and (pointer: fine) {
+        &:hover {
+          border-color: var(--color-blue-800);
+        }
       }
 
       &:focus {

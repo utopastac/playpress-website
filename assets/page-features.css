@@ -28,11 +28,13 @@ a[is="page-feature"] {
     font-size: var(--text-body-2);
   }
 
-  &:hover {
-    scale: 1.03;
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      scale: 1.03;
 
-    &:nth-child(1) div[is="content"] {
-      scale: 1.05;
+      &:nth-child(1) div[is="content"] {
+        scale: 1.05;
+      }
     }
   }
 

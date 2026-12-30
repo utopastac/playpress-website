@@ -3,7 +3,7 @@
 <div is="contact">
   <div class="contact-help-banner">
     <p><strong>Looking for a quick answer?</strong> Check our Help &amp; returns page for info on full refunds on unopened sets, delivery and missing pieces.</p>
-    <a href="/pages/help">Help &amp; returns<span class="icon arrow-right" aria-hidden="true"></span></a>
+    <a class="link-arrow" href="/pages/help">Help &amp; returns<span class="icon arrow-right" aria-hidden="true"></span></a>
   </div>
   <div class="contact-intro">
     <div>
@@ -108,7 +108,7 @@
         {%- assign studio_map_url = section.settings.studio_map_url | default: 'https://goo.gl/maps/ULwqC4KRPB12vddb8' -%}
         {%- if studio_map_url != blank -%}
           <a
-            class="studio__map-link"
+            class="link-arrow studio__map-link"
             href="{{ studio_map_url }}"
             target="_blank"
             rel="noopener noreferrer"

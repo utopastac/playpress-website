@@ -10,8 +10,10 @@ section[is="big-banner"] {
     }
   }
 
-  &:hover {
-    scale: 1.02;
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      scale: 1.02;
+    }
   }
 
   & div[is="hero-content"] {

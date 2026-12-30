@@ -7,14 +7,16 @@ article[is="review"] {
   border-radius: var(--radius-xs);
   transition: scale var(--duration-base) var(--ease-standard), transform var(--duration-base) var(--ease-standard);
 
-  &:hover {
-    scale: 1.07;
-    transform: rotate(-4deg);
-    background: var(--color-blue-100);
-    color: var(--color-blue-1000);
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      scale: 1.07;
+      transform: rotate(-4deg);
+      background: var(--color-blue-100);
+      color: var(--color-blue-1000);
 
-    & h4, & p { color: var(--color-blue-1000); }
-    & .icon   { background: var(--color-blue-1000); }
+      & h4, & p { color: var(--color-blue-1000); }
+      & .icon   { background: var(--color-blue-1000); }
+    }
   }
 
   & a {

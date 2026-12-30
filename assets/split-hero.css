@@ -22,17 +22,19 @@ section[is="split-hero"] {
     transition: scale var(--duration-normal), transform var(--duration-normal);
     transition-timing-function: var(--ease-spring);
 
-    &:hover {
-      scale: 1.02;
-      transform: rotate(-1deg);
-
-      & div[is="split-hero-content"] {
-        scale: 1.05;
-      }
-
-      & div[is="split-hero-image"] {
+    @media (hover: hover) and (pointer: fine) {
+      &:hover {
         scale: 1.02;
-        transform: rotate(2deg);
+        transform: rotate(-1deg);
+
+        & div[is="split-hero-content"] {
+          scale: 1.05;
+        }
+
+        & div[is="split-hero-image"] {
+          scale: 1.02;
+          transform: rotate(2deg);
+        }
       }
     }
 

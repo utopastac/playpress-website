@@ -50,8 +50,10 @@ article[is="award"] {
     border: 1px solid var(--color-border);
     border-radius: var(--radius-s);
 
-    &:hover {
-      border-color: var(--color-blue-1000);
+    @media (hover: hover) and (pointer: fine) {
+      &:hover {
+        border-color: var(--color-blue-1000);
+      }
     }
 
     & p {

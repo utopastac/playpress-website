@@ -120,11 +120,10 @@ section[is="party-bag-builder"] {
     transform: scale(0.7);
     transition: opacity var(--duration-fast) var(--ease-standard), transform var(--duration-fast) var(--ease-standard);
 
-    & .icon.check {
+    & .icon.check-mark {
       width: 1.3rem;
       height: 1.3rem;
       margin: 0;
-      mask-image: var(--icon-check-mark);
       background-color: var(--color-white);
     }
   }
@@ -301,9 +300,11 @@ section[is="party-bag-builder"] {
     cursor: pointer;
     box-shadow: none;
 
-    &:hover .party-bag-builder__product-title {
-      color: var(--color-blue-1000);
-      text-decoration: underline;
+    @media (hover: hover) and (pointer: fine) {
+      &:hover .party-bag-builder__product-title {
+        color: var(--color-blue-1000);
+        text-decoration: underline;
+      }
     }
   }
 
@@ -358,8 +359,10 @@ section[is="party-bag-builder"] {
     align-items: center;
     justify-content: center;
 
-    &:hover:not(:disabled) {
-      background: var(--color-blue-100);
+    @media (hover: hover) and (pointer: fine) {
+      &:hover:not(:disabled) {
+        background: var(--color-blue-100);
+      }
     }
 
     &:disabled {
@@ -886,8 +889,10 @@ section[is="party-bag-builder"] {
     cursor: pointer;
     box-shadow: none;
 
-    &:hover {
-      background: var(--color-blue-100);
+    @media (hover: hover) and (pointer: fine) {
+      &:hover {
+        background: var(--color-blue-100);
+      }
     }
 
     & .icon {
@@ -1031,11 +1036,13 @@ section[is="party-bag-builder"] {
     color: var(--color-blue-1000);
     text-decoration: none;
 
-    &:hover {
-      text-decoration: underline;
+    @media (hover: hover) and (pointer: fine) {
+      &:hover {
+        text-decoration: underline;
 
-      & .icon {
-        transform: translateX(0.2rem);
+        & .icon {
+          transform: translateX(0.2rem);
+        }
       }
     }
   }

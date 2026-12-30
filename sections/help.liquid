@@ -15,7 +15,7 @@
         {%- endif -%}
       </div>
       {%- if section.settings.guarantee_link_label != blank and section.settings.guarantee_link_url != blank -%}
-        <a class="help-guarantee__link" href="{{ section.settings.guarantee_link_url }}">
+        <a class="link-arrow help-guarantee__link" href="{{ section.settings.guarantee_link_url }}">
           {{ section.settings.guarantee_link_label | escape }}
           <span class="icon arrow-right" aria-hidden="true"></span>
         </a>
@@ -53,7 +53,7 @@
               <p>{{ block.settings.description | escape }}</p>
             {%- endif -%}
             {%- if block.settings.link_label != blank and block.settings.link_url != blank -%}
-              <a class="help-group__link" href="{{ block.settings.link_url }}">
+              <a class="link-arrow help-group__link" href="{{ block.settings.link_url }}">
                 {{ block.settings.link_label | escape }}
                 <span class="icon arrow-right" aria-hidden="true"></span>
               </a>

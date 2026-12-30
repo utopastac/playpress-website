@@ -173,7 +173,7 @@ function initMiniBundleBuilder(root) {
               aria-label="Completed bundle ${b + 1} of ${bundleSize} sets — view in bag"
             >
               <span class="mini-bundle__stack-fan">${cardsHtml}</span>
-              <span class="mini-bundle__stack-check" aria-hidden="true"><span class="icon check"></span></span>
+              <span class="mini-bundle__stack-check" aria-hidden="true"><span class="icon check-mark"></span></span>
             </button>
             <div class="mini-bundle__stack-popover">
               <ul>${popoverRows}</ul>

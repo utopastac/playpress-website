@@ -14,8 +14,9 @@ section[is="hero"] {
     right: 0;
     bottom: 0;
     z-index: 0;
+    overflow: hidden;
 
-    @media (width >= 550px)  { top: var(--space-10); }
+    @media (width >= 550px) { top: var(--space-10); }
     @media (width >= 1080px) { top: 0; }
     @media (width >= 1200px) { top: var(--space-8); }
   }
@@ -24,7 +25,6 @@ section[is="hero"] {
     max-width: var(--content-max);
     margin: 0 0 var(--space-4);
     position: relative;
-    overflow: hidden;
     border-radius: var(--radius-m);
     transition: scale var(--duration-normal), transform var(--duration-normal);
     transition-timing-function: var(--ease-spring);
@@ -33,17 +33,19 @@ section[is="hero"] {
       font-size: var(--text-heading-1);
     }
 
-    &:hover {
-      scale: 1.02;
-      transform: rotate(-1deg);
-
-      & div[is="hero-content"] {
-        scale: 1.05;
-      }
-
-      & img {
+    @media (hover: hover) and (pointer: fine) {
+      &:hover {
         scale: 1.02;
-        transform: rotate(2deg);
+        transform: rotate(-1deg);
+
+        & div[is="hero-content"] {
+          scale: 1.05;
+        }
+
+        & img {
+          scale: 1.02;
+          transform: rotate(2deg);
+        }
       }
     }
 

@@ -43,9 +43,11 @@
   opacity: 0.8;
   transition: opacity var(--duration-normal) var(--ease-standard), transform var(--duration-normal) var(--ease-standard);
 
-  &:hover {
-    opacity: 1;
-    transform: translateY(-1px);
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      opacity: 1;
+      transform: translateY(-1px);
+    }
   }
 }
 

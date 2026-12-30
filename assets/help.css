@@ -42,10 +42,6 @@ div[is="help"] {
         width: var(--space-2-5);
         height: var(--space-2-5);
         background: currentColor;
-        mask-image: var(--icon-check-mark);
-        mask-position: center;
-        mask-repeat: no-repeat;
-        mask-size: contain;
       }
     }
 
@@ -70,29 +66,8 @@ div[is="help"] {
 
     & .help-guarantee__link {
       flex-shrink: 0;
-      display: inline-flex;
-      align-items: center;
-      gap: var(--space-0-75);
-      font-family: var(--font-heading);
-      font-size: var(--text-body-3);
-      font-weight: var(--weight-bold);
       color: var(--color-green-1000);
       white-space: nowrap;
-
-      & .icon {
-        width: var(--space-2);
-        height: var(--space-2);
-        background: currentColor;
-        transition: transform var(--duration-fast) var(--ease-standard);
-      }
-
-      &:hover {
-        text-decoration: underline;
-
-        & .icon {
-          transform: translateX(var(--space-0-5));
-        }
-      }
     }
   }
 
@@ -123,10 +98,12 @@ div[is="help"] {
     text-decoration: none;
     transition: border-color var(--duration-fast) var(--ease-standard), box-shadow var(--duration-fast) var(--ease-standard), transform var(--duration-fast) var(--ease-standard);
 
-    &:hover {
-      border-color: var(--color-blue-300);
-      box-shadow: var(--shadow-1);
-      transform: translateY(-2px);
+    @media (hover: hover) and (pointer: fine) {
+      &:hover {
+        border-color: var(--color-blue-300);
+        box-shadow: var(--shadow-1);
+        transform: translateY(-2px);
+      }
     }
 
     &:focus-visible {
@@ -221,29 +198,7 @@ div[is="help"] {
     }
 
     & .help-group__link {
-      display: inline-flex;
-      align-items: center;
-      gap: var(--space-0-75);
       margin-top: var(--space-1-5);
-      font-family: var(--font-heading);
-      font-size: var(--text-body-3);
-      font-weight: var(--weight-bold);
-      color: var(--color-blue-1000);
-
-      & .icon {
-        width: var(--space-2);
-        height: var(--space-2);
-        background: currentColor;
-        transition: transform var(--duration-fast) var(--ease-standard);
-      }
-
-      &:hover {
-        text-decoration: underline;
-
-        & .icon {
-          transform: translateX(var(--space-0-5));
-        }
-      }
     }
   }
 
@@ -299,8 +254,10 @@ div[is="help"] {
       color: var(--color-grey-1200);
       transition: background-color var(--duration-fast) var(--ease-standard);
 
-      &:hover {
-        background: var(--color-blue-50);
+      @media (hover: hover) and (pointer: fine) {
+        &:hover {
+          background: var(--color-blue-50);
+        }
       }
 
       &::-webkit-details-marker {

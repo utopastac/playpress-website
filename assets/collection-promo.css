@@ -8,8 +8,10 @@
   height: 100%;
   transition: scale var(--duration-slow);
 
-  &:hover {
-    scale: 1.05;
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      scale: 1.05;
+    }
   }
 
   & img {

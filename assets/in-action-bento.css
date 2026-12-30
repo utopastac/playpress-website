@@ -34,8 +34,10 @@
     grid-column: span 2;
   }
 
-  &:hover .in-action-bento__img {
-    transform: scale(1.04);
+  @media (hover: hover) and (pointer: fine) {
+    &:hover .in-action-bento__img {
+      transform: scale(1.04);
+    }
   }
 }
 

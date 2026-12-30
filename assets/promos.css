@@ -13,8 +13,10 @@ a[is="promo"] {
     top: 2px;
   }
 
-  &:hover h3 {
-    text-decoration: none;
+  @media (hover: hover) and (pointer: fine) {
+    &:hover h3 {
+      text-decoration: none;
+    }
   }
 
   &:focus-visible {
@@ -48,19 +50,19 @@ div[is="promos"] > div {
   grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr));
 
   /* Responsive columns */
-  &.two  { grid-template-columns: 1fr; }
+  &.two { grid-template-columns: 1fr; }
   &.three { grid-template-columns: 1fr; }
   &.four { grid-template-columns: 1fr; }
 
   @media (width >= 550px) {
-    &.two   { grid-template-columns: repeat(2, 1fr); }
+    &.two { grid-template-columns: repeat(2, 1fr); }
     &.three { grid-template-columns: repeat(2, 1fr); }
-    &.four  { grid-template-columns: repeat(2, 1fr); }
+    &.four { grid-template-columns: repeat(2, 1fr); }
   }
 
   @media (width >= 770px) {
     &.three { grid-template-columns: repeat(3, 1fr); }
-    &.four  { grid-template-columns: repeat(3, 1fr); }
+    &.four { grid-template-columns: repeat(3, 1fr); }
   }
 
   @media (width >= 1080px) {

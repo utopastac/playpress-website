@@ -242,53 +242,29 @@
                 class="cart-postage {% if postage_met %}cart-postage--met{% else %}cart-postage--under{% endif %}"
                 id="cart-postage"
               >
-                <div class="cart-postage__status">
-                  <div class="icon check cart-postage__check" aria-hidden="true"></div>
-                  <p class="cart-postage__message" id="cart-postage-message" role="status">
-                    {%- if postage_met -%}
-                      You've unlocked free UK delivery
-                    {%- else -%}
-                      Add {{ postage_remaining | money }} more for free UK delivery
-                    {%- endif -%}
-                  </p>
-                  <div
-                    class="cart-postage__bar"
-                    role="progressbar"
-                    aria-valuemin="0"
-                    aria-valuemax="100"
-                    aria-valuenow="{{ postage_progress | round }}"
-                    aria-labelledby="cart-postage-message"
-                    id="cart-postage-bar"
-                  >
-                    <div
-                      class="cart-postage__bar-fill"
-                      id="cart-postage-bar-fill"
-                      style="width: {{ postage_progress }}%;"
-                    ></div>
-                  </div>
-                </div>
+                {%- capture postage_msg -%}
+                  {%- if postage_met -%}
+                    You've unlocked free UK delivery
+                  {%- else -%}
+                    Add {{ postage_remaining | money }} more for free UK delivery
+                  {%- endif -%}
+                {%- endcapture -%}
+                {% render 'cart-postage-bar',
+                  status_class: 'cart-postage__status',
+                  check_class: 'cart-postage__check',
+                  text_class: 'cart-postage__message',
+                  text_id: 'cart-postage-message',
+                  bar_class: 'cart-postage__bar',
+                  bar_id: 'cart-postage-bar',
+                  fill_class: 'cart-postage__bar-fill',
+                  fill_id: 'cart-postage-bar-fill',
+                  progress: postage_progress,
+                  message: postage_msg,
+                  is_live: true
+                %}
 
                 {%- assign cart_topup_col = settings.cart_easy_add_collection | default: collections['under-10'] | default: collections['under-11'] | default: collections['mini-sets'] -%}
-                {%- if cart_topup_col != blank and cart_topup_col.products_count > 0 -%}
-                  <button type="button" class="cart-topup-card" id="cart-postage-picker" data-open-topup-picker{% if postage_met %} hidden{% endif %}>
-                    <span class="cart-topup-card__thumbs" aria-hidden="true">
-                      {%- for p in cart_topup_col.products limit: 3 -%}
-                        <img
-                          src="{{ p.featured_media | image_url: width: 160 }}"
-                          alt=""
-                          width="80"
-                          height="54"
-                          loading="lazy"
-                        />
-                      {%- endfor -%}
-                    </span>
-                    <span class="cart-topup-card__info">
-                      <span class="cart-topup-card__title">Pick a gift under £10</span>
-                      <span class="cart-topup-card__meta">Sets from £6</span>
-                    </span>
-                    <span class="cart-topup-card__cta">Browse<span class="icon arrow-right-sm" aria-hidden="true"></span></span>
-                  </button>
-                {%- endif -%}
+                {% render 'cart-topup-card', collection: cart_topup_col, button_id: 'cart-postage-picker', hidden: postage_met %}
               </div>
               {%- assign bundle_eligible_col = settings.mini_bundle_collection | default: collections['bundle-eligible'] -%}
               {%- assign bundle_page_live = true -%}

@@ -110,7 +110,13 @@ div[is="gallery"] {
         cursor: pointer;
         transition: width var(--duration-base) var(--ease-standard), background-color var(--duration-fast) var(--ease-standard);
 
-        &:hover,
+        @media (hover: hover) and (pointer: fine) {
+          &:hover {
+            outline: none;
+            background: var(--color-blue-1000);
+          }
+        }
+
         &:focus-visible {
           outline: none;
           background: var(--color-blue-1000);
@@ -152,7 +158,14 @@ div[is="gallery"] {
           transition: opacity var(--duration-fast) var(--ease-standard);
         }
 
-        &:hover:not(:disabled),
+        @media (hover: hover) and (pointer: fine) {
+          &:hover:not(:disabled) {
+            outline: none;
+            background: var(--color-blue-50);
+            color: var(--color-blue-1000);
+          }
+        }
+
         &:focus-visible:not(:disabled) {
           outline: none;
           background: var(--color-blue-50);
@@ -223,7 +236,14 @@ div[is="gallery"] {
         opacity: 0.72;
         transition: border-color var(--duration-fast) var(--ease-standard), opacity var(--duration-fast) var(--ease-standard);
 
-        &:hover,
+        @media (hover: hover) and (pointer: fine) {
+          &:hover {
+            opacity: 1;
+            outline: none;
+            border-color: var(--color-blue-300);
+          }
+        }
+
         &:focus-visible {
           opacity: 1;
           outline: none;

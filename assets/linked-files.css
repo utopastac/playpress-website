@@ -8,16 +8,18 @@ div[is="linked-files"] {
       height: 100%;
       overflow: hidden;
 
-      &:hover {
-        background-color: var(--color-blue-100);
-        color: var(--color-blue-1000);
+      @media (hover: hover) and (pointer: fine) {
+        &:hover {
+          background-color: var(--color-blue-100);
+          color: var(--color-blue-1000);
 
-        & .download-icon {
-          background-color: var(--color-blue-1000);
-          color: var(--color-white);
+          & .download-icon {
+            background-color: var(--color-blue-1000);
+            color: var(--color-white);
 
-          &::before {
-            background: var(--color-white);
+            &::before {
+              background: var(--color-white);
+            }
           }
         }
       }

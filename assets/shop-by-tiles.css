@@ -32,12 +32,14 @@
     min-height: 18rem;
   }
 
-  &:hover {
-    transform: translateY(-3px);
-    box-shadow: var(--shadow-dropdown);
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-dropdown);
 
-    & .shop-by-tiles__arrow {
-      transform: translateX(3px);
+      & .shop-by-tiles__arrow {
+        transform: translateX(3px);
+      }
     }
   }
 }

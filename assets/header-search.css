@@ -38,7 +38,14 @@
     mask-size: contain;
   }
 
-  &:hover,
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      outline: none;
+      background-color: var(--color-gradient-blue-a);
+      box-shadow: inset 0 0 0 1.5px var(--color-white-30);
+    }
+  }
+
   &:focus-visible {
     outline: none;
     background-color: var(--color-gradient-blue-a);
@@ -211,7 +218,13 @@
     mask-size: contain;
   }
 
-  &:hover,
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      outline: none;
+      background: var(--color-grey-100);
+    }
+  }
+
   &:focus-visible {
     outline: none;
     background: var(--color-grey-100);
@@ -255,8 +268,10 @@
     text-decoration: none;
     transition: background-color var(--duration-base);
 
-    &:hover {
-      background: var(--color-blue-100);
+    @media (hover: hover) and (pointer: fine) {
+      &:hover {
+        background: var(--color-blue-100);
+      }
     }
   }
 }
@@ -301,7 +316,17 @@
     color: var(--color-grey-1000);
     border-radius: var(--radius-xs);
 
-    &:hover,
+    @media (hover: hover) and (pointer: fine) {
+      &:hover {
+        outline: none;
+        background: var(--color-blue-100);
+
+        & .header-search-result-title {
+          color: var(--color-blue-1000);
+        }
+      }
+    }
+
     &:focus-visible {
       outline: none;
       background: var(--color-blue-100);

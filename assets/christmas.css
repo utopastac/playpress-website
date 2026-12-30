@@ -195,11 +195,13 @@ a[is="delivery-bar"].christmas {
     background: var(--christmas-snowdrift-delivery) top left / 960px 140px repeat-x;
   }
 
-  &:hover {
-    background:
-      var(--christmas-snowdrift-top) top left / 200px 7px repeat-x,
-      var(--christmas-snow-tile-fine) 0 0 / 90px 90px repeat,
-      var(--christmas-bar-hover);
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      background:
+        var(--christmas-snowdrift-top) top left / 200px 7px repeat-x,
+        var(--christmas-snow-tile-fine) 0 0 / 90px 90px repeat,
+        var(--christmas-bar-hover);
+    }
   }
 
   & ul {

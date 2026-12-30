@@ -1,0 +1,22 @@
+{%- assign pct = progress | default: 0 -%}
+<div class="cart-postage-status {{ status_class }}">
+  <div class="icon check cart-postage-check {{ check_class }}" aria-hidden="true"></div>
+  <p class="{{ text_class }}" id="{{ text_id }}"{% if is_live %} role="status"{% endif %}>
+    {{- message -}}
+  </p>
+  <div
+    class="cart-postage-bar {{ bar_class }}"
+    {% if is_live -%}
+      role="progressbar"
+      aria-valuemin="0"
+      aria-valuemax="100"
+      aria-valuenow="{{ pct | round }}"
+      aria-labelledby="{{ text_id }}"
+      id="{{ bar_id }}"
+    {%- else -%}
+      aria-hidden="true"
+    {%- endif %}
+  >
+    <span class="cart-postage-fill {{ fill_class }}" id="{{ fill_id }}" style="width: {{ pct }}%;"></span>
+  </div>
+</div>

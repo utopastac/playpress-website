@@ -83,8 +83,10 @@ header[is="header"] {
         padding: var(--space-0-5) var(--space-1);
         text-decoration: none;
 
-        &:hover {
-          background-color: var(--color-blue-1200);
+        @media (hover: hover) and (pointer: fine) {
+          &:hover {
+            background-color: var(--color-blue-1200);
+          }
         }
 
         & .header-cart__bag {
