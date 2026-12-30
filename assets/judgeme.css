@@ -1,0 +1,133 @@
+/* ─── App wrapper section ────────────────────────────────────────── */
+
+.app-section {
+  padding-block: var(--space-4);
+}
+
+.app-section--contained {
+  max-width: var(--content-max);
+  margin: 0 auto;
+}
+
+.app-section__heading {
+  margin: 0 0 var(--space-3);
+  color: var(--color-grey-1200);
+}
+
+/* ─── Judge.me Playpress styling ─────────────────────────────────── */
+
+.jdgm-widget {
+  font-family: var(--font-body);
+  color: var(--color-text);
+}
+
+.jdgm-star,
+.jdgm-prev-badge__stars .jdgm-star {
+  color: var(--color-yolk-1000) !important;
+}
+
+.jdgm-prev-badge__text {
+  font-family: var(--font-body);
+  font-size: var(--text-body-4);
+  color: var(--color-text-subtle);
+}
+
+.jdgm-rev-widg {
+  padding: var(--space-3) !important;
+  border: 1px solid var(--color-blue-100) !important;
+  border-radius: var(--radius-s) !important;
+  background: var(--color-white) !important;
+
+  @media (width >= 770px) {
+    padding: var(--space-4) !important;
+  }
+}
+
+.jdgm-rev-widg__title {
+  font-family: var(--font-heading) !important;
+  font-weight: var(--weight-bold) !important;
+  color: var(--color-grey-1200) !important;
+}
+
+.jdgm-write-rev-link,
+.jdgm-submit-rev,
+.jdgm-btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--btn-height-sm);
+  padding: 0 var(--space-3) !important;
+  border: none !important;
+  border-radius: var(--btn-radius) !important;
+  background: var(--btn-bg) !important;
+  color: var(--color-white) !important;
+  font-family: var(--font-heading) !important;
+  font-size: var(--text-body-3) !important;
+  font-weight: var(--weight-bold) !important;
+  box-shadow: var(--shadow-control-sm) !important;
+  cursor: pointer;
+
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      opacity: 0.92;
+    }
+  }
+}
+
+.jdgm-form input[type="text"],
+.jdgm-form input[type="email"],
+.jdgm-form input[type="url"],
+.jdgm-form textarea,
+.jdgm-sort-dropdown {
+  border: 1px solid var(--color-blue-300) !important;
+  border-radius: var(--radius-xs) !important;
+  background: var(--color-white) !important;
+  color: var(--color-text) !important;
+  font-family: var(--font-body) !important;
+  font-size: var(--text-body-3) !important;
+
+  &:focus {
+    outline: none !important;
+    border-color: var(--color-blue-1000) !important;
+    box-shadow: 0 0 0 3px var(--color-blue-1000-14) !important;
+  }
+}
+
+.jdgm-rev {
+  border-top: 1px solid var(--color-blue-100) !important;
+  padding-block: var(--space-2-5) !important;
+}
+
+.jdgm-rev__title {
+  font-family: var(--font-heading) !important;
+  font-weight: var(--weight-bold) !important;
+  color: var(--color-grey-1200) !important;
+}
+
+.jdgm-rev__author {
+  font-family: var(--font-heading) !important;
+  font-weight: var(--weight-bold) !important;
+  color: var(--color-blue-1000) !important;
+}
+
+.jdgm-rev__body p {
+  font-size: var(--text-body-3);
+  line-height: var(--leading-body);
+  color: var(--color-text-subtle);
+}
+
+.jdgm-rev__buyer-badge {
+  border-radius: var(--radius-pill) !important;
+  background: var(--color-green-1000) !important;
+  color: var(--color-white) !important;
+}
+
+.jdgm-histogram__bar-content {
+  background: var(--color-yolk-1000) !important;
+}
+
+.jdgm-paginate__page.jdgm-curt {
+  color: var(--color-blue-1000) !important;
+  font-weight: var(--weight-bold) !important;
+}

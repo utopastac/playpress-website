@@ -2,6 +2,9 @@
 <script src="{{ 'expand-text.js' | asset_url }}" defer></script>
 {{ 'product.css' | asset_url | stylesheet_tag }}
 {{ 'gallery.css' | asset_url | stylesheet_tag }}
+{%- if section.blocks.size > 0 -%}
+  {{ 'judgeme.css' | asset_url | stylesheet_tag }}
+{%- endif -%}
 
 {%- liquid
   assign meta_gallery_field = product.metafields.custom.gallery_layout

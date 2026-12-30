@@ -1,0 +1,41 @@
+{{ 'judgeme.css' | asset_url | stylesheet_tag }}
+
+<section class="app-section{% if section.settings.include_margins %} app-section--contained{% endif %}">
+  {%- if section.settings.heading != blank -%}
+    <h2 class="app-section__heading heading-m">{{ section.settings.heading | escape }}</h2>
+  {%- endif -%}
+  {%- for block in section.blocks -%}
+    {% render block %}
+  {%- endfor -%}
+</section>
+
+{% schema %}
+{
+  "name": "Apps",
+  "tag": "section",
+  "class": "section-apps",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Optional heading"
+    },
+    {
+      "type": "checkbox",
+      "id": "include_margins",
+      "label": "Match page content width",
+      "default": true
+    }
+  ],
+  "blocks": [
+    {
+      "type": "@app"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Apps"
+    }
+  ]
+}
+{% endschema %}
