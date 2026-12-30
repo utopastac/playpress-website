@@ -1065,7 +1065,7 @@ header[is="section-header"] {
   font-weight: var(--weight-bold);
 }
 
-.add-to-cart__plus {
+button.add-to-cart .icon.add-to-cart__plus {
   display: block;
   width: var(--space-2-5);
   height: var(--space-2-5);

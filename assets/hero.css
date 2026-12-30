@@ -22,6 +22,7 @@ section[is="hero"] {
   }
 
   & div[is="hero-main"] {
+    display: flow-root;
     max-width: var(--content-max);
     margin: 0 0 var(--space-4);
     position: relative;
@@ -83,6 +84,8 @@ section[is="hero"] {
   & div[is="hero-content"] {
     align-self: flex-end;
     position: relative;
+    min-width: 0;
+    overflow-wrap: break-word;
     padding: var(--space-3);
     transition: scale var(--duration-slow), transform var(--duration-slow);
     transition-timing-function: var(--ease-spring);
@@ -92,6 +95,8 @@ section[is="hero"] {
     margin: var(--space-3);
 
     & div[is="button"] {
+      max-width: 100%;
+
       @media (max-width: 769px) {
         margin-top: var(--space-2);
       }

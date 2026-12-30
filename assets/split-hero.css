@@ -66,8 +66,10 @@ section[is="split-hero"] {
 
   & div[is="split-hero-content"] {
     flex: 1;
+    min-width: 0;
     width: 100%;
-    padding: var(--space-5);
+    padding: var(--space-3);
+    overflow-wrap: break-word;
     border-radius: var(--radius-s);
     box-shadow: var(--shadow-inset-surface);
     position: relative;
