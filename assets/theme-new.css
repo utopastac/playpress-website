@@ -524,6 +524,11 @@ button[type="submit"],
   }
 }
 
+.button-loading > *,
+.button-added > * {
+  visibility: hidden;
+}
+
 .button-loading::before {
   content: "";
   display: block;
