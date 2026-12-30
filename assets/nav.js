@@ -4,15 +4,10 @@ document.addEventListener('DOMContentLoaded', () => {
   const header = document.querySelector('header[is="header"]');
   const mobileQuery = window.matchMedia('(max-width: 769px)');
 
-  // Show floating desktop utility pill once scrolled past the header
+  // Show floating utility pill once scrolled past the header
   let isScrolledPast = false;
   function updateScrolledPast() {
     if (!header) { return; }
-    if (mobileQuery.matches) {
-      isScrolledPast = false;
-      header.classList.remove('is-scrolled-past');
-      return;
-    }
     const y = window.scrollY;
     if (!isScrolledPast && y > 120) {
       isScrolledPast = true;
@@ -24,7 +19,6 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   window.addEventListener('scroll', updateScrolledPast, { passive: true });
-  mobileQuery.addEventListener('change', updateScrolledPast);
   updateScrolledPast();
 
   if (!toggle || !menu) { return; }

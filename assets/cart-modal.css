@@ -1,27 +1,28 @@
-/* ─── Floating desktop utility pill (search + bag) ───────────────── */
+/* ─── Floating utility pill (search + bag) ───────────────────────── */
 
 .floating-actions {
-  display: none;
+  position: fixed;
+  top: var(--space-1-5);
+  right: var(--space-2);
+  z-index: var(--z-navigation);
+  display: inline-flex;
+  align-items: stretch;
+  overflow: hidden;
+  border: 1px solid var(--color-white-16);
+  border-radius: var(--radius-pill);
+  background: var(--color-blue-1000);
+  color: var(--color-white);
+  box-shadow: var(--shadow-3);
+  opacity: 0;
+  transform: translateY(-1.2rem) scale(0.95);
+  pointer-events: none;
+  transition:
+    opacity var(--duration-base) var(--ease-standard),
+    transform var(--duration-base) var(--ease-standard);
 
   @media (width >= 770px) {
-    position: fixed;
     top: var(--space-2);
     right: var(--space-3);
-    z-index: var(--z-navigation);
-    display: inline-flex;
-    align-items: stretch;
-    overflow: hidden;
-    border: 1px solid var(--color-white-16);
-    border-radius: var(--radius-pill);
-    background: var(--color-blue-1000);
-    color: var(--color-white);
-    box-shadow: var(--shadow-3);
-    opacity: 0;
-    transform: translateY(-1.2rem) scale(0.95);
-    pointer-events: none;
-    transition:
-      opacity var(--duration-base) var(--ease-standard),
-      transform var(--duration-base) var(--ease-standard);
   }
 }
 
@@ -121,12 +122,10 @@
   }
 }
 
-body:has(header.is-scrolled-past):not(:has(#cart-modal.is-visible)):not(:has(.header-search-palette.is-open)) .floating-actions {
-  @media (width >= 770px) {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-    pointer-events: auto;
-  }
+body:has(header.is-scrolled-past):not(:has(header.is-shop-open)):not(:has(#cart-modal.is-visible)):not(:has(.header-search-palette.is-open)) .floating-actions {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
 }
 
 #cart-modal {
