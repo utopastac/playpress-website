@@ -16,8 +16,8 @@ section[is="hero"] {
     z-index: 0;
     overflow: hidden;
 
-    @media (width >= 550px) { top: var(--space-10); }
-    @media (width >= 1080px) { top: 0; }
+    @media (width >= 550px) { top: var(--space-8); }
+    @media (width >= 770px) { top: 0; }
     @media (width >= 1200px) { top: var(--space-8); }
   }
 
@@ -32,6 +32,10 @@ section[is="hero"] {
 
     &.large h1 {
       font-size: var(--text-heading-1);
+
+      @media (width >= 770px) and (width < 1080px) {
+        font-size: var(--text-heading-2);
+      }
     }
 
     @media (hover: hover) and (pointer: fine) {
@@ -40,7 +44,11 @@ section[is="hero"] {
         transform: rotate(-1deg);
 
         & div[is="hero-content"] {
-          scale: 1.05;
+          scale: 1.01;
+
+          @media (width >= 1080px) {
+            scale: 1.05;
+          }
         }
 
         & img {
@@ -51,7 +59,12 @@ section[is="hero"] {
     }
 
     & img {
+      display: block;
       position: relative;
+      width: 100%;
+      max-width: 100%;
+      height: auto;
+      margin: 0 auto;
       transition: scale var(--duration-slow), transform var(--duration-slow);
       transition-timing-function: var(--ease-spring);
       border-radius: var(--radius-m);
@@ -63,10 +76,10 @@ section[is="hero"] {
       margin-top: var(--space-1);
     }
 
-    @media (width >= 1080px) {
+    @media (width >= 770px) {
       border-radius: var(--radius-m);
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
       align-items: center;
       justify-content: center;
       grid-auto-flow: column;
@@ -74,6 +87,10 @@ section[is="hero"] {
       & img {
         grid-column: 2;
       }
+    }
+
+    @media (width >= 1080px) {
+      grid-template-columns: 1fr 1fr;
     }
 
     @media (width >= 1200px) {
@@ -96,9 +113,10 @@ section[is="hero"] {
 
     & div[is="button"] {
       max-width: 100%;
+      margin-top: var(--space-2);
 
-      @media (max-width: 769px) {
-        margin-top: var(--space-2);
+      @media (width >= 770px) {
+        margin-top: var(--space-2-5);
       }
 
       @media (width >= 1080px) {
@@ -111,6 +129,10 @@ section[is="hero"] {
       box-shadow: none;
       padding: 0;
 
+      @media (width >= 770px) {
+        padding: var(--space-1) var(--space-1-5);
+      }
+
       @media (width >= 1080px) {
         padding: var(--space-1) var(--space-2);
       }
@@ -118,6 +140,7 @@ section[is="hero"] {
       & div[is="button"] {
         background: var(--color-white);
         color: var(--color-grey-1000);
+        flex-shrink: 0;
       }
 
       & h1, & h4, & p {
@@ -126,14 +149,13 @@ section[is="hero"] {
     }
 
     @media (width >= 770px) {
-      display: flex;
-      padding: var(--space-3);
+      display: block;
+      align-self: center;
+      padding: var(--space-3-5);
       margin: var(--space-3);
-      justify-content: space-between;
     }
 
     @media (width >= 1080px) {
-      display: block;
       padding: var(--space-4);
       border-radius: var(--radius-m);
       margin: var(--space-5);
