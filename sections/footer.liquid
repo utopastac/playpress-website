@@ -1,7 +1,9 @@
 {{ 'footer.css' | asset_url | stylesheet_tag }}
 
 <footer is="footer" role="contentinfo">
-  {%- if settings.seasonal_theme == 'new_year' -%}
+  {%- if settings.seasonal_theme == 'new_year_2027' -%}
+    <span class="new-year-2027-burst" aria-hidden="true"></span>
+  {%- elsif settings.seasonal_theme == 'new_year' -%}
     <span class="new-year-confetti" aria-hidden="true"></span>
   {%- elsif settings.seasonal_theme == 'christmas' -%}
     <span class="christmas-snow" aria-hidden="true"></span>
@@ -76,6 +78,37 @@
           </li>
         {% endfor %}
       </ul>
+      <div class="footer-newsletter">
+        <h2 is="label">Join our newsletter</h2>
+        <p class="footer-newsletter__subcopy">New playsets, gift guides &amp; seasonal offers — straight to your inbox.</p>
+        {%- form 'customer', id: 'footer-newsletter-form', class: 'footer-newsletter__form' -%}
+          <input type="hidden" name="contact[tags]" value="newsletter">
+          <input type="hidden" name="contact[accepts_marketing]" value="true">
+          {%- if form.posted_successfully? -%}
+            <p class="footer-newsletter__status is-success" role="status">Thanks for joining!</p>
+          {%- else -%}
+            <div class="footer-newsletter__row">
+              <label class="visually-hidden" for="footer-newsletter-email">Email address</label>
+              <input
+                id="footer-newsletter-email"
+                class="footer-newsletter__input"
+                type="email"
+                name="contact[email]"
+                value="{{ form.email | escape }}"
+                placeholder="Your email address"
+                autocomplete="email"
+                required
+              >
+              <button type="submit" is="button" class="footer-newsletter__submit">Subscribe</button>
+            </div>
+            {%- if form.errors -%}
+              <p class="footer-newsletter__status is-error" role="alert">
+                {{ form.errors.translated_fields.email | capitalize }} {{ form.errors.messages.email }}
+              </p>
+            {%- endif -%}
+          {%- endif -%}
+        {%- endform -%}
+      </div>
     </section>
     <section is="meta">
       <div>
@@ -132,7 +165,24 @@
       </div>
     </section>
   </div>
-  {%- if settings.seasonal_theme == 'new_year' -%}
+  {%- if settings.seasonal_theme == 'new_year_2027' -%}
+    <button
+      type="button"
+      class="new-year-2027-charm-hit"
+      aria-label="Cycle 2027 charm"
+    ></button>
+    <script>
+      (() => {
+        const btn = document.currentScript?.previousElementSibling;
+        if (!btn) return;
+        btn.addEventListener('click', () => {
+          const root = document.documentElement;
+          const next = (Number(root.dataset.ny2027Charm) || 1) % 4 + 1;
+          root.dataset.ny2027Charm = String(next);
+        });
+      })();
+    </script>
+  {%- elsif settings.seasonal_theme == 'new_year' -%}
     <button
       type="button"
       class="new-year-emblem-hit"

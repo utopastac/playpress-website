@@ -1,0 +1,286 @@
+{{ 'blog.css' | asset_url | stylesheet_tag }}
+
+{%- liquid
+  assign word_count = article.content | strip_html | split: ' ' | size
+  assign read_minutes = word_count | divided_by: 200 | plus: 1
+  assign share_url = shop.url | append: article.url | url_encode
+  assign share_title = article.title | url_encode
+  assign related_col = section.settings.related_collection | default: collections['best-sellers']
+  assign related_limit = section.settings.related_count | default: 4
+-%}
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": {{ article.title | json }},
+  "description": {{ article.excerpt_or_content | strip_html | truncate: 200 | json }},
+  {%- if article.image %}
+  "image": [{{ article.image | image_url: width: 1200 | prepend: 'https:' | json }}],
+  {%- endif %}
+  "datePublished": {{ article.published_at | date: '%Y-%m-%dT%H:%M:%S%z' | json }},
+  "dateModified": {{ article.updated_at | default: article.published_at | date: '%Y-%m-%dT%H:%M:%S%z' | json }},
+  "author": {
+    "@type": "Person",
+    "name": {{ article.author | json }}
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": {{ shop.name | json }},
+    "url": {{ shop.url | json }}
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": {{ shop.url | append: article.url | json }}
+  }
+}
+</script>
+
+<article class="article-page" is="article">
+  <div class="article-page__inner">
+    <a class="article-page__back" href="{{ blog.url }}">← Back to {{ blog.title | escape }}</a>
+
+    <header class="article-page__header">
+      {%- if article.tags.size > 0 -%}
+        <ul class="article-page__tags" aria-label="Topics">
+          {%- for tag in article.tags -%}
+            <li>
+              <a class="blog-card__tag" href="{{ blog.url }}/tagged/{{ tag | handle }}">{{ tag | escape }}</a>
+            </li>
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
+
+      <h1 class="article-page__title">{{ article.title | escape }}</h1>
+
+      <div class="article-page__meta">
+        {%- if section.settings.show_author and article.author != blank -%}
+          <span>By {{ article.author | escape }}</span>
+        {%- endif -%}
+        {%- if section.settings.show_date -%}
+          <span>{{ article.published_at | time_tag: format: 'month_day_year' }}</span>
+        {%- endif -%}
+        {%- if section.settings.show_read_time -%}
+          <span>{{ read_minutes }} min read</span>
+        {%- endif -%}
+      </div>
+    </header>
+
+    {%- if article.image and section.settings.show_featured_image -%}
+      <figure class="article-page__hero">
+        {{ article.image | image_url: width: 1400 | image_tag: widths: '600,900,1200,1400', sizes: '(min-width: 820px) 780px, 100vw', loading: 'eager', alt: article.title }}
+      </figure>
+    {%- endif -%}
+
+    <div class="article-page__content">
+      {{ article.content }}
+    </div>
+
+    {%- if section.settings.show_share -%}
+      <div class="article-page__share">
+        <span class="article-page__share-label">Share</span>
+        <button
+          type="button"
+          class="article-page__share-btn"
+          data-copy-article-url="{{ shop.url | append: article.url | escape }}"
+        >Copy link</button>
+        <a
+          class="article-page__share-btn"
+          href="https://pinterest.com/pin/create/button/?url={{ share_url }}&description={{ share_title }}{% if article.image %}&media={{ article.image | image_url: width: 1200 | prepend: 'https:' | url_encode }}{% endif %}"
+          target="_blank"
+          rel="noopener noreferrer"
+        >Pinterest</a>
+        <a
+          class="article-page__share-btn"
+          href="https://www.facebook.com/sharer/sharer.php?u={{ share_url }}"
+          target="_blank"
+          rel="noopener noreferrer"
+        >Facebook</a>
+      </div>
+    {%- endif -%}
+
+    {%- if blog.comments_enabled? -%}
+      <section id="comments" class="article-comments" aria-labelledby="comments-heading">
+        <h2 id="comments-heading">Comments ({{ article.comments_count }})</h2>
+
+        {%- if article.comments_count > 0 -%}
+          <ul class="article-comments__list">
+            {%- for comment in article.comments -%}
+              <li class="article-comments__item">
+                <p class="article-comments__meta">{{ comment.author | escape }} · {{ comment.created_at | time_tag: format: 'month_day_year' }}</p>
+                <div class="article-comments__body">{{ comment.content }}</div>
+              </li>
+            {%- endfor -%}
+          </ul>
+        {%- endif -%}
+
+        {%- form 'new_comment', article, class: 'article-comments__form' -%}
+          {%- if form.posted_successfully? -%}
+            <p class="article-comments__status is-success" role="status">
+              {%- if blog.moderated? -%}
+                Thanks for commenting! Your comment will appear after approval.
+              {%- else -%}
+                Thanks for commenting!
+              {%- endif -%}
+            </p>
+          {%- endif -%}
+          {%- if form.errors -%}
+            <p class="article-comments__status is-error" role="alert">{{ form.errors | default_errors }}</p>
+          {%- endif -%}
+
+          <div class="article-comments__row">
+            <div class="article-comments__field">
+              <label for="comment-author">Name</label>
+              <input id="comment-author" type="text" name="comment[author]" value="{{ form.author | escape }}" required>
+            </div>
+            <div class="article-comments__field">
+              <label for="comment-email">Email</label>
+              <input id="comment-email" type="email" name="comment[email]" value="{{ form.email | escape }}" required>
+            </div>
+          </div>
+          <div class="article-comments__field">
+            <label for="comment-body">Comment</label>
+            <textarea id="comment-body" name="comment[body]" required>{{ form.body | escape }}</textarea>
+          </div>
+          <div>
+            <button type="submit" is="button">Post comment</button>
+          </div>
+        {%- endform -%}
+      </section>
+    {%- endif -%}
+  </div>
+
+  {%- if section.settings.show_related_products and related_col != blank and related_col.products_count > 0 -%}
+    <section class="article-related" aria-labelledby="article-related-heading">
+      <div class="article-related__header">
+        <h2 id="article-related-heading">{{ section.settings.related_heading | default: 'Featured playsets' | escape }}</h2>
+        <a class="link-arrow" href="{{ related_col.url }}">
+          Shop all<span class="icon arrow-right" aria-hidden="true"></span>
+        </a>
+      </div>
+      <div class="article-related__grid">
+        {%- for product in related_col.products limit: related_limit -%}
+          {%- if product.available -%}
+            <a class="article-related__card" href="{{ product.url }}">
+              {%- if product.featured_image -%}
+                {{ product.featured_image | image_url: width: 600 | image_tag: widths: '300,450,600', sizes: '(min-width: 900px) 25vw, 50vw', loading: 'lazy', class: 'article-related__img', alt: product.title }}
+              {%- endif -%}
+              <p class="article-related__title">{{ product.title | escape }}</p>
+              <p class="article-related__price">{{ product.price | money }}</p>
+            </a>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+    </section>
+  {%- endif -%}
+
+  {%- if blog.previous_article or blog.next_article -%}
+    <nav class="article-nav" aria-label="More articles">
+      {%- if blog.previous_article -%}
+        <a class="article-nav__link" href="{{ blog.previous_article.url }}">
+          <span class="article-nav__label">← Previous</span>
+          <span class="article-nav__title">{{ blog.previous_article.title | escape }}</span>
+        </a>
+      {%- else -%}
+        <div></div>
+      {%- endif -%}
+      {%- if blog.next_article -%}
+        <a class="article-nav__link is-next" href="{{ blog.next_article.url }}">
+          <span class="article-nav__label">Next →</span>
+          <span class="article-nav__title">{{ blog.next_article.title | escape }}</span>
+        </a>
+      {%- endif -%}
+    </nav>
+  {%- endif -%}
+</article>
+
+{%- if section.settings.show_share -%}
+  <script>
+    document.querySelectorAll('[data-copy-article-url]').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const url = btn.getAttribute('data-copy-article-url');
+        try {
+          await navigator.clipboard.writeText(url);
+          btn.textContent = 'Copied!';
+          setTimeout(() => { btn.textContent = 'Copy link'; }, 2000);
+        } catch {
+          btn.textContent = 'Copy failed';
+        }
+      });
+    });
+  </script>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Article",
+  "tag": "section",
+  "class": "section-main-article",
+  "enabled_on": {
+    "templates": ["article"]
+  },
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_featured_image",
+      "label": "Show featured image",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_author",
+      "label": "Show author",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_date",
+      "label": "Show published date",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_read_time",
+      "label": "Show reading time estimate",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_share",
+      "label": "Show share buttons",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Related playsets"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_related_products",
+      "label": "Show related playsets",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "related_heading",
+      "label": "Heading",
+      "default": "Featured playsets"
+    },
+    {
+      "type": "collection",
+      "id": "related_collection",
+      "label": "Collection",
+      "info": "Leave blank to show Best Sellers."
+    },
+    {
+      "type": "range",
+      "id": "related_count",
+      "label": "Number of products",
+      "min": 2,
+      "max": 8,
+      "step": 2,
+      "default": 4
+    }
+  ]
+}
+{% endschema %}

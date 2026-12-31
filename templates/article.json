@@ -1,0 +1,20 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-article",
+      "settings": {
+        "show_featured_image": true,
+        "show_author": true,
+        "show_date": true,
+        "show_read_time": true,
+        "show_share": true,
+        "show_related_products": true,
+        "related_heading": "Featured playsets",
+        "related_count": 4
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

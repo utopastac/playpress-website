@@ -207,7 +207,7 @@ document.addEventListener('DOMContentLoaded', function() {
   function updateClearFiltersVisibility() {
     const active = hasActiveFilters();
 
-    document.querySelectorAll('.filter-clear-group').forEach(container => {
+    document.querySelectorAll('.filter-clear-group, .filter-header-clear').forEach(container => {
       container.classList.toggle('is-active', active);
     });
   }
@@ -481,6 +481,10 @@ document.addEventListener('DOMContentLoaded', function() {
     
     // Apply filters first
     let filteredProducts = applyFilters(allProducts);
+
+    if (filterApply) {
+      filterApply.textContent = `Apply filters (${filteredProducts.length})`;
+    }
     
     // Update filter availability and counts before displaying
     updateFilterAvailability();

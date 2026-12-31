@@ -1,0 +1,143 @@
+{{ 'newsletter.css' | asset_url | stylesheet_tag }}
+
+{%- assign form_id = 'newsletter-form-' | append: section.id -%}
+{%- assign email_id = 'newsletter-email-' | append: section.id -%}
+{%- assign style_variant = section.settings.style | default: 'tinted' -%}
+
+<section
+  class="newsletter newsletter--{{ style_variant }}"
+  aria-labelledby="newsletter-heading-{{ section.id }}"
+>
+  <div class="newsletter__inner">
+    <div class="newsletter__copy">
+      {%- if section.settings.eyebrow != blank -%}
+        <p class="newsletter__eyebrow">{{ section.settings.eyebrow | escape }}</p>
+      {%- endif -%}
+      {%- if section.settings.heading != blank -%}
+        <h2 id="newsletter-heading-{{ section.id }}" class="newsletter__heading">{{ section.settings.heading | escape }}</h2>
+      {%- endif -%}
+      {%- if section.settings.text != blank -%}
+        <p class="newsletter__text">{{ section.settings.text | escape }}</p>
+      {%- endif -%}
+    </div>
+
+    <div class="newsletter__form-wrap">
+      {%- form 'customer', id: form_id, class: 'newsletter__form' -%}
+        <input type="hidden" name="contact[tags]" value="{{ section.settings.tags | default: 'newsletter' | escape }}">
+        <input type="hidden" name="contact[accepts_marketing]" value="true">
+
+        {%- if form.posted_successfully? -%}
+          <div class="newsletter__status newsletter__status--success" role="status" aria-live="polite">
+            <span class="icon check-mark" aria-hidden="true"></span>
+            <p>{{ section.settings.success_message | default: 'Thanks for joining! Check your inbox for news and new releases.' | escape }}</p>
+          </div>
+        {%- else -%}
+          <div class="newsletter__fields">
+            <label class="visually-hidden" for="{{ email_id }}">Email address</label>
+            <input
+              id="{{ email_id }}"
+              class="newsletter__input"
+              type="email"
+              name="contact[email]"
+              value="{{ form.email | escape }}"
+              placeholder="{{ section.settings.placeholder | default: 'Enter your email address' | escape }}"
+              autocomplete="email"
+              autocapitalize="off"
+              autocorrect="off"
+              required
+              {% if form.errors %}aria-invalid="true" aria-describedby="newsletter-error-{{ section.id }}"{% endif %}
+            >
+            <button type="submit" is="button" class="newsletter__submit">
+              {{ section.settings.button_label | default: 'Subscribe' | escape }}
+              <span class="icon arrow-right" aria-hidden="true"></span>
+            </button>
+          </div>
+
+          {%- if form.errors -%}
+            <p id="newsletter-error-{{ section.id }}" class="newsletter__status newsletter__status--error" role="alert">
+              {{ form.errors.translated_fields.email | capitalize }} {{ form.errors.messages.email }}
+            </p>
+          {%- endif -%}
+
+          {%- if section.settings.note != blank -%}
+            <p class="newsletter__note">{{ section.settings.note | escape }}</p>
+          {%- endif -%}
+        {%- endif -%}
+      {%- endform -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Newsletter signup",
+  "tag": "section",
+  "class": "section-newsletter",
+  "settings": [
+    {
+      "type": "select",
+      "id": "style",
+      "label": "Background style",
+      "options": [
+        { "value": "tinted", "label": "Soft blue" },
+        { "value": "white", "label": "White card" },
+        { "value": "navy", "label": "Playpress navy" }
+      ],
+      "default": "tinted"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow label"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "New sets, gift guides & subscriber offers"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Description",
+      "default": "Be the first to hear about new plastic-free playsets, seasonal releases, and ideas for screen-free play."
+    },
+    {
+      "type": "text",
+      "id": "placeholder",
+      "label": "Email placeholder",
+      "default": "Enter your email address"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label",
+      "default": "Subscribe"
+    },
+    {
+      "type": "text",
+      "id": "note",
+      "label": "Privacy note",
+      "default": "No spam, unsubscribe anytime."
+    },
+    {
+      "type": "text",
+      "id": "success_message",
+      "label": "Success message",
+      "default": "Thanks for joining! Check your inbox for news and new releases."
+    },
+    {
+      "type": "text",
+      "id": "tags",
+      "label": "Customer tags",
+      "default": "newsletter",
+      "info": "Comma-separated tags added to new subscribers in Shopify Customers."
+    }
+  ],
+  "presets": [
+    {
+      "name": "Newsletter signup"
+    }
+  ]
+}
+{% endschema %}

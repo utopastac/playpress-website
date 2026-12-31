@@ -1,0 +1,17 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-blog",
+      "settings": {
+        "show_featured_first": true,
+        "show_tag_filters": true,
+        "show_date": true,
+        "show_read_time": true,
+        "articles_per_page": 9
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

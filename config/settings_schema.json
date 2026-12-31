@@ -122,7 +122,8 @@
         "options": [
           { "value": "normal", "label": "Normal" },
           { "value": "christmas", "label": "Christmas" },
-          { "value": "new_year", "label": "New Year" }
+          { "value": "new_year", "label": "New Year" },
+          { "value": "new_year_2027", "label": "New Year 2027" }
         ],
         "info": "Switch the site between the standard Playpress look and seasonal themes (header, delivery bar, buttons, cart bar, and footer)."
       },
@@ -139,6 +140,13 @@
         "label": "New Year delivery bar text",
         "default": "Happy New Year! Free UK delivery on orders over £10",
         "info": "Overrides the delivery bar text when New Year theme is selected."
+      },
+      {
+        "type": "text",
+        "id": "new_year_2027_delivery_bar_primary_text",
+        "label": "New Year 2027 delivery bar text",
+        "default": "Hello 2027! Free UK delivery on orders over £10",
+        "info": "Overrides the delivery bar text when New Year 2027 theme is selected."
       }
     ]
   },

@@ -1,7 +1,8 @@
+{%- assign header_tag = heading_tag | default: 'h2' -%}
 {% if title != blank %}
   <header is="section-header" class="{% if large == true %}large{% endif %} {% if center == true %}center{% endif %}">
     <div>
-      <h2 class="heading-m">{{ title | escape }}</h2>
+      <{{ header_tag }} class="heading-m">{{ title | escape }}</{{ header_tag }}>
       
       {% if text != blank %}
         <p>{{ text }}</p>

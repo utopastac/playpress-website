@@ -1,14 +1,42 @@
+{%- liquid
+  assign same_as_links = ''
+  assign social_candidates = ''
+  if settings.social_twitter_link != blank
+    assign social_candidates = social_candidates | append: settings.social_twitter_link | append: '||'
+  endif
+  if settings.social_facebook_link != blank
+    assign social_candidates = social_candidates | append: settings.social_facebook_link | append: '||'
+  endif
+  if settings.social_instagram_link != blank
+    assign social_candidates = social_candidates | append: settings.social_instagram_link | append: '||'
+  endif
+  if social_candidates == ''
+    assign social_candidates = 'https://www.facebook.com/playpresstoys||https://instagram.com/playpresstoys||'
+  endif
+  assign same_as_links = social_candidates | split: '||'
+  if shop.brand.logo != blank
+    assign org_logo = shop.brand.logo | image_url: width: 512 | prepend: 'https:'
+  else
+    assign org_logo = 'logo-no-r.svg' | asset_url | prepend: 'https:'
+  endif
+-%}
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "Organization",
   "name": {{ shop.name | json }},
   "url": {{ shop.url | json }},
-  "logo": {{ 'logo-no-r.svg' | asset_url | prepend: 'https:' | json }},
+  "logo": {{ org_logo | json }},
   "sameAs": [
-    {%- if settings.social_twitter_link != blank %}{{ settings.social_twitter_link | json }}{% endif -%}
-    {%- if settings.social_facebook_link != blank %},{{ settings.social_facebook_link | json }}{% endif -%}
-    {%- if settings.social_instagram_link != blank %},{{ settings.social_instagram_link | json }}{% endif -%}
+    {%- assign emitted_social = 0 -%}
+    {%- for link in same_as_links -%}
+      {%- assign trimmed_link = link | strip -%}
+      {%- if trimmed_link != '' -%}
+        {%- if emitted_social > 0 -%},{%- endif -%}
+        {{ trimmed_link | json }}
+        {%- assign emitted_social = emitted_social | plus: 1 -%}
+      {%- endif -%}
+    {%- endfor -%}
   ]
 }
 </script>

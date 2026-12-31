@@ -1,0 +1,223 @@
+{{ 'blog.css' | asset_url | stylesheet_tag }}
+
+{%- assign page_size = section.settings.articles_per_page | default: 9 -%}
+{%- assign show_tags = section.settings.show_tag_filters -%}
+{%- assign show_featured = section.settings.show_featured_first -%}
+{%- assign show_date = section.settings.show_date -%}
+{%- assign show_read_time = section.settings.show_read_time -%}
+{%- assign heading_text = section.settings.heading | default: blog.title -%}
+
+<section class="blog-page" aria-labelledby="blog-title-{{ section.id }}">
+  <div class="blog-page__inner">
+    <header class="blog-page__header">
+      <h1 id="blog-title-{{ section.id }}" class="blog-page__title">{{ heading_text | escape }}</h1>
+      {%- if section.settings.intro != blank -%}
+        <p class="blog-page__intro">{{ section.settings.intro | escape }}</p>
+      {%- endif -%}
+    </header>
+
+    {%- if show_tags and blog.all_tags.size > 0 -%}
+      <ul class="blog-tags" aria-label="Filter articles by topic">
+        <li>
+          <a
+            class="blog-tags__link{% if current_tags == blank %} is-active{% endif %}"
+            href="{{ blog.url }}"
+            {% if current_tags == blank %}aria-current="page"{% endif %}
+          >All</a>
+        </li>
+        {%- for tag in blog.all_tags -%}
+          {%- assign tag_active = false -%}
+          {%- if current_tags contains tag -%}
+            {%- assign tag_active = true -%}
+          {%- endif -%}
+          <li>
+            <a
+              class="blog-tags__link{% if tag_active %} is-active{% endif %}"
+              href="{{ blog.url }}/tagged/{{ tag | handle }}"
+              {% if tag_active %}aria-current="page"{% endif %}
+            >{{ tag | escape }}</a>
+          </li>
+        {%- endfor -%}
+      </ul>
+    {%- endif -%}
+
+    {%- paginate blog.articles by page_size -%}
+      {%- if blog.articles.size == 0 -%}
+        <div class="blog-empty">
+          <p>{{ section.settings.empty_message | default: 'No articles yet — check back soon for gift guides and play ideas.' | escape }}</p>
+        </div>
+      {%- else -%}
+        {%- assign has_featured = false -%}
+        {%- if show_featured and paginate.current_page == 1 and current_tags == blank -%}
+          {%- assign has_featured = true -%}
+        {%- endif -%}
+
+        {%- if has_featured -%}
+          {%- assign featured = blog.articles.first -%}
+          {%- assign feat_words = featured.content | strip_html | split: ' ' | size -%}
+          {%- assign feat_mins = feat_words | divided_by: 200 | plus: 1 -%}
+          <article class="blog-featured">
+            {%- if featured.image -%}
+              <a class="blog-featured__media" href="{{ featured.url }}">
+                {{ featured.image | image_url: width: 1200 | image_tag: widths: '600,900,1200', sizes: '(min-width: 900px) 55vw, 100vw', loading: 'eager', alt: featured.title }}
+              </a>
+            {%- endif -%}
+            <div class="blog-featured__body">
+              <div class="blog-featured__meta">
+                {%- if featured.tags.size > 0 -%}
+                  <a class="blog-card__tag" href="{{ blog.url }}/tagged/{{ featured.tags.first | handle }}">{{ featured.tags.first | escape }}</a>
+                {%- endif -%}
+                {%- if show_date -%}
+                  <span>{{ featured.published_at | date: '%-d %B %Y' }}</span>
+                {%- endif -%}
+                {%- if show_read_time -%}
+                  <span>{{ feat_mins }} min read</span>
+                {%- endif -%}
+              </div>
+              <h2 class="blog-featured__title">
+                <a href="{{ featured.url }}">{{ featured.title | escape }}</a>
+              </h2>
+              <p class="blog-featured__excerpt">
+                {%- if featured.excerpt.size > 0 -%}
+                  {{ featured.excerpt | strip_html | truncate: 220 }}
+                {%- else -%}
+                  {{ featured.content | strip_html | truncate: 220 }}
+                {%- endif -%}
+              </p>
+              <a class="link-arrow blog-featured__cta" href="{{ featured.url }}" aria-label="Read {{ featured.title | escape }}">
+                Read guide<span class="icon arrow-right" aria-hidden="true"></span>
+              </a>
+            </div>
+          </article>
+        {%- endif -%}
+
+        <div class="blog-grid">
+          {%- for article in blog.articles -%}
+            {%- if has_featured and forloop.first -%}
+              {%- continue -%}
+            {%- endif -%}
+            {%- assign art_words = article.content | strip_html | split: ' ' | size -%}
+            {%- assign art_mins = art_words | divided_by: 200 | plus: 1 -%}
+            <article class="blog-card">
+              {%- if article.image -%}
+                <a class="blog-card__media" href="{{ article.url }}">
+                  {{ article.image | image_url: width: 800 | image_tag: widths: '400,600,800', sizes: '(min-width: 1080px) 33vw, (min-width: 640px) 50vw, 100vw', loading: 'lazy', alt: article.title }}
+                </a>
+              {%- endif -%}
+              <div class="blog-card__body">
+                <div class="blog-card__meta">
+                  {%- if article.tags.size > 0 -%}
+                    <a class="blog-card__tag" href="{{ blog.url }}/tagged/{{ article.tags.first | handle }}">{{ article.tags.first | escape }}</a>
+                  {%- endif -%}
+                  {%- if show_date -%}
+                    <span>{{ article.published_at | date: '%-d %b %Y' }}</span>
+                  {%- endif -%}
+                  {%- if show_read_time -%}
+                    <span>{{ art_mins }} min read</span>
+                  {%- endif -%}
+                </div>
+                <h2 class="blog-card__title">
+                  <a href="{{ article.url }}">{{ article.title | escape }}</a>
+                </h2>
+                <p class="blog-card__excerpt">
+                  {%- if article.excerpt.size > 0 -%}
+                    {{ article.excerpt | strip_html | truncate: 150 }}
+                  {%- else -%}
+                    {{ article.content | strip_html | truncate: 150 }}
+                  {%- endif -%}
+                </p>
+                <a class="link-arrow blog-card__cta" href="{{ article.url }}" aria-label="Read more: {{ article.title | escape }}">
+                  Read more<span class="icon arrow-right" aria-hidden="true"></span>
+                </a>
+              </div>
+            </article>
+          {%- endfor -%}
+        </div>
+
+        {%- if paginate.pages > 1 -%}
+          <nav class="blog-pagination" aria-label="Pagination">
+            {%- if paginate.previous -%}
+              <a href="{{ paginate.previous.url }}" aria-label="Previous page">←</a>
+            {%- endif -%}
+            {%- for part in paginate.parts -%}
+              {%- if part.is_link -%}
+                <a href="{{ part.url }}">{{ part.title }}</a>
+              {%- elsif part.title == paginate.current_page -%}
+                <span class="current" aria-current="page">{{ part.title }}</span>
+              {%- else -%}
+                <span>{{ part.title }}</span>
+              {%- endif -%}
+            {%- endfor -%}
+            {%- if paginate.next -%}
+              <a href="{{ paginate.next.url }}" aria-label="Next page">→</a>
+            {%- endif -%}
+          </nav>
+        {%- endif -%}
+      {%- endif -%}
+    {%- endpaginate -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Blog posts",
+  "tag": "section",
+  "class": "section-main-blog",
+  "enabled_on": {
+    "templates": ["blog"]
+  },
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Custom heading",
+      "info": "Leave blank to use the blog title."
+    },
+    {
+      "type": "textarea",
+      "id": "intro",
+      "label": "Intro copy",
+      "default": "Gift guides, screen-free play ideas, and stories from our studio."
+    },
+    {
+      "type": "checkbox",
+      "id": "show_featured_first",
+      "label": "Highlight newest post as featured card",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_tag_filters",
+      "label": "Show topic filter pills",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_date",
+      "label": "Show published date",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_read_time",
+      "label": "Show reading time estimate",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "articles_per_page",
+      "label": "Articles per page",
+      "min": 6,
+      "max": 18,
+      "step": 3,
+      "default": 9
+    },
+    {
+      "type": "text",
+      "id": "empty_message",
+      "label": "Empty state message",
+      "default": "No articles yet — check back soon for gift guides and play ideas."
+    }
+  ]
+}
+{% endschema %}
