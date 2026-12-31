@@ -7,6 +7,18 @@ document.addEventListener('DOMContentLoaded', function() {
     return;
   }
   
+  // Normalise raw metafield age values (e.g. "5+", "6-10", "7-11") into canonical age categories: 3+, 4+, 6+, 8+
+  function normalizeAgeRange(raw) {
+    if (!raw) { return ''; }
+    const match = raw.toString().match(/(\d+)/);
+    if (!match) { return ''; }
+    const num = parseInt(match[1], 10);
+    if (num <= 3) { return '3+'; }
+    if (num <= 5) { return '4+'; }
+    if (num <= 7) { return '6+'; }
+    return '8+';
+  }
+
   // Store all products in memory
   const allProducts = Array.from(productGrid.children).map((product, index) => ({
     element: product,
@@ -14,7 +26,7 @@ document.addEventListener('DOMContentLoaded', function() {
     price: parseFloat(product.querySelector('.product-price')?.dataset.price || '0'),
     date: new Date(product.dataset.date || '1970-01-01'),
     collections: (product.dataset.collections || '').split(',').filter(c => c),
-    ageRange: product.dataset.ageRange || '',
+    ageRange: normalizeAgeRange(product.dataset.ageRange || ''),
     isNew: product.dataset.isNew === 'true',
     awardWinning: product.dataset.awardWinning === 'true',
     travelSized: product.dataset.travelSized === 'true',
@@ -866,7 +878,10 @@ document.addEventListener('DOMContentLoaded', function() {
 
     checkMatching(collectionCheckboxes, [...splitParam('collection'), ...splitParam('collections')]);
     checkMatching(priceCheckboxes, splitParam('price'));
-    checkMatching(ageRangeCheckboxes, [...splitParam('age'), ...splitParam('age-range')]);
+    checkMatching(
+      ageRangeCheckboxes,
+      [...splitParam('age'), ...splitParam('age-range')].map(normalizeAgeRange).filter(Boolean),
+    );
     checkMatching(piecesCheckboxes, splitParam('pieces'));
 
     if (params.get('new') === 'true' || params.get('new') === '1') {

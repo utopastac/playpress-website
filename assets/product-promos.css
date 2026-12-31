@@ -504,7 +504,7 @@ body:has(.product-layout-wrapper.is-full-width) {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: var(--space-2) var(--space-3);
+    padding: var(--space-1-5) var(--space-3);
     border-bottom: 1px solid var(--color-border);
 
     & .header-title {
@@ -539,8 +539,8 @@ body:has(.product-layout-wrapper.is-full-width) {
     min-height: 0;
     display: flex;
     flex-direction: column;
-    gap: var(--space-2-5);
-    padding: var(--space-2-5) var(--space-3);
+    gap: 0;
+    padding: var(--space-1-5) var(--space-3) var(--space-2);
     overflow-y: auto;
     overscroll-behavior: contain;
   }
@@ -605,13 +605,13 @@ body:has(.product-layout-wrapper.is-full-width) {
   flex-direction: column;
   gap: var(--space-1);
   width: 100%;
-  padding-bottom: var(--space-2);
-  margin-bottom: var(--space-2);
+  padding-bottom: var(--space-1-5);
+  margin-bottom: 0;
 
   &.filter-keyword-group {
     border-bottom: none;
     padding: 0;
-    margin-bottom: var(--space-2);
+    margin-bottom: var(--space-1-5);
 
     & .filter-keyword-input {
       width: 100%;
@@ -642,8 +642,8 @@ body:has(.product-layout-wrapper.is-full-width) {
 
     &.is-active {
       display: flex;
-      margin-bottom: var(--space-2);
-      padding-bottom: var(--space-2);
+      margin-bottom: var(--space-1-5);
+      padding-bottom: 0;
       gap: var(--space-1);
     }
 

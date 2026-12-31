@@ -18,8 +18,11 @@
   {%- endif -%}
   {%- assign all_collections_padded = ',' -%}
   {%- assign all_collections = '' -%}
-  {%- assign all_age_ranges_padded = ',' -%}
   {%- assign all_age_ranges = '' -%}
+  {%- assign has_age_3 = false -%}
+  {%- assign has_age_4 = false -%}
+  {%- assign has_age_6 = false -%}
+  {%- assign has_age_8 = false -%}
   {%- assign has_new_products = false -%}
   {%- assign has_award_products = false -%}
   {%- assign has_travel_sized_products = false -%}
@@ -59,19 +62,27 @@
         {%- endif -%}
       {%- endunless -%}
       {%- if product.metafields.product.age_range != blank -%}
-        {%- assign age_range = product.metafields.product.age_range | strip -%}
-        {%- assign age_token = ',' | append: age_range | append: ',' -%}
-        {%- unless all_age_ranges_padded contains age_token -%}
-          {%- assign all_age_ranges_padded = all_age_ranges_padded | append: age_range | append: ',' -%}
-          {%- if all_age_ranges == '' -%}
-            {%- assign all_age_ranges = age_range -%}
+        {%- assign age_raw = product.metafields.product.age_range | strip -%}
+        {%- assign age_num = age_raw | split: '-' | first | split: '–' | first | split: '+' | first | replace: 'Ages', '' | replace: 'ages', '' | replace: 'Age', '' | replace: 'age', '' | strip | plus: 0 -%}
+        {%- if age_num > 0 -%}
+          {%- if age_num <= 3 -%}
+            {%- assign has_age_3 = true -%}
+          {%- elsif age_num <= 5 -%}
+            {%- assign has_age_4 = true -%}
+          {%- elsif age_num <= 7 -%}
+            {%- assign has_age_6 = true -%}
           {%- else -%}
-            {%- assign all_age_ranges = all_age_ranges | append: ',' | append: age_range -%}
+            {%- assign has_age_8 = true -%}
           {%- endif -%}
-        {%- endunless -%}
+        {%- endif -%}
       {%- endif -%}
     {%- endif -%}
   {%- endfor -%}
+  {%- if has_age_3 -%}{%- assign all_age_ranges = all_age_ranges | append: ',3+' -%}{%- endif -%}
+  {%- if has_age_4 -%}{%- assign all_age_ranges = all_age_ranges | append: ',4+' -%}{%- endif -%}
+  {%- if has_age_6 -%}{%- assign all_age_ranges = all_age_ranges | append: ',6+' -%}{%- endif -%}
+  {%- if has_age_8 -%}{%- assign all_age_ranges = all_age_ranges | append: ',8+' -%}{%- endif -%}
+  {%- assign all_age_ranges = all_age_ranges | remove_first: ',' -%}
 {%- endif -%}
 
 <div class="product-layout-wrapper{% if full_width %} is-full-width{% endif %}">
