@@ -6,13 +6,13 @@
 
 {%- comment -%} Collect all unique collections, age ranges, and product flags for filtering {%- endcomment -%}
 {%- if show_filtering_options -%}
-  {%- assign excluded_collections_padded = '' -%}
+  {%- assign excluded_collections_padded = ',all,frontpage,bundle-eligible,shop-featured,under-10,under-11,best-sellers,new-sets,3,4-5,ages-6-8,8,price-10-15,price-15,' -%}
   {%- if excluded_collections != blank -%}
     {%- assign raw_excluded = excluded_collections | split: ',' -%}
     {%- for excluded_handle in raw_excluded -%}
       {%- assign excluded_handle_trimmed = excluded_handle | strip -%}
       {%- if excluded_handle_trimmed != '' -%}
-        {%- assign excluded_collections_padded = excluded_collections_padded | append: ',' | append: excluded_handle_trimmed | append: ',' -%}
+        {%- assign excluded_collections_padded = excluded_collections_padded | append: excluded_handle_trimmed | append: ',' -%}
       {%- endif -%}
     {%- endfor -%}
   {%- endif -%}

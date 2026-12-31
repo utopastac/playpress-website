@@ -68,25 +68,26 @@
   </div>
 </div>
 {%- endif -%}
-<details class="filter-group">
-  <summary><h5>Collection</h5></summary>
-  <div class="collection-checkboxes">
-    {%- assign collections_array = all_collections | split: ',' -%}
-    {%- for collection_handle in collections_array -%}
-      {%- assign filter_collection = collections[collection_handle] -%}
-      {%- if filter_collection -%}
-        <div class="collection-checkbox-item">
+{%- if all_age_ranges != blank -%}
+<details class="filter-group" open>
+  <summary><h5>Age Range</h5></summary>
+  <div class="age-range-checkboxes">
+    {%- assign age_ranges_array = all_age_ranges | split: ',' -%}
+    {%- for age_range in age_ranges_array -%}
+      {%- assign age_range_trimmed = age_range | strip -%}
+      {%- if age_range_trimmed != '' -%}
+        <div class="age-range-checkbox-item">
           {%- if id_prefix != '' -%}
-            <input type="checkbox" id="filter-collection-{{ id_prefix }}-{{ collection_handle }}" name="collection-filter" value="{{ collection_handle }}" data-collection-handle="{{ collection_handle }}">
-            <label for="filter-collection-{{ id_prefix }}-{{ collection_handle }}">
-              <span class="label-text">{{ filter_collection.title }}</span>
-              <span class="filter-count" data-collection-handle="{{ collection_handle }}"></span>
+            <input type="checkbox" id="filter-age-range-{{ id_prefix }}-{{ age_range_trimmed | handleize }}" name="age-range" value="{{ age_range_trimmed }}" data-age-range="{{ age_range_trimmed }}">
+            <label for="filter-age-range-{{ id_prefix }}-{{ age_range_trimmed | handleize }}">
+              <span class="label-text">{{ age_range_trimmed }}</span>
+              <span class="filter-count" data-age-range="{{ age_range_trimmed }}"></span>
             </label>
           {%- else -%}
-            <input type="checkbox" id="filter-collection-{{ collection_handle }}" name="collection-filter" value="{{ collection_handle }}" data-collection-handle="{{ collection_handle }}">
-            <label for="filter-collection-{{ collection_handle }}">
-              <span class="label-text">{{ filter_collection.title }}</span>
-              <span class="filter-count" data-collection-handle="{{ collection_handle }}"></span>
+            <input type="checkbox" id="filter-age-range-{{ age_range_trimmed | handleize }}" name="age-range" value="{{ age_range_trimmed }}" data-age-range="{{ age_range_trimmed }}">
+            <label for="filter-age-range-{{ age_range_trimmed | handleize }}">
+              <span class="label-text">{{ age_range_trimmed }}</span>
+              <span class="filter-count" data-age-range="{{ age_range_trimmed }}"></span>
             </label>
           {%- endif -%}
         </div>
@@ -94,7 +95,8 @@
     {%- endfor -%}
   </div>
 </details>
-<details class="filter-group">
+{%- endif -%}
+<details class="filter-group" open>
   <summary><h5>Price Range</h5></summary>
   <div class="price-checkboxes">
     <div class="price-checkbox-item">
@@ -144,34 +146,6 @@
     </div>
   </div>
 </details>
-{%- if all_age_ranges != blank -%}
-<details class="filter-group">
-  <summary><h5>Age Range</h5></summary>
-  <div class="age-range-checkboxes">
-    {%- assign age_ranges_array = all_age_ranges | split: ',' -%}
-    {%- for age_range in age_ranges_array -%}
-      {%- assign age_range_trimmed = age_range | strip -%}
-      {%- if age_range_trimmed != '' -%}
-        <div class="age-range-checkbox-item">
-          {%- if id_prefix != '' -%}
-            <input type="checkbox" id="filter-age-range-{{ id_prefix }}-{{ age_range_trimmed | handleize }}" name="age-range" value="{{ age_range_trimmed }}" data-age-range="{{ age_range_trimmed }}">
-            <label for="filter-age-range-{{ id_prefix }}-{{ age_range_trimmed | handleize }}">
-              <span class="label-text">{{ age_range_trimmed }}</span>
-              <span class="filter-count" data-age-range="{{ age_range_trimmed }}"></span>
-            </label>
-          {%- else -%}
-            <input type="checkbox" id="filter-age-range-{{ age_range_trimmed | handleize }}" name="age-range" value="{{ age_range_trimmed }}" data-age-range="{{ age_range_trimmed }}">
-            <label for="filter-age-range-{{ age_range_trimmed | handleize }}">
-              <span class="label-text">{{ age_range_trimmed }}</span>
-              <span class="filter-count" data-age-range="{{ age_range_trimmed }}"></span>
-            </label>
-          {%- endif -%}
-        </div>
-      {%- endif -%}
-    {%- endfor -%}
-  </div>
-</details>
-{%- endif -%}
 {%- if show_pieces_filter -%}
 <details class="filter-group">
   <summary><h5>Piece Count</h5></summary>
@@ -221,6 +195,34 @@
         </label>
       {%- endif -%}
     </div>
+  </div>
+</details>
+{%- endif -%}
+{%- if all_collections != blank -%}
+<details class="filter-group">
+  <summary><h5>Collection</h5></summary>
+  <div class="collection-checkboxes">
+    {%- assign collections_array = all_collections | split: ',' -%}
+    {%- for collection_handle in collections_array -%}
+      {%- assign filter_collection = collections[collection_handle] -%}
+      {%- if filter_collection -%}
+        <div class="collection-checkbox-item">
+          {%- if id_prefix != '' -%}
+            <input type="checkbox" id="filter-collection-{{ id_prefix }}-{{ collection_handle }}" name="collection-filter" value="{{ collection_handle }}" data-collection-handle="{{ collection_handle }}">
+            <label for="filter-collection-{{ id_prefix }}-{{ collection_handle }}">
+              <span class="label-text">{{ filter_collection.title }}</span>
+              <span class="filter-count" data-collection-handle="{{ collection_handle }}"></span>
+            </label>
+          {%- else -%}
+            <input type="checkbox" id="filter-collection-{{ collection_handle }}" name="collection-filter" value="{{ collection_handle }}" data-collection-handle="{{ collection_handle }}">
+            <label for="filter-collection-{{ collection_handle }}">
+              <span class="label-text">{{ filter_collection.title }}</span>
+              <span class="filter-count" data-collection-handle="{{ collection_handle }}"></span>
+            </label>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+    {%- endfor -%}
   </div>
 </details>
 {%- endif -%}
