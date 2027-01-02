@@ -36,3 +36,121 @@ document.addEventListener('mouseover', (e) => {
     img2.addEventListener('load', () => img2.classList.add('is-loaded'), { once: true });
   }
 });
+
+(() => {
+  const SHOW_DELAY_MS = 120;
+  const GAP_PX = 8;
+  const EDGE_PX = 8;
+  const ARROW_INSET_PX = 10;
+  const canHover = window.matchMedia('(hover: hover) and (pointer: fine)');
+
+  let tooltipEl = null;
+  let activeTrigger = null;
+  let showTimer = null;
+
+  function ensureTooltip() {
+    if (!tooltipEl) {
+      tooltipEl = document.createElement('div');
+      tooltipEl.className = 'ui-tooltip';
+      tooltipEl.setAttribute('aria-hidden', 'true');
+      document.body.appendChild(tooltipEl);
+    }
+    return tooltipEl;
+  }
+
+  function positionTooltip(trigger) {
+    const tip = ensureTooltip();
+    tip.style.top = '0px';
+    tip.style.left = '0px';
+    const triggerRect = trigger.getBoundingClientRect();
+    const tipRect = tip.getBoundingClientRect();
+
+    const fitsAbove = triggerRect.top - tipRect.height - GAP_PX >= EDGE_PX;
+    const placement = fitsAbove ? 'top' : 'bottom';
+    tip.dataset.placement = placement;
+
+    const top = placement === 'top'
+      ? triggerRect.top - tipRect.height - GAP_PX
+      : triggerRect.bottom + GAP_PX;
+
+    const triggerCenterX = triggerRect.left + triggerRect.width / 2;
+    const rawLeft = triggerCenterX - tipRect.width / 2;
+    const maxLeft = Math.max(EDGE_PX, window.innerWidth - tipRect.width - EDGE_PX);
+    const left = Math.max(EDGE_PX, Math.min(rawLeft, maxLeft));
+
+    const maxArrowX = Math.max(ARROW_INSET_PX, tipRect.width - ARROW_INSET_PX);
+    const arrowX = Math.max(ARROW_INSET_PX, Math.min(triggerCenterX - left, maxArrowX));
+
+    tip.style.top = `${Math.round(top)}px`;
+    tip.style.left = `${Math.round(left)}px`;
+    tip.style.setProperty('--tooltip-arrow-x', `${Math.round(arrowX)}px`);
+  }
+
+  function showTooltip(trigger) {
+    const text = trigger.getAttribute('data-tooltip');
+    if (!text) { return; }
+
+    activeTrigger = trigger;
+    const tip = ensureTooltip();
+    tip.textContent = text;
+    positionTooltip(trigger);
+    tip.getBoundingClientRect();
+    tip.classList.add('is-visible');
+  }
+
+  function scheduleShow(trigger, delay) {
+    clearTimeout(showTimer);
+    if (trigger === activeTrigger) { return; }
+    if (delay <= 0) {
+      showTooltip(trigger);
+      return;
+    }
+    showTimer = setTimeout(() => {
+      showTooltip(trigger);
+    }, delay);
+  }
+
+  function hideTooltip() {
+    clearTimeout(showTimer);
+    showTimer = null;
+    activeTrigger = null;
+    tooltipEl?.classList.remove('is-visible');
+  }
+
+  document.addEventListener('pointerover', (e) => {
+    if (e.pointerType === 'touch' || !canHover.matches) { return; }
+    const trigger = e.target.closest('[data-tooltip]');
+    if (!trigger) { return; }
+    if (trigger.contains(e.relatedTarget)) { return; }
+    scheduleShow(trigger, SHOW_DELAY_MS);
+  });
+
+  document.addEventListener('pointerout', (e) => {
+    const trigger = e.target.closest('[data-tooltip]');
+    if (!trigger) { return; }
+    if (trigger.contains(e.relatedTarget)) { return; }
+    hideTooltip();
+  });
+
+  document.addEventListener('focusin', (e) => {
+    const trigger = e.target.closest('[data-tooltip]');
+    if (!trigger || !trigger.matches(':focus-visible')) { return; }
+    scheduleShow(trigger, 0);
+  });
+
+  document.addEventListener('focusout', (e) => {
+    if (e.target.closest('[data-tooltip]')) {
+      hideTooltip();
+    }
+  });
+
+  document.addEventListener('pointerdown', hideTooltip);
+  document.addEventListener('click', hideTooltip);
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      hideTooltip();
+    }
+  });
+  window.addEventListener('scroll', hideTooltip, { capture: true, passive: true });
+  window.addEventListener('resize', hideTooltip, { passive: true });
+})();

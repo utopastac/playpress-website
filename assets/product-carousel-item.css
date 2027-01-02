@@ -196,12 +196,12 @@
   }
 
   & .content {
-    padding: 0.5rem var(--space-1) var(--space-1);
+    padding: 0.5rem calc(var(--space-2) + 3.4rem) var(--space-1) var(--space-1);
 
     & h3 {
       font-size: var(--text-body-3);
       line-height: var(--leading-snug);
-      width: calc(100% - 5rem);
+      width: 100%;
     }
 
     & p {
@@ -212,7 +212,29 @@
   }
 
   & form {
-    bottom: 1.6rem;
+    bottom: var(--space-1-25);
     right: var(--space-1);
+
+    & button.add-to-cart {
+      width: 3.4rem;
+      height: 3.4rem;
+      padding: 0;
+      border-radius: var(--radius-round);
+      box-shadow: var(--shadow-control);
+      line-height: 1;
+
+      & .add-to-cart__label {
+        display: none;
+      }
+
+      & .icon.add-to-cart__plus {
+        display: block;
+      }
+    }
+
+    @media (width >= 770px) {
+      bottom: 1.1rem;
+      right: var(--space-1);
+    }
   }
 }

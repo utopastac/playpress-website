@@ -811,7 +811,7 @@ window.addEventListener('load', () => {
               <span class="cart-drawer__recent-price">${price}</span>
             </span>
           </a>
-          ${canAdd ? `<button type="button" class="cart-drawer__recent-add add-to-cart" aria-label="Add ${title} to bag"><span class="icon plus-sm" aria-hidden="true"></span>Add</button>` : ''}
+          ${canAdd ? `<button type="button" class="cart-drawer__recent-add add-to-cart" aria-label="Add ${title} to bag" data-tooltip="Add to bag"><span class="icon plus-sm" aria-hidden="true"></span>Add</button>` : ''}
         </li>
       `;
     }).join('');

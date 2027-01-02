@@ -1446,3 +1446,57 @@ body.christmas-mode .cart-postage-fill {
     }
   }
 }
+
+.ui-tooltip {
+  --tooltip-arrow-x: 50%;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: calc(var(--z-modal) + 20);
+  max-width: min(26rem, calc(100vw - var(--space-2)));
+  padding: var(--space-0-75) var(--space-1-25);
+  border-radius: var(--radius-xs);
+  background: var(--color-grey-1200);
+  color: var(--color-white);
+  font-family: var(--font-body);
+  font-size: var(--text-body-4);
+  font-weight: var(--weight-medium);
+  line-height: var(--leading-snug);
+  text-align: center;
+  box-shadow: var(--shadow-badge);
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(var(--space-0-5));
+  transition: opacity 0.12s var(--ease-standard), transform 0.12s var(--ease-standard);
+
+  &::before {
+    content: "";
+    position: absolute;
+    left: var(--tooltip-arrow-x);
+    width: 0.7rem;
+    height: 0.7rem;
+    background: inherit;
+    transform: translateX(-50%) rotate(45deg);
+  }
+
+  &[data-placement="top"]::before {
+    bottom: -0.35rem;
+  }
+
+  &[data-placement="bottom"] {
+    transform: translateY(calc(-1 * var(--space-0-5)));
+
+    &::before {
+      top: -0.35rem;
+    }
+  }
+
+  &.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
