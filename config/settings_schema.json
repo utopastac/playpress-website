@@ -133,76 +133,83 @@
         "id": "christmas_delivery_bar_primary_text",
         "label": "Christmas delivery bar text",
         "default": "Order by 4pm, 22 Dec for UK Christmas delivery",
-        "info": "Overrides the delivery bar text when Christmas theme is selected."
+        "info": "Overrides the delivery bar text when Christmas theme is selected.",
+        "visible_if": "{{ settings.seasonal_theme == 'christmas' }}"
       },
       {
         "type": "text",
         "id": "new_year_delivery_bar_primary_text",
         "label": "New Year delivery bar text",
         "default": "Happy New Year! Free UK delivery on orders over £10",
-        "info": "Overrides the delivery bar text when New Year theme is selected."
+        "info": "Overrides the delivery bar text when New Year theme is selected.",
+        "visible_if": "{{ settings.seasonal_theme == 'new_year' }}"
       },
       {
         "type": "text",
         "id": "new_year_2027_delivery_bar_primary_text",
         "label": "New Year 2027 delivery bar text",
         "default": "Hello 2027! Free UK delivery on orders over £10",
-        "info": "Overrides the delivery bar text when New Year 2027 theme is selected."
-      },
-      {
-        "type": "header",
-        "content": "Custom theme settings"
+        "info": "Overrides the delivery bar text when New Year 2027 theme is selected.",
+        "visible_if": "{{ settings.seasonal_theme == 'new_year_2027' }}"
       },
       {
         "type": "color",
         "id": "custom_theme_primary",
         "label": "Primary colour",
         "default": "#2d3788",
-        "info": "Used for the header, footer, and cart progress bar stripes."
+        "info": "Used for the header, footer, and cart progress bar stripes.",
+        "visible_if": "{{ settings.seasonal_theme == 'custom' }}"
       },
       {
         "type": "color",
         "id": "custom_theme_primary_dark",
         "label": "Primary gradient end",
         "default": "#19226b",
-        "info": "Second stop of the header and footer gradient."
+        "info": "Second stop of the header and footer gradient.",
+        "visible_if": "{{ settings.seasonal_theme == 'custom' }}"
       },
       {
         "type": "color",
         "id": "custom_theme_accent",
         "label": "Accent colour",
         "default": "#fab638",
-        "info": "Used for the footer stripe, Pete ring, progress bar stripe, and delivery icon."
+        "info": "Used for the footer stripe, Pete ring, progress bar stripe, and delivery icon.",
+        "visible_if": "{{ settings.seasonal_theme == 'custom' }}"
       },
       {
         "type": "color",
         "id": "custom_theme_on_primary",
         "label": "Header & footer text colour",
-        "default": "#ffffff"
+        "default": "#ffffff",
+        "visible_if": "{{ settings.seasonal_theme == 'custom' }}"
       },
       {
         "type": "color",
         "id": "custom_theme_bar_bg",
         "label": "Delivery bar background",
-        "default": "#181c52"
+        "default": "#181c52",
+        "visible_if": "{{ settings.seasonal_theme == 'custom' }}"
       },
       {
         "type": "color",
         "id": "custom_theme_bar_text",
         "label": "Delivery bar text colour",
-        "default": "#ffffff"
+        "default": "#ffffff",
+        "visible_if": "{{ settings.seasonal_theme == 'custom' }}"
       },
       {
         "type": "text",
         "id": "custom_theme_delivery_bar_text",
         "label": "Custom delivery bar text",
-        "info": "Overrides the delivery bar message when Custom theme is selected."
+        "info": "Overrides the delivery bar message when Custom theme is selected.",
+        "visible_if": "{{ settings.seasonal_theme == 'custom' }}"
       },
       {
         "type": "text",
         "id": "custom_theme_delivery_note",
         "label": "Custom delivery panel callout",
-        "info": "Optional notice shown inside the Delivery information accordion and modal."
+        "info": "Optional notice shown inside the Delivery information accordion and modal.",
+        "visible_if": "{{ settings.seasonal_theme == 'custom' }}"
       },
       {
         "type": "select",
@@ -215,7 +222,8 @@
           { "value": "confetti", "label": "Confetti" },
           { "value": "snow", "label": "Snow" },
           { "value": "dots", "label": "Polka dots" }
-        ]
+        ],
+        "visible_if": "{{ settings.seasonal_theme == 'custom' }}"
       },
       {
         "type": "range",
@@ -225,7 +233,8 @@
         "max": 80,
         "step": 5,
         "unit": "%",
-        "default": 35
+        "default": 35,
+        "visible_if": "{{ settings.seasonal_theme == 'custom' }}"
       }
     ]
   },
