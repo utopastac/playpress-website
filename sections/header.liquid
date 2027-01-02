@@ -2,13 +2,15 @@
 {{ 'nav.css' | asset_url | stylesheet_tag }}
 <script src="{{ 'nav.js' | asset_url }}" defer></script>
 
-<header is="header" role="banner"{% if settings.seasonal_theme == 'new_year_2027' %} class="new-year-2027"{% elsif settings.seasonal_theme == 'new_year' %} class="new-year"{% elsif settings.seasonal_theme == 'christmas' %} class="christmas"{% endif %}>
+<header is="header" role="banner"{% if settings.seasonal_theme == 'new_year_2027' %} class="new-year-2027"{% elsif settings.seasonal_theme == 'new_year' %} class="new-year"{% elsif settings.seasonal_theme == 'christmas' %} class="christmas"{% elsif settings.seasonal_theme == 'custom' %} class="custom-theme"{% endif %}>
   {%- if settings.seasonal_theme == 'new_year_2027' -%}
     <span class="new-year-2027-burst" aria-hidden="true"></span>
   {%- elsif settings.seasonal_theme == 'new_year' -%}
     <span class="new-year-confetti" aria-hidden="true"></span>
   {%- elsif settings.seasonal_theme == 'christmas' -%}
     <span class="christmas-snow" aria-hidden="true"></span>
+  {%- elsif settings.seasonal_theme == 'custom' and settings.custom_theme_effect != 'none' -%}
+    <span class="custom-theme-effect" aria-hidden="true"></span>
   {%- endif -%}
   <a href="{{ routes.root_url }}" aria-label="Playpress">
     <img 

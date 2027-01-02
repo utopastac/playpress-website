@@ -72,6 +72,23 @@
         type="text/css"
       />
       <script>document.documentElement.dataset.snowman = String(Math.floor(Math.random() * 8) + 1);</script>
+    {%- elsif settings.seasonal_theme == 'custom' -%}
+      <link
+        rel="stylesheet"
+        href="{{ 'custom-theme.css' | asset_url }}"
+        type="text/css"
+      />
+      <style>
+        :root {
+          --ct-primary: {{ settings.custom_theme_primary | default: '#2d3788' }};
+          --ct-primary-dark: {{ settings.custom_theme_primary_dark | default: '#19226b' }};
+          --ct-accent: {{ settings.custom_theme_accent | default: '#fab638' }};
+          --ct-on-primary: {{ settings.custom_theme_on_primary | default: '#ffffff' }};
+          --ct-bar-bg: {{ settings.custom_theme_bar_bg | default: '#181c52' }};
+          --ct-bar-text: {{ settings.custom_theme_bar_text | default: '#ffffff' }};
+          --ct-effect-opacity: {{ settings.custom_theme_effect_opacity | default: 35 | divided_by: 100.0 }};
+        }
+      </style>
     {%- endif -%}
 
     {%- if canonical_url != blank -%}
@@ -323,7 +340,7 @@ window.sparkOptions = {
 
 </head>
 
-  <body{% if settings.seasonal_theme == 'new_year_2027' %} class="new-year-2027-mode{% if request.page_type == 'index' %} is-home{% endif %}"{% elsif settings.seasonal_theme == 'new_year' %} class="new-year-mode{% if request.page_type == 'index' %} is-home{% endif %}"{% elsif settings.seasonal_theme == 'christmas' %} class="christmas-mode{% if request.page_type == 'index' %} is-home{% endif %}"{% endif %}>
+  <body{% if settings.seasonal_theme == 'new_year_2027' %} class="new-year-2027-mode{% if request.page_type == 'index' %} is-home{% endif %}"{% elsif settings.seasonal_theme == 'new_year' %} class="new-year-mode{% if request.page_type == 'index' %} is-home{% endif %}"{% elsif settings.seasonal_theme == 'christmas' %} class="christmas-mode{% if request.page_type == 'index' %} is-home{% endif %}"{% elsif settings.seasonal_theme == 'custom' %} class="custom-theme-mode custom-effect-{{ settings.custom_theme_effect | default: 'none' }}{% if request.page_type == 'index' %} is-home{% endif %}"{% endif %}>
     <!-- Google Tag Manager (noscript) -->
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5866HJRX"
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>

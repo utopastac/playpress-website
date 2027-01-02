@@ -1,0 +1,182 @@
+/* ─── Custom Seasonal Theme (driven by Theme Settings --ct-* vars) ─ */
+
+:root {
+  --ct-header-bg: linear-gradient(
+    115deg,
+    var(--ct-primary-dark, #19226b) 0%,
+    var(--ct-primary, #2d3788) 100%
+  );
+  --ct-footer-bg: linear-gradient(
+    155deg,
+    var(--ct-primary-dark, #19226b) 0%,
+    var(--ct-primary, #2d3788) 100%
+  );
+  --ct-sparkles-tile: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200' viewBox='0 0 200 200'%3E%3Cpath d='M36 28L38.4 35.6L46 38L38.4 40.4L36 48L33.6 40.4L26 38L33.6 35.6Z' fill='%23ffffff' fill-opacity='0.85'/%3E%3Ccircle cx='112' cy='46' r='2.2' fill='%23ffffff' fill-opacity='0.65'/%3E%3Cpath d='M154 114L156 120L162 122L156 124L154 130L152 124L146 122L152 120Z' fill='%23ffffff' fill-opacity='0.75'/%3E%3Ccircle cx='68' cy='108' r='2.6' fill='%23ffffff' fill-opacity='0.55'/%3E%3Cpath d='M48 164L49.6 169L55 171L49.6 173L48 178L46.4 173L41 171L46.4 169Z' fill='%23ffffff' fill-opacity='0.7'/%3E%3Ccircle cx='144' cy='174' r='2' fill='%23ffffff' fill-opacity='0.6'/%3E%3C/svg%3E");
+  --ct-confetti-tile: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Crect x='18' y='16' width='8' height='3.5' rx='1.5' transform='rotate(28 18 16)' fill='%23ffffff' fill-opacity='0.8'/%3E%3Crect x='118' y='28' width='7' height='3.5' rx='1.5' transform='rotate(-32 118 28)' fill='%23fab638' fill-opacity='0.85'/%3E%3Ccircle cx='66' cy='58' r='2.4' fill='%2393c5fd' fill-opacity='0.8'/%3E%3Crect x='38' y='108' width='7' height='3.5' rx='1.5' transform='rotate(-22 38 108)' fill='%23f472b6' fill-opacity='0.8'/%3E%3Crect x='124' y='118' width='7' height='3.5' rx='1.5' transform='rotate(18 124 118)' fill='%2334d399' fill-opacity='0.85'/%3E%3Ccircle cx='92' cy='142' r='2.2' fill='%23ffffff' fill-opacity='0.7'/%3E%3C/svg%3E");
+  --ct-snow-tile: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Ccircle cx='28' cy='32' r='2.8' fill='%23ffffff' fill-opacity='0.85'/%3E%3Ccircle cx='94' cy='24' r='1.8' fill='%23ffffff' fill-opacity='0.65'/%3E%3Ccircle cx='148' cy='62' r='3.2' fill='%23ffffff' fill-opacity='0.75'/%3E%3Ccircle cx='54' cy='102' r='2.2' fill='%23ffffff' fill-opacity='0.7'/%3E%3Ccircle cx='118' cy='128' r='2.6' fill='%23ffffff' fill-opacity='0.8'/%3E%3Ccircle cx='34' cy='156' r='1.8' fill='%23ffffff' fill-opacity='0.6'/%3E%3Ccircle cx='156' cy='154' r='2.2' fill='%23ffffff' fill-opacity='0.7'/%3E%3C/svg%3E");
+  --ct-dots-tile: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='36' viewBox='0 0 36 36'%3E%3Ccircle cx='9' cy='9' r='2' fill='%23ffffff' fill-opacity='0.35'/%3E%3Ccircle cx='27' cy='27' r='2' fill='%23ffffff' fill-opacity='0.35'/%3E%3C/svg%3E");
+}
+
+@keyframes ct-drift-down {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(0, 180px, 0); }
+}
+
+@keyframes ct-drift-diag {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(200px, 200px, 0); }
+}
+
+.custom-theme-effect {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: var(--z-base);
+  opacity: var(--ct-effect-opacity, 0.35);
+
+  &::before {
+    content: "";
+    position: absolute;
+    background-repeat: repeat;
+    will-change: transform;
+  }
+}
+
+body.custom-effect-sparkles .custom-theme-effect::before {
+  inset: -200px 0 0 -200px;
+  background-image: var(--ct-sparkles-tile);
+  background-size: 200px 200px;
+  animation: ct-drift-diag 28s linear infinite;
+}
+
+body.custom-effect-confetti .custom-theme-effect::before {
+  inset: -160px 0 0 -160px;
+  background-image: var(--ct-confetti-tile);
+  background-size: 160px 160px;
+  animation: ct-drift-diag 22s linear infinite;
+}
+
+body.custom-effect-snow .custom-theme-effect::before {
+  inset: -180px 0 0 0;
+  background-image: var(--ct-snow-tile);
+  background-size: 180px 180px;
+  animation: ct-drift-down 18s linear infinite;
+}
+
+body.custom-effect-dots .custom-theme-effect::before {
+  inset: 0;
+  background-image: var(--ct-dots-tile);
+  background-size: 36px 36px;
+}
+
+body.custom-effect-none .custom-theme-effect {
+  display: none;
+}
+
+/* ─── Header ──────────────────────────────────────────────────────── */
+
+header[is="header"].custom-theme {
+  position: relative;
+  background: var(--ct-header-bg);
+  color: var(--ct-on-primary, #ffffff);
+
+  & > nav,
+  & > .header-actions,
+  & > a {
+    position: relative;
+    z-index: var(--z-raised);
+  }
+
+  &::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 2px;
+    pointer-events: none;
+    z-index: var(--z-base);
+    background: var(--ct-accent, #fab638);
+    opacity: 0.75;
+  }
+}
+
+/* ─── Delivery bar ────────────────────────────────────────────────── */
+
+a[is="delivery-bar"].custom-theme {
+  position: relative;
+  z-index: var(--z-raised);
+  background: var(--ct-bar-bg, #181c52);
+  color: var(--ct-bar-text, #ffffff);
+
+  & li,
+  & li span {
+    color: var(--ct-bar-text, #ffffff);
+  }
+
+  & .icon.delivery,
+  & .dot {
+    background-color: var(--ct-accent, #fab638);
+  }
+}
+
+/* ─── Cart delivery progress bar ──────────────────────────────────── */
+
+body.custom-theme-mode .cart-drawer__postage-bar,
+body.custom-theme-mode div[is="cart"] .cart-postage .cart-postage__bar {
+  background: color-mix(in srgb, var(--ct-primary, #2d3788) 18%, transparent);
+}
+
+body.custom-theme-mode .cart-drawer__postage-fill,
+body.custom-theme-mode div[is="cart"] .cart-postage .cart-postage__bar-fill {
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--ct-primary, #2d3788) 0,
+    var(--ct-primary, #2d3788) 8px,
+    var(--ct-accent, #fab638) 8px,
+    var(--ct-accent, #fab638) 14px
+  );
+}
+
+/* ─── Primary buttons accent edge ─────────────────────────────────── */
+
+body.custom-theme-mode :is(
+  a[is="button"],
+  button[is="button"],
+  div[is="product"] button[type="submit"],
+  #checkout-button
+) {
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--ct-accent, #fab638) 55%, transparent),
+    var(--btn-shadow);
+}
+
+/* ─── Footer ──────────────────────────────────────────────────────── */
+
+body.custom-theme-mode footer[is="footer"] {
+  position: relative;
+  background: var(--ct-footer-bg);
+  color: var(--ct-on-primary, #ffffff);
+  border-top-color: var(--ct-accent, #fab638);
+
+  & > div > :not([is="playpress-pete"]) {
+    position: relative;
+    z-index: var(--z-raised);
+  }
+
+  & div[is="playpress-pete"] {
+    z-index: var(--z-above);
+    background-color: var(--ct-accent, #fab638);
+  }
+
+  & > .custom-theme-effect {
+    z-index: var(--z-base);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .custom-theme-effect::before {
+    animation: none;
+  }
+}
