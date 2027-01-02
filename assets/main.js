@@ -154,3 +154,130 @@ document.addEventListener('mouseover', (e) => {
   window.addEventListener('scroll', hideTooltip, { capture: true, passive: true });
   window.addEventListener('resize', hideTooltip, { passive: true });
 })();
+
+(() => {
+  const FORM_ID = 'footer-newsletter-form';
+  const ERROR_ID = 'footer-newsletter-error';
+
+  function showError(form, message) {
+    let errorEl = form.querySelector('.footer-newsletter__status.is-error');
+    if (!errorEl) {
+      errorEl = document.createElement('p');
+      errorEl.id = ERROR_ID;
+      errorEl.className = 'footer-newsletter__status is-error';
+      errorEl.setAttribute('role', 'alert');
+      form.appendChild(errorEl);
+    } else if (!errorEl.id) {
+      errorEl.id = ERROR_ID;
+    }
+    errorEl.textContent = message;
+
+    const input = form.querySelector('.footer-newsletter__input');
+    if (input) {
+      input.setAttribute('aria-invalid', 'true');
+      input.setAttribute('aria-describedby', errorEl.id);
+      input.focus();
+    }
+  }
+
+  function showSuccess(form, text = 'Thanks for joining!') {
+    const statusEl = document.createElement('p');
+    statusEl.className = 'footer-newsletter__status is-success';
+    statusEl.setAttribute('role', 'status');
+    statusEl.textContent = text;
+    form.replaceChildren(statusEl);
+  }
+
+  document.addEventListener('input', (e) => {
+    const input = e.target.closest(`#${FORM_ID} .footer-newsletter__input`);
+    if (!input) { return; }
+    const form = input.closest('form');
+    const errorEl = form?.querySelector('.footer-newsletter__status.is-error');
+    if (errorEl) {
+      errorEl.remove();
+      input.removeAttribute('aria-invalid');
+      input.removeAttribute('aria-describedby');
+    }
+  });
+
+  document.addEventListener('submit', async (e) => {
+    const form = e.target.closest(`#${FORM_ID}`);
+    if (!form) { return; }
+    if (form.dataset.submitting === 'true') {
+      e.preventDefault();
+      return;
+    }
+
+    e.preventDefault();
+    const submitBtn = form.querySelector('.footer-newsletter__submit');
+    const existingError = form.querySelector('.footer-newsletter__status.is-error');
+    const input = form.querySelector('.footer-newsletter__input');
+    existingError?.remove();
+    input?.removeAttribute('aria-invalid');
+    input?.removeAttribute('aria-describedby');
+
+    const formData = new FormData(form);
+    form.dataset.submitting = 'true';
+    if (submitBtn) {
+      submitBtn.disabled = true;
+      submitBtn.classList.add('button-loading');
+    }
+
+    try {
+      const action = form.getAttribute('action') || '/contact';
+      const res = await fetch(action, {
+        method: 'POST',
+        body: formData,
+        headers: { Accept: 'text/html' },
+        credentials: 'same-origin',
+      });
+
+      if (res.redirected && res.url.includes('/challenge')) {
+        window.location.href = res.url;
+        return;
+      }
+
+      if (!res.ok) {
+        showError(form, 'Sorry, something went wrong. Please try again.');
+        return;
+      }
+
+      const html = await res.text();
+      const doc = new DOMParser().parseFromString(html, 'text/html');
+
+      if (doc.querySelector('.shopify-challenge__container, form[action*="/challenge"]')) {
+        form.dataset.submitting = 'false';
+        form.submit();
+        return;
+      }
+
+      const updatedForm = doc.querySelector(`#${FORM_ID}`);
+      const successEl = updatedForm?.querySelector('.footer-newsletter__status.is-success');
+      if (successEl) {
+        showSuccess(form, successEl.textContent?.trim() || 'Thanks for joining!');
+        return;
+      }
+
+      const errorEl = updatedForm?.querySelector('.footer-newsletter__status.is-error');
+      if (errorEl) {
+        showError(form, errorEl.textContent?.trim() || 'Please enter a valid email address.');
+        return;
+      }
+
+      if (res.url.includes('customer_posted=true')) {
+        showSuccess(form);
+        return;
+      }
+
+      showError(form, 'Sorry, we could not subscribe that email. Please try again.');
+    } catch {
+      showError(form, 'Sorry, something went wrong. Please try again.');
+    } finally {
+      form.dataset.submitting = 'false';
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.classList.remove('button-loading');
+      }
+    }
+  });
+})();
