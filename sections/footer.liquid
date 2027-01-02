@@ -87,7 +87,10 @@
           <input type="hidden" name="contact[tags]" value="newsletter">
           <input type="hidden" name="contact[accepts_marketing]" value="true">
           {%- if form.posted_successfully? -%}
-            <p class="footer-newsletter__status is-success" role="status">Thanks for joining!</p>
+            <div class="footer-newsletter__status is-success" role="status">
+              <span class="icon check-mark" aria-hidden="true"></span>
+              <p>Thanks for joining!</p>
+            </div>
           {%- else -%}
             <div class="footer-newsletter__row">
               <label class="visually-hidden" for="footer-newsletter-email">Email address</label>
