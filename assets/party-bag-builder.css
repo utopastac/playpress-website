@@ -331,55 +331,6 @@ section[is="party-bag-builder"] {
     color: var(--color-text);
   }
 
-  & .party-bag-builder__quantity-selector {
-    display: inline-flex;
-    align-items: center;
-    border: 1px solid var(--color-blue-200);
-    border-radius: var(--radius-xs);
-    background: var(--color-white);
-    overflow: hidden;
-  }
-
-  & .party-bag-builder__quantity-button {
-    width: 3.6rem;
-    height: 3.6rem;
-    padding: 0;
-    border: none;
-    background: transparent;
-    color: var(--color-blue-1000);
-    font-family: var(--font-heading);
-    font-size: var(--text-body-2);
-    font-weight: var(--weight-bold);
-    line-height: 1;
-    cursor: pointer;
-    box-shadow: none;
-    touch-action: manipulation;
-    user-select: none;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-
-    @media (hover: hover) and (pointer: fine) {
-      &:hover:not(:disabled) {
-        background: var(--color-blue-100);
-      }
-    }
-
-    &:disabled {
-      opacity: 0.3;
-      cursor: not-allowed;
-    }
-  }
-
-  & .party-bag-builder__quantity-display {
-    min-width: 2.8rem;
-    text-align: center;
-    font-family: var(--font-body);
-    font-size: var(--text-body-3);
-    font-weight: var(--weight-regular);
-    color: var(--color-text);
-  }
-
   /* ─── Sticky sidebar card (matches cart checkout card) ──────────── */
 
   & .party-bag-builder__sidebar {

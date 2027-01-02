@@ -1500,3 +1500,80 @@ body.christmas-mode .cart-postage-fill {
     transition: none;
   }
 }
+
+/* ─── Shared quantity stepper ────────────────────────────────────── */
+
+.qty-stepper {
+  display: inline-flex;
+  align-items: center;
+  height: 3.6rem;
+  border: 1px solid var(--color-blue-200);
+  border-radius: var(--radius-xs);
+  background: var(--color-white);
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.qty-stepper__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 3.4rem;
+  height: 100%;
+  padding: 0;
+  margin: 0;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  color: var(--color-blue-1000);
+  box-shadow: none;
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  transition: background-color var(--duration-fast) var(--ease-standard);
+
+  & .icon {
+    display: block;
+    width: var(--space-1-75);
+    height: var(--space-1-75);
+    background-color: currentColor;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    &:hover:not(:disabled) {
+      background: var(--color-blue-100);
+    }
+  }
+
+  &:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+  }
+}
+
+.qty-stepper__value,
+input.qty-stepper__value {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.8rem;
+  height: 100%;
+  padding: 0;
+  margin: 0;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  text-align: center;
+  font-family: var(--font-body);
+  font-size: var(--text-body-3);
+  font-weight: var(--weight-medium);
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  color: var(--color-text);
+}
+
+input.qty-stepper__value {
+  width: 3rem;
+  pointer-events: none;
+}

@@ -48,9 +48,17 @@
             <div class="dropdown__cols">
             <ul class="dropdown__links">
               {% for link in linklists.dropdown-merchandising.links %}
-                <li>
+                {%- assign link_url_down = link.url | downcase -%}
+                {%- assign is_party_bag = false -%}
+                {%- if link_url_down contains 'party-bag' -%}
+                  {%- assign is_party_bag = true -%}
+                {%- endif -%}
+                <li{% if is_party_bag %} class="has-badge"{% endif %}>
                   <a is="collection-link" href="{{ link.url }}">
                     <p>{{ link.title }}</p>
+                    {%- if is_party_bag -%}
+                      <span class="dropdown__link-badge">Save up to 30%</span>
+                    {%- endif -%}
                   </a>
                 </li>
               {% endfor %}

@@ -1,15 +1,16 @@
-<div class="quantity">
-  <button type="button" class="minus item-button" aria-label="Decrease quantity">
-    <div class="icon minus" aria-hidden="true"></div>
+<div class="quantity qty-stepper">
+  <button type="button" class="minus item-button qty-stepper__btn" aria-label="Decrease quantity">
+    <span class="icon minus-sm" aria-hidden="true"></span>
   </button>
   <input
+    class="qty-stepper__value"
     name="updates[]"
     size="2"
     {% if id != blank %}id="updates_{{ id }}"{% endif %}
     value="{{ value | default: 1 }}"
     readonly
   />
-  <button type="button" class="plus item-button" aria-label="Increase quantity">
-    <div class="icon plus" aria-hidden="true"></div>
+  <button type="button" class="plus item-button qty-stepper__btn" aria-label="Increase quantity">
+    <span class="icon plus-sm" aria-hidden="true"></span>
   </button>
 </div>

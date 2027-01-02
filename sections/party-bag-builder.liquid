@@ -170,20 +170,20 @@
                     </td>
                     <td class="party-bag-builder__product-price">{{ product.price | money }}</td>
                     <td>
-                      <div class="party-bag-builder__quantity-selector">
+                      <div class="qty-stepper">
                         <button
                           type="button"
-                          class="party-bag-builder__quantity-button"
+                          class="qty-stepper__btn"
                           data-quantity-decrease
                           data-product-id="{{ variant_id }}"
                           data-product-price="{{ product.price }}"
                           aria-label="Decrease quantity of {{ product.title | escape }}"
                           disabled
                         ><span class="icon minus-sm" aria-hidden="true"></span></button>
-                        <span class="party-bag-builder__quantity-display" data-quantity-display>0</span>
+                        <span class="qty-stepper__value" data-quantity-display>0</span>
                         <button
                           type="button"
-                          class="party-bag-builder__quantity-button"
+                          class="qty-stepper__btn"
                           data-quantity-increase
                           data-product-id="{{ variant_id }}"
                           data-product-price="{{ product.price }}"
